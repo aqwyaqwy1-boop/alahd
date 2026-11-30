@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسهيل العمرة | رحلتك الروحانية</title>
+    <meta name="description" content="باقات عمرة ميسرة مع فنادق قريبة، تأشيرات سريعة ودعم متواصل طوال الرحلة.">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    
+    <!-- رجعنا خط تجوال (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة AOS للتأثيرات المتقدمة -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] }, // تم التعديل هنا
+                    colors: {
+                        brandYellow: '#F5A623',
+                        brandDark: '#111111',
+                        brandBg: '#FCFAF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCFAF6;
+            font-family: 'Tajawal', sans-serif; /* تم التعديل هنا */
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        section, main { scroll-margin-top: 96px; }
+        .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+        .mobile-menu.open { max-height: 280px; padding-bottom: 1rem; }
+        
+        /* تأثير الخط الأصفر */
+        .highlight-yellow {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .highlight-yellow::after {
+            content: '';
+            position: absolute;
+            bottom: 10%; left: -5%; width: 110%; height: 40%;
+            background-color: #F5A623; z-index: -1;
+            border-radius: 4px; transform: rotate(-1deg);
+        }
+
+        /* تنسيق الموبايلات (الهيرو) */
+        .phone-mockup {
+            border: 8px solid #222; border-radius: 2.5rem; overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            background-color: #fff; transition: all 0.4s ease;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(var(--rot)); }
+            50% { transform: translateY(-15px) rotate(var(--rot)); }
+            100% { transform: translateY(0px) rotate(var(--rot)); }
+        }
+        .floating-phone { animation: float 6s ease-in-out infinite; }
+        .phone-mockup:hover {
+            transform: scale(1.05) translateY(-10px) !important;
+            box-shadow: 0 30px 60px -12px rgba(245, 166, 35, 0.4); z-index: 50;
+        }
+
+        /* زر الواتساب العائم */
+        .whatsapp-float {
+            position: fixed; width: 65px; height: 65px; bottom: 30px; left: 30px;
+            background-color: #25d366; color: #FFF; border-radius: 50px;
+            text-align: center; font-size: 35px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); background-color: #128C7E; }
+
+        /* تصميم كروت الباقات */
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(245, 166, 35, 0.15);
+            border-color: #F5A623;
+        }
+        
+        .card-divider {
+            height: 1px;
+            background-color: #E5E7EB;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        /* تنسيق الأسئلة الشائعة */
+        .faq-item { transition: all 0.3s ease; }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            padding-top: 0; padding-bottom: 0;
+        }
+        .faq-item.active .faq-answer { max-height: 200px; padding-top: 10px; padding-bottom: 20px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); color: #F5A623; }
+        .faq-item.active { border-color: #F5A623; background-color: #fff; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="text-brandDark antialiased">
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/201012345678?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20باقات%20العمرة" target="_blank" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- القائمة العلوية -->
+    <header class="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 z-50 bg-brandBg/90 backdrop-blur-md" data-aos="fade-down" data-aos-duration="1000">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-10 bg-brandDark flex items-center justify-center rounded">
+                <i class="fa-solid fa-kaaba text-brandYellow text-xl"></i>
+            </div>
+            <span class="text-2xl font-bold tracking-wider">تسهيل العمرة</span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-bold text-gray-600">
+            <a href="#home" class="hover:text-brandDark transition">الرئيسية</a>
+            <a href="#features" class="hover:text-brandDark transition">مميزاتنا</a>
+            <a href="#packages" class="hover:text-brandDark transition">باقاتنا</a>
+            <a href="#faq" class="hover:text-brandDark transition">أسئلة شائعة</a>
+        </nav>
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/201012345678?text=أريد%20حجز%20عمرة" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-lg hover:shadow-yellow-500/50">
+                <i class="fa-solid fa-plane-departure text-sm"></i> <span class="hidden sm:inline">احجز الآن</span><span class="sm:hidden">احجز</span>
+            </a>
+            <button type="button" class="md:hidden w-11 h-11 rounded-full border border-gray-300 bg-white flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false" onclick="toggleMobileMenu(this)">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    <nav id="mobile-menu" class="mobile-menu md:hidden container mx-auto px-6 bg-brandBg/95" aria-label="القائمة الرئيسية للجوال">
+        <div class="flex flex-col gap-1 border-t border-gray-200 pt-3 text-right font-bold text-gray-700">
+            <a href="#home" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">الرئيسية</a>
+            <a href="#features" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">مميزاتنا</a>
+            <a href="#packages" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">باقاتنا</a>
+            <a href="#faq" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">أسئلة شائعة</a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero) -->
+    <main id="home" class="container mx-auto px-6 pt-12 pb-24 lg:pt-20">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div class="w-full lg:w-1/2 text-right z-10" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="inline-flex items-center gap-2 border border-gray-300 rounded-full px-4 py-1.5 mb-8 bg-white/50">
+                    <div class="w-2 h-2 rounded-full bg-brandYellow animate-pulse"></div>
+                    <span class="text-sm font-bold text-gray-600">REC / رحلات عمرة ميسرة</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                    عمرة تريح <br> <span class="highlight-yellow">القلب</span> وتنير الروح
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-lg font-medium">
+                    نحوّل حلمك بزيارة بيت الله إلى واقع ميسر — فنادق قريبة من الحرم، تأشيرات سريعة، وتنظيم كامل بدون تعقيد.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <a href="https://wa.me/201012345678?text=السلام%20عليكم،%20أريد%20حجز%20عمرة" target="_blank" class="group bg-brandYellow text-brandDark font-bold px-8 py-4 rounded-full flex items-center gap-3 hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-lg hover:shadow-yellow-500/50 text-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl group-hover:rotate-12 transition-transform"></i>
+                        اطلب خدمتك عبر واتساب
+                    </a>
+                    <a href="#packages" class="bg-white text-brandDark font-bold px-8 py-4 rounded-full flex items-center gap-3 hover:bg-gray-50 hover:-translate-y-1 transition-all border border-gray-300 text-lg">
+                        شاهد الباقات <i class="fa-solid fa-chevron-down text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-1/2 relative flex justify-center items-center h-[500px] lg:h-[600px]" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="400">
+                <div class="phone-mockup absolute right-0 lg:right-10 w-40 lg:w-52 h-80 lg:h-[420px] -rotate-6 z-10 floating-phone" style="--rot: -6deg; animation-delay: 0s;">
+                    <img src="assets/medina.jpg" alt="المدينة" class="w-full h-full object-cover">
+                    <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
+                </div>
+                <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
+                    <img src="assets/kaaba.jpg" alt="الكعبة" class="w-full h-full object-cover">
+                    <div class="absolute -top-4 -left-6 bg-gray-800 text-white text-xs font-bold px-4 py-1.5 rounded-full -rotate-6">24/7</div>
+                </div>
+                <div class="phone-mockup absolute left-0 lg:left-10 w-40 lg:w-52 h-80 lg:h-[420px] rotate-6 z-10 floating-phone" style="--rot: 6deg; animation-delay: 2s;">
+                    <img src="assets/pilgrims.jpg" alt="معتمرين" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- قسم المميزات -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-extrabold mb-4">لماذا تختار <span class="text-brandYellow">تسهيل العمرة؟</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-hotel text-brandYellow text-2xl"></i></div>
+                    <h3 class="text-xl font-bold mb-3">فنادق قريبة</h3>
+                    <p class="text-gray-500 text-sm font-medium">أفضل الفنادق بخطوات معدودة من الحرم.</p>
+                </div>
+                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-passport text-brandYellow text-2xl"></i></div>
+                    <h3 class="text-xl font-bold mb-3">تأشيرات سريعة</h3>
+                    <p class="text-gray-500 text-sm font-medium">إجراءات ميسرة وتأمين صحي متكامل.</p>
+                </div>
+                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-headset text-brandYellow text-2xl"></i></div>
+                    <h3 class="text-xl font-bold mb-3">دعم 24 ساعة</h3>
+                    <p class="text-gray-500 text-sm font-medium">فريقنا معك طوال الرحلة عبر الواتساب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الباقات -->
+    <section id="packages" class="py-24 bg-brandBg relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-extrabold mb-4">تفاصيل <span class="highlight-yellow">برامجنا</span></h2>
+                <p class="text-gray-500 font-medium">اختر البرنامج الذي يناسبك، واطلع على كل التفاصيل بشفافية.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <!-- الباقة الأساسية -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="assets/makkah-landmark.jpg" alt="الباقة الأساسية" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow text-center">
+                        <h3 class="text-2xl font-bold text-brandDark mb-1">الباقة الأساسية</h3>
+                        <p class="text-gray-500 text-sm mb-4">عمرة 7 ليالٍ</p>
+                        <div class="flex justify-center items-end gap-1 mb-4 text-brandYellow">
+                            <span class="text-3xl font-extrabold">12,500</span>
+                            <span class="text-sm text-gray-500 font-bold mb-1">ج.م / للفرد</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">خيار أساسي لمن يبحث عن برنامج عمرة مكتمل بأقل تكلفة، مع إقامة مريحة وتنقلات منظمة.</p>
+                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-6 text-right">
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> إقامة 7 ليالٍ في مكة</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> فندق قريب من الحرم</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> نقل من وإلى المطار</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> تأشيرة العمرة</li>
+                        </ul>
+                        <button type="button" class="details-toggle flex items-center justify-center gap-2 text-brandYellow text-sm font-bold mb-6 hover:text-yellow-600 transition" onclick="toggleDetails(this)" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-left text-xs transition-transform"></i> كل التفاصيل والشروط
+                        </button>
+                        <div class="package-details hidden text-right text-xs text-gray-500 bg-brandBg rounded-xl p-4 mb-5 leading-relaxed">الأسعار والخدمات قابلة للتحديث حسب الموسم وتوفر الرحلات. يتم تأكيد الفندق، الرحلات، وشروط التأشيرة كتابيًا قبل الدفع النهائي.</div>
+                        <div class="mt-auto">
+                            <a href="https://wa.me/201012345678?text=أريد%20الاستفسار%20عن%20الباقة%20الأساسية" target="_blank" class="block w-full py-3 border-2 border-brandYellow text-brandDark font-bold rounded-lg hover:bg-brandYellow transition-all">
+                                استفسر عن البرنامج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- باقة العمرة والمدينة -->
+                <div class="pricing-card border-brandYellow shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <div class="absolute top-4 right-4 bg-brandYellow text-brandDark text-xs font-bold px-3 py-1 rounded-full z-10">الأكثر طلباً</div>
+                        <img src="assets/medina.jpg" alt="باقة العمرة والمدينة" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow text-center">
+                        <h3 class="text-2xl font-bold text-brandDark mb-1">عمرة والمدينة</h3>
+                        <p class="text-gray-500 text-sm mb-4">برنامج 10 ليالٍ</p>
+                        <div class="flex justify-center items-end gap-1 mb-4 text-brandYellow">
+                            <span class="text-3xl font-extrabold">21,000</span>
+                            <span class="text-sm text-gray-500 font-bold mb-1">ج.م / للفرد</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">برنامج يشمل مكة والمدينة وجولات إضافية، مثالي لمن يريد زيارة المسجد النبوي.</p>
+                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-6 text-right">
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> إقامة 10 ليالٍ (مكة + المدينة)</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> قطار الحرمين (الدرجة الاقتصادية)</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> نقل VIP من المطار</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> وجبات يومية (إفطار)</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> زيارة المسجد النبوي</li>
+                        </ul>
+                        <button type="button" class="details-toggle flex items-center justify-center gap-2 text-brandYellow text-sm font-bold mb-6 hover:text-yellow-600 transition" onclick="toggleDetails(this)" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-left text-xs transition-transform"></i> كل التفاصيل والشروط
+                        </button>
+                        <div class="package-details hidden text-right text-xs text-gray-500 bg-brandBg rounded-xl p-4 mb-5 leading-relaxed">الأسعار والخدمات قابلة للتحديث حسب الموسم وتوفر الرحلات. يتم تأكيد الفندق، الرحلات، وشروط التأشيرة كتابيًا قبل الدفع النهائي.</div>
+                        <div class="mt-auto">
+                            <a href="https://wa.me/201012345678?text=أريد%20الاستفسار%20عن%20باقة%20العمرة%20والمدينة" target="_blank" class="block w-full py-3 bg-brandDark text-white font-bold rounded-lg hover:bg-gray-800 transition-all">
+                                استفسر عن البرنامج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- برنامج 14 ليلة -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 w-full overflow-hidden">
+                        <img src="assets/transport.jpg" alt="برنامج 14 ليلة" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow text-center">
+                        <h3 class="text-2xl font-bold text-brandDark mb-1">برنامج 14 ليلة</h3>
+                        <p class="text-gray-500 text-sm mb-4">عمرة 14 ليلة VIP</p>
+                        <div class="flex justify-center items-end gap-1 mb-4 text-brandYellow">
+                            <span class="text-3xl font-extrabold">38,000</span>
+                            <span class="text-sm text-gray-500 font-bold mb-1">ج.م / للفرد</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">برنامج متكامل وراقٍ يشمل إقامة فندقية ممتازة وخدمات استثنائية طوال الرحلة.</p>
+                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-6 text-right">
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> إقامة 14 ليلة VIP</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> فندق 5 نجوم بإطلالة على الحرم</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> سيارة خاصة طوال الرحلة</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> وجبات فاخرة (إفطار + عشاء)</li>
+                            <li><i class="fa-solid fa-check text-brandYellow ml-2"></i> جولات في المعالم الإسلامية</li>
+                        </ul>
+                        <button type="button" class="details-toggle flex items-center justify-center gap-2 text-brandYellow text-sm font-bold mb-6 hover:text-yellow-600 transition" onclick="toggleDetails(this)" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-left text-xs transition-transform"></i> كل التفاصيل والشروط
+                        </button>
+                        <div class="package-details hidden text-right text-xs text-gray-500 bg-brandBg rounded-xl p-4 mb-5 leading-relaxed">الأسعار والخدمات قابلة للتحديث حسب الموسم وتوفر الرحلات. يتم تأكيد الفندق، الرحلات، وشروط التأشيرة كتابيًا قبل الدفع النهائي.</div>
+                        <div class="mt-auto">
+                            <a href="https://wa.me/201012345678?text=أريد%20الاستفسار%20عن%20برنامج%2014%20ليلة" target="_blank" class="block w-full py-3 border-2 border-brandYellow text-brandDark font-bold rounded-lg hover:bg-brandYellow transition-all">
+                                استفسر عن البرنامج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة (FAQ) -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-extrabold mb-4">لديك <span class="text-brandYellow">سؤال؟</span></h2>
+                <p class="text-gray-500 font-medium">إليك إجابات لأكثر الأسئلة التي تصلنا من المعتمرين.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="100" onclick="toggleFaq(this)" role="button" tabindex="0">
+                    <div class="flex justify-between items-center p-6">
+                        <h3 class="text-lg font-bold text-brandDark">ما هي المستندات المطلوبة لحجز العمرة؟</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer px-6 text-gray-600 font-medium">
+                        كل ما تحتاجه هو صورة جواز السفر (صلاحيته لا تقل عن 6 أشهر)، صورة شخصية بخلفية بيضاء، وشهادة التطعيمات (حسب الشروط الحالية للمملكة العربية السعودية).
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="200" onclick="toggleFaq(this)" role="button" tabindex="0">
+                    <div class="flex justify-between items-center p-6">
+                        <h3 class="text-lg font-bold text-brandDark">هل الأسعار المعلنة تشمل تذاكر الطيران؟</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer px-6 text-gray-600 font-medium">
+                        الأسعار المذكورة في الباقات تشمل تذاكر الطيران وفقاً لبرامج العمرة المعلنة. ومع ذلك، قد يختلف السعر النهائي بناءً على شركة الطيران ومواعيد الحجز.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="toggleFaq(this)" role="button" tabindex="0">
+                    <div class="flex justify-between items-center p-6">
+                        <h3 class="text-lg font-bold text-brandDark">كيف أضمن أن الفندق قريب فعلاً من الحرم؟</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer px-6 text-gray-600 font-medium">
+                        نحن نتعامل مع فنادق معتمدة وموثقة. سنرسل لك اسم الفندق والموقع الدقيق على خرائط جوجل قبل تأكيد الحجز النهائي لتتمكن من التحقق بنفسك من المسافة.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="400" onclick="toggleFaq(this)" role="button" tabindex="0">
+                    <div class="flex justify-between items-center p-6">
+                        <h3 class="text-lg font-bold text-brandDark">هل يمكنني الدفع عند الوصول؟</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
+                    </div>
+                    <div class="faq-answer px-6 text-gray-600 font-medium">
+                        لتأكيد الحجز، يُطلب دفع مقدم (عربون) بنسبة 30% من إجمالي الباقة، ويتم دفع المتبقي قبل السفر بأسبوع أو عند الوصول حسب اتفاقك مع خدمة العملاء.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="500">
+                <p class="text-gray-500 font-bold mb-4">لم تجد إجابتك؟</p>
+                <a href="https://wa.me/201012345678?text=لدي%20سؤال%20عن%20العمرة" target="_blank" class="inline-flex items-center gap-2 text-brandDark border-2 border-brandDark font-bold px-6 py-3 rounded-full hover:bg-brandDark hover:text-white transition-all">
+                    تواصل معنا مباشرة <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم CTA -->
+    <section class="py-20 bg-brandDark text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brandYellow opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-brandYellow opacity-10 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-6 relative z-10" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">جاهز لرحلتك الروحانية؟</h2>
+            <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">تواصل معنا الآن واختر الباقة الأنسب لك.</p>
+            <a href="https://wa.me/201012345678?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20العمرة" target="_blank" class="inline-flex items-center gap-3 bg-brandYellow text-brandDark font-bold px-10 py-5 rounded-full text-xl hover:bg-yellow-500 hover:scale-105 transition-all shadow-[0_0_20px_rgba(245,166,35,0.4)]">
+                <i class="fa-brands fa-whatsapp text-3xl"></i> تواصل معنا واتساب
+            </a>
+        </div>
+    </section>
+
+    <!-- تحسين الجزء السفلي (Footer) -->
+    <footer class="bg-brandBg border-t border-gray-200">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- الشعار والنبذة -->
+                <div class="text-center md:text-right">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <div class="w-10 h-8 bg-brandDark flex items-center justify-center rounded">
+                            <i class="fa-solid fa-kaaba text-brandYellow text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-wider">تسهيل العمرة</span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-medium leading-relaxed">
+                        نرافقك في رحلتك الروحانية لتؤدي مناسك العمرة بكل يسر وسهولة وطمأنينة.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="text-center">
+                    <h4 class="font-bold text-brandDark mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm font-medium text-gray-600">
+                        <li><a href="#home" class="hover:text-brandYellow transition">الرئيسية</a></li>
+                        <li><a href="#packages" class="hover:text-brandYellow transition">باقات العمرة</a></li>
+                        <li><a href="#faq" class="hover:text-brandYellow transition">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <!-- حقوق وسوشيال -->
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold text-brandDark mb-4">تابعنا</h4>
+                    <div class="flex justify-center md:justify-start gap-3 mb-4">
+                        <a href="https://wa.me/201012345678" target="_blank" rel="noopener" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-whatsapp text-brandDark"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="إنستغرام" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-instagram text-brandDark"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="فيسبوك" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-facebook text-brandDark"></i></a>
+                    </div>
+                    <p class="text-gray-400 text-xs font-medium">جميع الحقوق محفوظة &copy; 2026 تسهيل العمرة.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مكتبة AOS والسكريبت -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50 });
+
+        function toggleMobileMenu(button) {
+            const menu = document.getElementById('mobile-menu');
+            const open = menu.classList.toggle('open');
+            button.setAttribute('aria-expanded', String(open));
+            button.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.querySelector('button[aria-label="فتح القائمة"]');
+            menu.classList.remove('open');
+            if (button) {
+                button.setAttribute('aria-expanded', 'false');
+                button.querySelector('i').className = 'fa-solid fa-bars';
+            }
+        }
+        function toggleFaq(element) {
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(item => {
+                if (item !== element) item.classList.remove('active');
+            });
+            element.classList.toggle('active');
+        }
+        function toggleDetails(button) {
+            const details = button.nextElementSibling;
+            const isOpen = !details.classList.contains('hidden');
+            details.classList.toggle('hidden', isOpen);
+            button.setAttribute('aria-expanded', String(!isOpen));
+            button.querySelector('i').style.transform = isOpen ? '' : 'rotate(-90deg)';
+        }
+    </script>
+</body>
+</html>
