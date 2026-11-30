@@ -1,1 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>إدارة تسهيل العمرة</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--gold:#f5a623;--ink:#171717;--paper:#f8f6f1;--muted:#6b7280;--line:#e8e3d8;--green:#166534;--red:#b91c1c}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+    .top{background:#111;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800}.brand-mark{display:grid;place-items:center;background:var(--gold);color:#111;width:42px;height:38px;border-radius:9px}.top-actions{display:flex;align-items:center;gap:12px}.top a{color:#f3c166;text-decoration:none;font-weight:700}
+    .wrap{max-width:1180px;margin:32px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 38px -32px #111}.login{max-width:480px;margin:10vh auto}.eyebrow{font-size:13px;font-weight:800;color:#b2730e}.title{font-size:30px;line-height:1.2;margin:7px 0 8px}.muted{color:var(--muted);line-height:1.7}.notice{padding:12px 15px;border-radius:12px;background:#fff8e8;border:1px solid #f5d69b;color:#6b4c12;margin:15px 0;line-height:1.6}.notice.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}.notice.success{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+    .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:#111;color:white;transition:.15s}.btn:hover{transform:translateY(-1px);background:#353535}.btn.gold{background:var(--gold);color:#171717}.btn.outline{background:white;color:#222;border:1px solid var(--line)}.btn.danger{background:#fff1f2;color:#a11;border:1px solid #fecaca}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+    .field{display:grid;gap:6px}.field label{font-weight:800;font-size:14px}.field input,.field textarea{width:100%;border:1px solid #ddd8cf;border-radius:10px;padding:11px 12px;background:white;color:#171717;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5a6232b}.field textarea{min-height:82px;resize:vertical}.field small{font-size:12px;color:var(--muted)}.login-form{display:grid;gap:14px;margin-top:20px}
+    .app{display:none}.toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.toolbar h1{margin:0 0 5px;font-size:30px}.toolbar p{margin:0}.content{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.list{display:grid;gap:9px;max-height:70vh;overflow:auto}.program-item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:right;width:100%}.program-item:hover,.program-item.active{border-color:var(--gold);background:#fffaf0}.thumb{width:58px;height:52px;flex:0 0 58px;object-fit:cover;border-radius:9px;background:#eee}.item-title{font-weight:800}.item-meta{font-size:12px;color:var(--muted);margin-top:3px}.empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+    .form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.form-head h2{margin:0;font-size:24px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;font-weight:800}.check input{width:18px;height:18px;accent-color:#c9850f}.file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preview{width:110px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}.footnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #aaa;border-top-color:#222;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:850px){.content{grid-template-columns:1fr}.list{max-height:260px}.toolbar{align-items:center}}@media(max-width:560px){.top{padding:14px 16px}.top-actions{gap:8px}.wrap{margin:18px auto;padding:0 12px}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.title,.toolbar h1{font-size:25px}.toolbar{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark"><i class="fa-solid fa-kaaba"></i></span><span>إدارة تسهيل العمرة</span></div>
+    <div class="top-actions"><a href="../" target="_blank" rel="noopener">عرض الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button id="signout" class="btn outline" hidden>خروج</button></div>
+  </header>
 
+  <main class="wrap">
+    <section id="login-panel" class="panel login">
+      <span class="eyebrow">لوحة إدارة المحتوى</span>
+      <h1 class="title">إدارة برامج العمرة</h1>
+      <p class="muted">سجّل الدخول برابط آمن يُرسل إلى بريد المسؤول المسجل. لا نطلب كلمة مرور ولا نعرض محتوى الإدارة قبل التحقق من صلاحياتك.</p>
+      <div id="login-message" class="notice" hidden></div>
+      <form id="login-form" class="login-form">
+        <div class="field"><label for="login-email">بريد المسؤول</label><input id="login-email" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+        <button id="login-submit" class="btn gold" type="submit">إرسال رابط الدخول</button>
+      </form>
+      <p class="footnote">الوصول للكتابة والرفع محمي بصلاحيات Supabase RLS؛ المفتاح الموجود بالموقع مفتاح نشر عام فقط وليس مفتاحًا إداريًا.</p>
+    </section>
+
+    <section id="app-panel" class="app">
+      <div class="toolbar"><div><span class="eyebrow">إدارة المحتوى</span><h1>برامج العمرة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold"><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
+      <div id="app-message" class="notice" hidden></div>
+      <div class="content">
+        <aside class="panel">
+          <div class="list-head"><strong>البرامج الموجودة</strong><button id="refresh-list" class="btn outline" title="تحديث القائمة" aria-label="تحديث القائمة"><i class="fa-solid fa-rotate"></i></button></div>
+          <div id="program-list" class="list"><div class="empty"><span class="spinner"></span> جارٍ التحميل…</div></div>
+        </aside>
+
+        <section class="panel">
+          <div class="form-head"><div><h2 id="editor-title">برنامج جديد</h2><p class="muted">عدّل بيانات البرنامج التي تظهر للزوار.</p></div><span class="eyebrow">تُحفظ التغييرات في قاعدة البيانات</span></div>
+          <form id="program-form">
+            <div class="form-grid">
+              <div class="field"><label for="slug">معرّف الرابط (slug)</label><input id="slug" data-field="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="مثال: ramadan-vip"><small>أحرف إنجليزية صغيرة وأرقام وشرطة فقط، لا تغيّره بعد نشر الرابط إلا عند الحاجة.</small></div>
+              <div class="field"><label for="category">التصنيف</label><input id="category" data-field="category" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="economy أو madinah أو vip"></div>
+              <div class="field"><label for="title">اسم البرنامج</label><input id="title" data-field="title" required></div>
+              <div class="field"><label for="badge">شارة البرنامج</label><input id="badge" data-field="badge"></div>
+              <div class="field"><label for="duration">المدة الظاهرة</label><input id="duration" data-field="duration" placeholder="10 ليالٍ"></div>
+              <div class="field"><label for="days">تفصيل المدة</label><input id="days" data-field="days"></div>
+              <div class="field"><label for="price">السعر كما تريد عرضه</label><input id="price" data-field="price" placeholder="21,000 ج.م"></div>
+              <div class="field"><label for="sort_order">ترتيب العرض</label><input id="sort_order" data-field="sort_order" type="number" min="0" step="1" value="0"></div>
+              <div class="field wide"><label for="summary">وصف مختصر</label><textarea id="summary" data-field="summary"></textarea></div>
+              <div class="field"><label for="route">المسار والتنقل</label><textarea id="route" data-field="route"></textarea></div>
+              <div class="field"><label for="airline">الطيران</label><textarea id="airline" data-field="airline"></textarea></div>
+              <div class="field"><label for="makkah_hotel">فندق مكة</label><textarea id="makkah_hotel" data-field="makkah_hotel"></textarea></div>
+              <div class="field"><label for="madinah_hotel">فندق المدينة</label><textarea id="madinah_hotel" data-field="madinah_hotel"></textarea></div>
+              <div class="field wide"><label for="overview">التفاصيل الكاملة</label><textarea id="overview" data-field="overview"></textarea></div>
+              <div class="field wide"><label for="services">الخدمات (خدمة في كل سطر)</label><textarea id="services" placeholder="الإقامة\nالتنقل\nالتأشيرة"></textarea></div>
+              <div class="field"><label for="whatsapp_message">نص رسالة واتساب</label><textarea id="whatsapp_message" data-field="whatsapp_message"></textarea></div>
+              <div class="field"><label for="price_note">ملاحظة السعر</label><textarea id="price_note" data-field="price_note"></textarea></div>
+              <div class="field wide"><label for="image_alt">وصف الصورة البديل</label><input id="image_alt" data-field="image_alt"></div>
+              <div class="field wide"><label>صورة البرنامج</label><div class="file-row"><img id="image-preview" class="preview" alt="معاينة صورة البرنامج"><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="muted">JPEG/PNG/WebP/AVIF — حتى 8MB</span></div><input id="image_url" data-field="image_url" type="hidden"></div>
+              <label class="check wide"><input id="is_published" data-field="is_published" type="checkbox" checked> منشور للزوار</label>
+            </div>
+            <div class="form-actions"><button id="save-program" class="btn gold" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ البرنامج</button><button id="delete-program" class="btn danger" type="button" hidden><i class="fa-regular fa-trash-can"></i> حذف</button><button id="reset-form" class="btn outline" type="button">إلغاء التعديل</button></div>
+          </form>
+          <p class="footnote">الصور ترفع إلى مخزن <b>program-images</b> في Supabase. إخفاء البرنامج يوقف ظهوره للزوار ولا يحذفه. حذف البرنامج نهائي من قاعدة البيانات، وسيظهر تأكيد قبل التنفيذ.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/supabase-client.js"></script>
+  <script>
+    (() => {
+      const client = window.umrahSupabase;
+      const $ = (selector) => document.querySelector(selector);
+      const loginPanel = $('#login-panel');
+      const appPanel = $('#app-panel');
+      const loginMessage = $('#login-message');
+      const appMessage = $('#app-message');
+      const form = $('#program-form');
+      let originalSlug = null;
+      let programs = [];
+
+      function message(target, text, kind = '') {
+        target.textContent = text;
+        target.className = `notice ${kind}`.trim();
+        target.hidden = !text;
+      }
+      function busy(button, on, label) {
+        button.disabled = on;
+        if (on) { button.dataset.label = button.innerHTML; button.innerHTML = `<span class="spinner"></span>${label}`; }
+        else if (button.dataset.label) { button.innerHTML = button.dataset.label; delete button.dataset.label; }
+      }
+      function validImageFile(file) {
+        const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+        return file && allowed.includes(file.type) && file.size <= 8 * 1024 * 1024;
+      }
+      function syncImagePreview(value) {
+        const preview = $('#image-preview');
+        const url = window.umrahAssetUrl(value);
+        preview.src = url || '../assets/kaaba.jpg';
+        preview.onerror = () => { preview.src = '../assets/kaaba.jpg'; };
+      }
+      function resetForm() {
+        form.reset();
+        originalSlug = null;
+        $('#editor-title').textContent = 'برنامج جديد';
+        $('#is_published').checked = true;
+        $('#sort_order').value = String(programs.length + 1);
+        $('#image_url').value = '';
+        $('#image-file').value = '';
+        $('#delete-program').hidden = true;
+        syncImagePreview('assets/kaaba.jpg');
+      }
+      function fillForm(row) {
+        originalSlug = row.slug;
+        $('#editor-title').textContent = `تعديل: ${row.title}`;
+        for (const field of form.querySelectorAll('[data-field]')) {
+          const key = field.dataset.field;
+          if (key === 'is_published') field.checked = Boolean(row[key]);
+          else field.value = row[key] ?? '';
+        }
+        $('#services').value = Array.isArray(row.services) ? row.services.join('\n') : '';
+        $('#image-file').value = '';
+        $('#delete-program').hidden = false;
+        syncImagePreview(row.image_url);
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function renderList() {
+        const list = $('#program-list');
+        list.replaceChildren();
+        if (!programs.length) { list.innerHTML = '<div class="empty">لا توجد برامج بعد. أضف أول برنامج من النموذج.</div>'; return; }
+        programs.forEach((row) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = `program-item${row.slug === originalSlug ? ' active' : ''}`;
+          const image = document.createElement('img');
+          image.className = 'thumb'; image.alt = ''; image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.jpg';
+          image.onerror = () => { image.src = '../assets/kaaba.jpg'; };
+          const info = document.createElement('span');
+          const title = document.createElement('span'); title.className = 'item-title'; title.textContent = row.title || row.slug;
+          const meta = document.createElement('span'); meta.className = 'item-meta'; meta.textContent = `${row.price || 'بدون سعر'} · ${row.is_published ? 'منشور' : 'مسودة'}`;
+          info.append(title, meta); button.append(image, info); button.addEventListener('click', () => fillForm(row)); list.append(button);
+        });
+      }
+      async function loadPrograms() {
+        const { data, error } = await client.from('programs').select('*').order('sort_order', { ascending: true }).order('title', { ascending: true });
+        if (error) throw error;
+        programs = data || [];
+        renderList();
+        return programs;
+      }
+      async function showAdmin(user) {
+        const { data, error } = await client.rpc('is_site_admin');
+        if (error || data !== true) {
+          loginPanel.hidden = false; appPanel.style.display = 'none'; $('#signout').hidden = false;
+          message(loginMessage, 'هذا الحساب غير مخوّل لإدارة الموقع. استخدم بريد المسؤول المسجل.', 'error');
+          return;
+        }
+        loginPanel.hidden = true; appPanel.style.display = 'block'; $('#signout').hidden = false;
+        $('#signed-in-as').textContent = `تم تسجيل الدخول: ${user.email || ''}`;
+        try { await loadPrograms(); resetForm(); }
+        catch (error) { message(appMessage, `تعذر تحميل البرامج: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+      }
+      function formData() {
+        const row = {};
+        for (const field of form.querySelectorAll('[data-field]')) {
+          const key = field.dataset.field;
+          if (key === 'is_published') row[key] = field.checked;
+          else if (key === 'sort_order') row[key] = Number(field.value || 0);
+          else row[key] = field.value.trim();
+        }
+        row.services = $('#services').value.split('\n').map((line) => line.trim()).filter(Boolean);
+        return row;
+      }
+      async function uploadImage(slug) {
+        const file = $('#image-file').files[0];
+        if (!file) return $('#image_url').value.trim();
+        if (!validImageFile(file)) throw new Error('نوع الصورة غير مدعوم أو حجمها أكبر من 8MB.');
+        const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' })[file.type];
+        const path = `${slug}/${crypto.randomUUID()}.${extension}`;
+        const { error } = await client.storage.from('program-images').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false });
+        if (error) throw error;
+        const { data } = client.storage.from('program-images').getPublicUrl(path);
+        return data.publicUrl;
+      }
+
+      if (!client) { message(loginMessage, 'تعذر تحميل مكتبة Supabase. حدّث الصفحة أو تحقق من اتصال الإنترنت.', 'error'); return; }
+      $('#login-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = $('#login-submit');
+        busy(button, true, 'جارٍ الإرسال…');
+        message(loginMessage, '');
+        const email = $('#login-email').value.trim().toLowerCase();
+        const emailRedirectTo = new URL('./', window.location.href).href;
+        const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo, shouldCreateUser: false } });
+        busy(button, false);
+        if (error) message(loginMessage, `تعذر إرسال رابط الدخول: ${error.message}`, 'error');
+        else message(loginMessage, 'أُرسل رابط دخول مؤقت إلى بريدك إذا كان مسجلًا كمستخدم مسؤول. افتحه من نفس المتصفح.', 'success');
+      });
+      $('#new-program').addEventListener('click', () => { resetForm(); renderList(); form.scrollIntoView({ behavior: 'smooth' }); });
+      $('#reset-form').addEventListener('click', () => { resetForm(); renderList(); message(appMessage, ''); });
+      $('#refresh-list').addEventListener('click', async () => { try { await loadPrograms(); message(appMessage, 'تم تحديث القائمة.', 'success'); } catch (error) { message(appMessage, `تعذر التحديث: ${error.message}`, 'error'); } });
+      $('#image-file').addEventListener('change', () => {
+        const file = $('#image-file').files[0];
+        if (!file) return;
+        if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); $('#image-file').value = ''; return; }
+        $('#image-preview').src = URL.createObjectURL(file);
+      });
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = $('#save-program');
+        busy(button, true, 'جارٍ الحفظ…'); message(appMessage, '');
+        try {
+          const row = formData();
+          row.image_url = await uploadImage(row.slug);
+          if (!row.image_url) throw new Error('أضف صورة للبرنامج أو اكتب رابط صورة في البيانات.');
+          if (originalSlug && originalSlug !== row.slug) {
+            const { error: updateError } = await client.from('programs').update(row).eq('slug', originalSlug);
+            if (updateError) throw updateError;
+          } else {
+            const { error: saveError } = await client.from('programs').upsert(row, { onConflict: 'slug' });
+            if (saveError) throw saveError;
+          }
+          await loadPrograms();
+          const saved = programs.find((item) => item.slug === row.slug);
+          if (saved) fillForm(saved); else resetForm();
+          message(appMessage, 'تم حفظ البرنامج بنجاح. قد يستغرق ظهور التغيير على الموقع لحظات.', 'success');
+        } catch (error) { message(appMessage, `لم يتم الحفظ: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+        finally { busy(button, false); }
+      });
+      $('#delete-program').addEventListener('click', async () => {
+        const row = programs.find((item) => item.slug === originalSlug);
+        if (!row || !window.confirm(`هل أنت متأكد من حذف «${row.title}» نهائيًا؟`)) return;
+        const button = $('#delete-program'); busy(button, true, 'جارٍ الحذف…');
+        try {
+          const { error } = await client.from('programs').delete().eq('slug', row.slug);
+          if (error) throw error;
+          await loadPrograms(); resetForm(); message(appMessage, 'تم حذف البرنامج.', 'success');
+        } catch (error) { message(appMessage, `تعذر الحذف: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+        finally { busy(button, false); }
+      });
+      $('#signout').addEventListener('click', async () => { await client.auth.signOut(); window.location.reload(); });
+      client.auth.getSession().then(({ data, error }) => {
+        if (error) { message(loginMessage, error.message, 'error'); return; }
+        if (data.session?.user) showAdmin(data.session.user);
+      });
+      client.auth.onAuthStateChange((_event, session) => { if (session?.user) showAdmin(session.user); });
+    })();
+  </script>
+</body>
+</html>
