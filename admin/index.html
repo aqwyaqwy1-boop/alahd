@@ -16,7 +16,7 @@
     .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:#111;color:white;transition:.15s}.btn:hover{transform:translateY(-1px);background:#353535}.btn.gold{background:var(--gold);color:#171717}.btn.outline{background:white;color:#222;border:1px solid var(--line)}.btn.danger{background:#fff1f2;color:#a11;border:1px solid #fecaca}.btn:disabled{opacity:.55;cursor:wait;transform:none}
     .field{display:grid;gap:6px}.field label{font-weight:800;font-size:14px}.field input,.field textarea{width:100%;border:1px solid #ddd8cf;border-radius:10px;padding:11px 12px;background:white;color:#171717;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5a6232b}.field textarea{min-height:82px;resize:vertical}.field small{font-size:12px;color:var(--muted)}.login-form{display:grid;gap:14px;margin-top:20px}
     .app{display:none}.toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.toolbar h1{margin:0 0 5px;font-size:30px}.toolbar p{margin:0}.content{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.list{display:grid;gap:9px;max-height:70vh;overflow:auto}.program-item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:right;width:100%}.program-item:hover,.program-item.active{border-color:var(--gold);background:#fffaf0}.thumb{width:58px;height:52px;flex:0 0 58px;object-fit:cover;border-radius:9px;background:#eee}.item-title{font-weight:800}.item-meta{font-size:12px;color:var(--muted);margin-top:3px}.empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-    .form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.form-head h2{margin:0;font-size:24px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;font-weight:800}.check input{width:18px;height:18px;accent-color:#c9850f}.file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preview{width:110px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}.footnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #aaa;border-top-color:#222;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}
+    .form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.form-head h2{margin:0;font-size:24px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;font-weight:800}.check input{width:18px;height:18px;accent-color:#c9850f}.file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preview{width:110px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}.hero-card{padding:17px}.hero-card h3{margin:0 0 10px;font-size:18px}.hero-preview{width:100%;height:210px;object-fit:cover;border-radius:12px;background:#111}.hero-card .field{margin-top:10px}.hero-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}@media(max-width:850px){.hero-grid{grid-template-columns:1fr}}.footnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #aaa;border-top-color:#222;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:850px){.content{grid-template-columns:1fr}.list{max-height:260px}.toolbar{align-items:center}}@media(max-width:560px){.top{padding:14px 16px}.top-actions{gap:8px}.wrap{margin:18px auto;padding:0 12px}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.title,.toolbar h1{font-size:25px}.toolbar{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
@@ -42,6 +42,15 @@
     <section id="app-panel" class="app">
       <div class="toolbar"><div><span class="eyebrow">إدارة المحتوى</span><h1>برامج العمرة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold"><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
       <div id="app-message" class="notice" hidden></div>
+      <section class="panel" style="margin-bottom:20px" aria-labelledby="hero-media-title">
+        <div class="form-head"><div><h2 id="hero-media-title">صور وفيديوهات واجهة البداية</h2><p class="muted">غيّر الوسائط الثلاث بجانب عنوان «عمرة تريح القلب وتنير الروح».</p></div><span class="eyebrow">الموقع يحدّثها للزوار</span></div>
+        <div class="hero-grid">
+          <article class="panel hero-card" data-hero-card="right"><h3>الإطار الأيمن</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/medina.jpg" alt="معاينة الإطار الأيمن"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: المسجد النبوي"></div></article>
+          <article class="panel hero-card" data-hero-card="center"><h3>الإطار الأوسط</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/kaaba.jpg" alt="معاينة الإطار الأوسط"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: الكعبة المشرفة"></div></article>
+          <article class="panel hero-card" data-hero-card="left"><h3>الإطار الأيسر</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/pilgrims.jpg" alt="معاينة الإطار الأيسر"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: معتمرون في الحرم"></div></article>
+        </div>
+        <div class="hero-actions"><p class="footnote" style="margin:0">الصور يمكن رفعها إلى Supabase أو استخدام رابط HTTPS. الفيديو حاليًا عبر رابط مباشر لملف MP4 أو WebM؛ رفع ملفات الفيديو غير متاح في مخزن الصور الحالي.</p><button id="save-hero-media" class="btn gold" type="button"><i class="fa-solid fa-floppy-disk"></i> حفظ وسائط الواجهة</button></div>
+      </section>
       <div class="content">
         <aside class="panel">
           <div class="list-head"><strong>البرامج الموجودة</strong><button id="refresh-list" class="btn outline" title="تحديث القائمة" aria-label="تحديث القائمة"><i class="fa-solid fa-rotate"></i></button></div>
@@ -94,6 +103,7 @@
       const form = $('#program-form');
       let originalSlug = null;
       let programs = [];
+      const heroDefaults = { right: ['assets/medina.jpg', 'المدينة المنورة'], center: ['assets/kaaba.jpg', 'الكعبة المشرفة'], left: ['assets/pilgrims.jpg', 'معتمرون في الحرم'] };
 
       function message(target, text, kind = '') {
         target.textContent = text;
@@ -164,6 +174,63 @@
         renderList();
         return programs;
       }
+      function setHeroPreview(card, type, url) {
+        const image = card.querySelector('[data-preview-image]');
+        const video = card.querySelector('[data-preview-video]');
+        const resolved = /^https:\/\//i.test(url) ? url : window.umrahAssetUrl(url);
+        if (type === 'video' && resolved) {
+          image.hidden = true; video.hidden = false; video.src = resolved; video.load();
+          video.play().catch(() => {});
+        } else {
+          video.pause(); video.removeAttribute('src'); video.load(); video.hidden = true;
+          image.hidden = false; image.src = resolved || window.umrahAssetUrl(heroDefaults[card.dataset.heroCard][0]);
+        }
+      }
+      async function loadHeroMedia() {
+        const { data, error } = await client.from('hero_media').select('slot,media_type,media_url,alt_text');
+        if (error) throw error;
+        for (const slot of Object.keys(heroDefaults)) {
+          const card = document.querySelector(`[data-hero-card="${slot}"]`);
+          const row = (data || []).find((item) => item.slot === slot) || { slot, media_type: 'image', media_url: heroDefaults[slot][0], alt_text: heroDefaults[slot][1] };
+          card.querySelector('[data-media-type]').value = row.media_type;
+          card.querySelector('[data-media-url]').value = /^https:\/\//i.test(row.media_url) ? row.media_url : '';
+          card.querySelector('[data-media-alt]').value = row.alt_text || '';
+          card.querySelector('[data-image-picker]').hidden = row.media_type !== 'image';
+          setHeroPreview(card, row.media_type, row.media_url);
+        }
+      }
+      async function saveHeroMedia() {
+        const button = $('#save-hero-media'); busy(button, true, 'جارٍ الحفظ…'); message(appMessage, '');
+        try {
+          const rows = [];
+          for (const slot of Object.keys(heroDefaults)) {
+            const card = document.querySelector(`[data-hero-card="${slot}"]`);
+            const type = card.querySelector('[data-media-type]').value;
+            const file = card.querySelector('[data-media-file]').files[0];
+            let url = card.querySelector('[data-media-url]').value.trim();
+            if (type === 'image' && file) {
+              if (!validImageFile(file)) throw new Error('نوع الصورة غير مدعوم أو حجمها أكبر من 8MB.');
+              const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' })[file.type];
+              const path = `hero/${slot}/${crypto.randomUUID()}.${extension}`;
+              const { error } = await client.storage.from('program-images').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false });
+              if (error) throw error;
+              url = client.storage.from('program-images').getPublicUrl(path).data.publicUrl;
+            }
+            if (type === 'video' && !/\.mp4(?:$|[?#])|\.webm(?:$|[?#])/i.test(url)) throw new Error('أدخل رابط HTTPS مباشر ينتهي بـ MP4 أو WebM للفيديو.');
+            if (url && !/^https:\/\//i.test(url)) throw new Error('الرابط يجب أن يبدأ بـ https://.');
+            if (type === 'image' && !url) url = heroDefaults[slot][0];
+            if (!url) throw new Error('أضف رابطًا للوسيط أو ارفع صورة لكل إطار.');
+            rows.push({ slot, media_type: type, media_url: url, alt_text: card.querySelector('[data-media-alt]').value.trim() || heroDefaults[slot][1], updated_at: new Date().toISOString() });
+          }
+          const { error } = await client.from('hero_media').upsert(rows, { onConflict: 'slot' });
+          if (error) throw error;
+          await loadHeroMedia();
+          document.querySelectorAll('[data-hero-card]').forEach((card) => { card.querySelector('[data-media-file]').value = ''; });
+          message(appMessage, 'تم حفظ وسائط واجهة البداية. ستظهر للزوار بعد تحديث الصفحة.', 'success');
+        } catch (error) { message(appMessage, `تعذر حفظ الوسائط: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+        finally { busy(button, false); }
+      }
+
       async function showAdmin(user) {
         const { data, error } = await client.rpc('is_site_admin');
         if (error || data !== true) {
@@ -173,8 +240,8 @@
         }
         loginPanel.hidden = true; appPanel.style.display = 'block'; $('#signout').hidden = false;
         $('#signed-in-as').textContent = `تم تسجيل الدخول: ${user.email || ''}`;
-        try { await loadPrograms(); resetForm(); }
-        catch (error) { message(appMessage, `تعذر تحميل البرامج: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+        try { await Promise.all([loadPrograms(), loadHeroMedia()]); resetForm(); }
+        catch (error) { message(appMessage, `تعذر تحميل بيانات الإدارة: ${error.message || 'خطأ غير معروف'}`, 'error'); }
       }
       function formData() {
         const row = {};
@@ -211,6 +278,20 @@
         busy(button, false);
         if (error) message(loginMessage, `تعذر إرسال رابط الدخول: ${error.message}`, 'error');
         else message(loginMessage, 'أُرسل رابط دخول مؤقت إلى بريدك إذا كان مسجلًا كمستخدم مسؤول. افتحه من نفس المتصفح.', 'success');
+      });
+      $('#save-hero-media').addEventListener('click', saveHeroMedia);
+      document.querySelectorAll('[data-hero-card]').forEach((card) => {
+        card.querySelector('[data-media-type]').addEventListener('change', (event) => {
+          card.querySelector('[data-image-picker]').hidden = event.target.value !== 'image';
+          setHeroPreview(card, event.target.value, card.querySelector('[data-media-url]').value.trim());
+        });
+        card.querySelector('[data-media-url]').addEventListener('input', () => setHeroPreview(card, card.querySelector('[data-media-type]').value, card.querySelector('[data-media-url]').value.trim()));
+        card.querySelector('[data-media-file]').addEventListener('change', (event) => {
+          const file = event.target.files[0]; if (!file) return;
+          if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); event.target.value = ''; return; }
+          const image = card.querySelector('[data-preview-image]');
+          card.querySelector('[data-preview-video]').hidden = true; image.hidden = false; image.src = URL.createObjectURL(file);
+        });
       });
       $('#new-program').addEventListener('click', () => { resetForm(); renderList(); form.scrollIntoView({ behavior: 'smooth' }); });
       $('#reset-form').addEventListener('click', () => { resetForm(); renderList(); message(appMessage, ''); });
