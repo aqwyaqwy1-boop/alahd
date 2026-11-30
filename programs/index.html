@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="تفاصيل برنامج العمرة من تسهيل العمرة: المدة والإقامة والخدمات والسعر الاسترشادي.">
+    <title>تفاصيل برنامج العمرة | تسهيل العمرة</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Tajawal', 'sans-serif'] }, colors: { brandYellow: '#F5A623', brandDark: '#111111', brandBg: '#FCFAF6' } } } };
+    </script>
+    <style>
+        body { background:#FCFAF6; color:#111; font-family:'Tajawal',sans-serif; }
+        .detail-card { background:#fff; border:1px solid #e9e5dc; border-radius:18px; box-shadow:0 10px 30px -16px rgba(0,0,0,.14); }
+        .crumb a:hover { color:#c47e08; }
+        .suggestion-card { border:1px solid #e9e5dc; transition:.25s ease; }
+        .suggestion-card:hover { transform:translateY(-4px); border-color:#F5A623; box-shadow:0 12px 24px -16px rgba(0,0,0,.2); }
+    </style>
+</head>
+<body class="antialiased">
+    <header class="sticky top-0 z-40 bg-brandBg/95 backdrop-blur border-b border-gray-200">
+        <div class="container mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-5">
+            <a href="../#home" class="flex items-center gap-3" aria-label="تسهيل العمرة - الرئيسية">
+                <span class="w-11 h-10 bg-brandDark rounded-lg flex items-center justify-center"><i class="fa-solid fa-kaaba text-brandYellow text-lg"></i></span>
+                <span class="text-xl md:text-2xl font-extrabold">تسهيل العمرة</span>
+            </a>
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-bold text-gray-600" aria-label="القائمة الرئيسية">
+                <a href="../#home" class="hover:text-brandDark">الرئيسية</a>
+                <a href="../#features" class="hover:text-brandDark">مميزاتنا</a>
+                <a href="../#packages" class="hover:text-brandDark">باقاتنا</a>
+                <a href="../#faq" class="hover:text-brandDark">أسئلة شائعة</a>
+            </nav>
+            <a href="https://wa.me/201012345678?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-extrabold px-4 md:px-5 py-2.5 rounded-full text-sm hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp ml-1"></i> استفسر</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-5 md:px-8 py-8 md:py-12">
+        <nav class="crumb flex flex-wrap items-center gap-2 text-sm text-gray-500 font-bold mb-8" aria-label="مسار التنقل">
+            <a href="../#home">الرئيسية</a><i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <a href="../#packages">برامج العمرة</a><i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <span id="breadcrumb-title" class="text-brandDark" aria-current="page">تفاصيل البرنامج</span>
+        </nav>
+
+        <div id="program-detail">
+            <div class="detail-card overflow-hidden grid lg:grid-cols-[1.1fr_.9fr]">
+                <div class="min-h-[260px] lg:min-h-[470px] bg-gray-200"><img id="program-image" src="../assets/makkah-landmark.jpg" alt="برنامج العمرة" class="w-full h-full object-cover"></div>
+                <div class="p-6 md:p-10 flex flex-col justify-center">
+                    <span id="program-badge" class="self-start bg-brandYellow text-brandDark px-4 py-1 rounded-full text-sm font-extrabold">برنامج عمرة</span>
+                    <div class="flex flex-wrap items-center justify-between gap-4 mt-5">
+                        <h1 id="program-title" class="text-3xl md:text-4xl font-extrabold">تفاصيل برنامج العمرة</h1>
+                        <span class="bg-brandYellow/20 text-brandDark rounded-xl px-4 py-2 font-extrabold"><i class="fa-solid fa-tag text-brandYellow ml-1"></i><span id="program-price">—</span></span>
+                    </div>
+                    <p id="program-duration" class="text-gray-600 font-bold mt-3"></p>
+                    <p id="program-route" class="text-sm text-gray-600 mt-3 leading-relaxed"></p>
+                    <p id="program-summary" class="text-gray-600 leading-8 mt-5"></p>
+                    <a id="program-whatsapp" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-brandDark text-white rounded-xl px-6 py-4 font-extrabold mt-7 hover:bg-brandYellow hover:text-brandDark transition"><i class="fa-brands fa-whatsapp text-2xl text-brandYellow"></i> استفسر عن هذا البرنامج</a>
+                </div>
+            </div>
+
+            <section class="mt-8 md:mt-10" aria-labelledby="overview-title">
+                <div class="mb-5">
+                    <span class="text-brandYellow font-extrabold text-sm">معلومات البرنامج</span>
+                    <h2 id="overview-title" class="text-2xl md:text-3xl font-extrabold mt-1">نبذة عن الرحلة وتفاصيلها</h2>
+                </div>
+                <p id="program-overview" class="detail-card p-6 md:p-8 text-gray-700 leading-8"></p>
+            </section>
+
+            <section class="grid md:grid-cols-2 gap-5 mt-6" aria-label="تفاصيل الرحلة والإقامة">
+                <article class="detail-card p-6 md:p-7">
+                    <h2 class="font-extrabold text-xl mb-5"><i class="fa-regular fa-calendar text-brandYellow ml-2"></i> مدة الرحلة</h2>
+                    <p id="program-days" class="font-bold text-gray-700"></p>
+                </article>
+                <article class="detail-card p-6 md:p-7">
+                    <h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-plane text-brandYellow ml-2"></i> شركة ومسار الطيران</h2>
+                    <p id="program-airline" class="font-bold text-gray-700 leading-7"></p>
+                </article>
+                <article class="detail-card p-6 md:p-7">
+                    <h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-hotel text-brandYellow ml-2"></i> فندق مكة المكرمة</h2>
+                    <p id="program-makkah" class="font-bold text-gray-700 leading-7"></p>
+                </article>
+                <article class="detail-card p-6 md:p-7">
+                    <h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-mosque text-brandYellow ml-2"></i> فندق المدينة المنورة</h2>
+                    <p id="program-madinah" class="font-bold text-gray-700 leading-7"></p>
+                </article>
+            </section>
+
+            <section class="detail-card p-6 md:p-8 mt-6" aria-labelledby="services-title">
+                <h2 id="services-title" class="font-extrabold text-xl md:text-2xl mb-5">الخدمات المشمولة في البرنامج</h2>
+                <ul id="program-services" class="grid sm:grid-cols-2 gap-3"></ul>
+            </section>
+
+            <section class="bg-brandDark text-white rounded-3xl p-6 md:p-9 mt-6 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div><p class="text-gray-300 text-sm font-bold">السعر الاسترشادي للفرد</p><p id="program-price-large" class="text-brandYellow text-3xl font-extrabold mt-1"></p><p class="text-gray-400 text-xs mt-2">السعر والخدمات قابلان للتغيير حسب الموسم والتوافر.</p></div>
+                <a id="program-cta" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brandYellow text-brandDark font-extrabold px-7 py-4 hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp text-2xl"></i> استفسر عن البرنامج الآن</a>
+            </section>
+
+            <section class="mt-12" aria-labelledby="suggestions-title">
+                <div class="flex items-end justify-between gap-4 mb-5">
+                    <div><span class="text-brandYellow font-extrabold text-sm">قد يناسبك أيضاً</span><h2 id="suggestions-title" class="text-2xl md:text-3xl font-extrabold mt-1">برامج عمرة أخرى</h2></div>
+                    <a href="../#packages" class="hidden sm:inline-flex items-center gap-2 text-sm font-extrabold hover:text-yellow-700">كل البرامج <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div id="program-suggestions" class="grid md:grid-cols-2 gap-4"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-brandDark text-gray-300 mt-14">
+        <div class="container mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+            <span class="font-extrabold text-white">تسهيل العمرة</span><span>جميع الحقوق محفوظة © 2026 تسهيل العمرة.</span>
+        </div>
+    </footer>
+
+    <script>
+        const programs = {
+            basic: {
+                title: 'الباقة الأساسية', badge: 'عمرة اقتصادية', duration: '7 ليالٍ', days: 'إقامة 7 ليالٍ في مكة المكرمة.', price: '12,500 ج.م',
+                image: '../assets/makkah-landmark.jpg', summary: 'خيار أساسي لمن يبحث عن برنامج عمرة مكتمل بأقل تكلفة، مع إقامة مريحة وتنقلات منظمة.',
+                route: 'تذاكر الطيران وفق تفاصيل العرض؛ الناقل ومسار الرحلة يُؤكدان قبل الحجز.', airline: 'تذاكر الطيران ضمن تفاصيل العرض. تُراجع شركة الطيران ومسار الرحلة عند تأكيد الحجز.',
+                makkah: 'فندق قريب من الحرم. يرسل اسم الفندق وموقعه قبل تأكيد الحجز.', madinah: 'لا تشمل الإقامة في المدينة المنورة بحسب تفاصيل هذه الباقة المنشورة.',
+                overview: 'برنامج عمرة اقتصادي مدته 7 ليالٍ في مكة المكرمة. يشمل الإقامة في فندق قريب من الحرم، والنقل من وإلى المطار، وتأشيرة العمرة. تفاصيل الرحلة النهائية واسم الفندق تؤكد كتابياً قبل الدفع.',
+                services: ['إقامة 7 ليالٍ في مكة', 'فندق قريب من الحرم', 'نقل من وإلى المطار', 'تأشيرة العمرة'],
+                whatsapp: 'أريد الاستفسار عن الباقة الأساسية للعمرة'
+            },
+            madinah: {
+                title: 'عمرة والمدينة', badge: 'مكة والمدينة', duration: '10 ليالٍ', days: 'برنامج 10 ليالٍ في مكة المكرمة والمدينة المنورة؛ توزيع الليالي بين المدينتين يُؤكد عند الحجز.', price: '21,000 ج.م',
+                image: '../assets/medina.jpg', summary: 'برنامج يشمل مكة والمدينة، وخيارات انتقال وزيارة للمسجد النبوي.',
+                route: 'يشمل الانتقال بقطار الحرمين (الدرجة الاقتصادية)؛ تفاصيل الطيران ومساره تُؤكد مع العرض.', airline: 'تذاكر الطيران ضمن البرنامج وفق تفاصيل العرض. الناقل والمسار غير محددين في المعلومات الحالية ويؤكدان قبل الحجز.',
+                makkah: 'اسم فندق مكة المكرمة يُؤكد مع تفاصيل العرض قبل الحجز.', madinah: 'اسم فندق المدينة المنورة يُؤكد مع تفاصيل العرض قبل الحجز.',
+                overview: 'برنامج مدته 10 ليالٍ يجمع مكة المكرمة والمدينة المنورة. يتضمن قطار الحرمين بالدرجة الاقتصادية، ونقل VIP من المطار، ووجبات إفطار، وزيارة المسجد النبوي. أسماء الفنادق وتوزيع الإقامة بين المدينتين تُثبت قبل الدفع.',
+                services: ['إقامة 10 ليالٍ في مكة والمدينة', 'قطار الحرمين – الدرجة الاقتصادية', 'نقل VIP من المطار', 'وجبات إفطار', 'زيارة المسجد النبوي'],
+                whatsapp: 'أريد الاستفسار عن برنامج العمرة والمدينة'
+            },
+            vip: {
+                title: 'برنامج 14 ليلة VIP', badge: 'عمرة مميزة', duration: '14 ليلة', days: 'إقامة 14 ليلة VIP؛ تفاصيل توزيع الإقامة تؤكد قبل الحجز.', price: '38,000 ج.م',
+                image: '../assets/transport.jpg', summary: 'برنامج متكامل بإقامة فندقية ممتازة وخدمات خاصة طوال الرحلة.',
+                route: 'شركة الطيران ومسار الرحلة يؤكدان عند تثبيت العرض.', airline: 'تفاصيل شركة الطيران ومسار الرحلة تُراجع مع فريق الحجز قبل تأكيد البرنامج.',
+                makkah: 'فندق 5 نجوم بإطلالة على الحرم. اسم الفندق النهائي يؤكد كتابياً قبل الدفع.', madinah: 'اسم فندق المدينة المنورة يُؤكد مع تفاصيل العرض قبل الحجز.',
+                overview: 'برنامج عمرة VIP مدته 14 ليلة، ويشمل فندقاً من فئة 5 نجوم بإطلالة على الحرم، وسيارة خاصة طوال الرحلة، ووجبات الإفطار والعشاء، وجولات في المعالم الإسلامية. يؤكد اسم الفندق ومسار الرحلة والشروط قبل الدفع.',
+                services: ['إقامة 14 ليلة VIP', 'فندق 5 نجوم بإطلالة على الحرم', 'سيارة خاصة طوال الرحلة', 'وجبات إفطار وعشاء', 'جولات في المعالم الإسلامية'],
+                whatsapp: 'أريد الاستفسار عن برنامج عمرة VIP لمدة 14 ليلة'
+            }
+        };
+        const params = new URLSearchParams(location.search);
+        const id = params.get('id');
+        const program = programs[id];
+        const detail = document.getElementById('program-detail');
+        if (!program) {
+            document.title = 'البرنامج غير موجود | تسهيل العمرة';
+            detail.innerHTML = '<div class="detail-card p-8 text-center"><h1 class="text-3xl font-extrabold mb-3">البرنامج غير موجود</h1><p class="text-gray-600 mb-6">ارجع إلى قائمة البرامج واختر البرنامج الذي تريد معرفة تفاصيله.</p><a href="../#packages" class="inline-block bg-brandDark text-white px-6 py-3 rounded-xl font-bold">العودة إلى برامج العمرة</a></div>';
+        } else {
+            document.title = program.title + ' | تسهيل العمرة';
+            document.getElementById('breadcrumb-title').textContent = program.title;
+            document.getElementById('program-badge').textContent = program.badge;
+            document.getElementById('program-title').textContent = program.title;
+            document.getElementById('program-price').textContent = program.price;
+            document.getElementById('program-price-large').textContent = program.price;
+            document.getElementById('program-duration').textContent = 'رحلة عمرة ' + program.duration;
+            document.getElementById('program-days').textContent = program.days;
+            document.getElementById('program-route').textContent = program.route;
+            document.getElementById('program-summary').textContent = program.summary;
+            document.getElementById('program-overview').textContent = program.overview;
+            document.getElementById('program-airline').textContent = program.airline;
+            document.getElementById('program-makkah').textContent = program.makkah;
+            document.getElementById('program-madinah').textContent = program.madinah;
+            document.getElementById('program-image').src = program.image;
+            document.getElementById('program-image').alt = program.title;
+            const wa = 'https://wa.me/201012345678?text=' + encodeURIComponent(program.whatsapp);
+            document.getElementById('program-whatsapp').href = wa;
+            document.getElementById('program-cta').href = wa;
+            document.getElementById('program-services').innerHTML = program.services.map(item => '<li class="rounded-xl bg-brandBg px-4 py-3 text-sm font-bold"><i class="fa-solid fa-check text-brandYellow ml-2"></i>' + item + '</li>').join('');
+            document.getElementById('program-suggestions').innerHTML = Object.entries(programs).filter(([key]) => key !== id).map(([key, other]) => '<a class="suggestion-card bg-white rounded-2xl p-5 flex items-center justify-between gap-4" href="?id=' + key + '"><span><span class="block text-xs text-brandYellow font-extrabold mb-1">' + other.badge + '</span><span class="font-extrabold">' + other.title + '</span><span class="block text-xs text-gray-500 mt-1">' + other.duration + ' · ' + other.price + '</span></span><i class="fa-solid fa-arrow-left text-brandYellow"></i></a>').join('');
+        }
+    </script>
+</body>
+</html>

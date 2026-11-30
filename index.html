@@ -123,23 +123,10 @@
             color: #F5A623;
             box-shadow: 0 8px 20px rgba(17, 17, 17, 0.13);
         }
-        .package-dialog {
-            width: min(720px, calc(100% - 28px));
-            max-height: min(88vh, 850px);
-            padding: 0;
-            border: 0;
-            border-radius: 24px;
-            color: #111;
-            background: #FCFAF6;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
-        }
-        .package-dialog::backdrop { background: rgba(17, 17, 17, 0.68); backdrop-filter: blur(5px); }
-        .package-dialog-content { max-height: min(88vh, 850px); overflow-y: auto; }
-        .package-dialog-close { width: 42px; height: 42px; flex: 0 0 auto; }
-        @media (max-width: 640px) {
-            .package-dialog { width: calc(100% - 20px); border-radius: 20px; }
-            .package-dialog-content { max-height: 88vh; }
-        }
+        .package-badge { background: #F5A623; color: #111; }
+        .package-meta { border-bottom: 1px solid #eeeae2; }
+        .package-details-link { background: #111; color: #fff; transition: all 0.25s ease; }
+        .package-details-link:hover { background: #F5A623; color: #111; transform: translateY(-2px); }
 
         /* تنسيق الأسئلة الشائعة */
         .faq-item { transition: all 0.3s ease; }
@@ -258,116 +245,95 @@
         </div>
     </section>
 
-    <!-- قسم برامج العمرة -->
+    <!-- قسم برامج العمرة - مستوحى من ترتيب بطاقات المرجع بهوية تسهيل العمرة -->
     <section id="packages" class="py-24 bg-brandBg relative">
         <div class="container mx-auto px-6">
-            <div class="text-center mb-10" data-aos="fade-up">
-                <span class="inline-flex items-center gap-2 rounded-full border border-brandYellow/40 bg-white px-4 py-1.5 text-sm font-bold text-gray-600">
-                    <i class="fa-solid fa-kaaba text-brandYellow"></i> باقات تسهيل العمرة
-                </span>
-                <h2 class="text-4xl md:text-5xl font-extrabold mt-5 mb-4">برامج العمرة <span class="highlight-yellow">المصممة بعناية</span></h2>
-                <p class="text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">قارن بين مدد الإقامة والخدمات، واختر البرنامج الأقرب لاحتياجك. تفاصيل كل رحلة تُؤكَّد مع فريقنا قبل الحجز.</p>
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-brandYellow font-bold text-sm">رحلات العمرة</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-3 mb-4">برامج العمرة المصممة بعناية</h2>
+                <p class="text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">برامج متنوعة بمدد وخدمات مختلفة، لتختار ما يناسب رحلتك وتراجع تفاصيله قبل الحجز.</p>
             </div>
 
-            <div class="flex justify-center overflow-x-auto pb-3 mb-9" role="group" aria-label="تصفية برامج العمرة" data-aos="fade-up">
-                <div class="inline-flex gap-2 rounded-full border border-gray-200 bg-white/70 p-2">
-                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="true" onclick="filterPackages('all', this)">كل البرامج</button>
-                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('economy', this)">اقتصادية</button>
-                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('madinah', this)">مكة والمدينة</button>
-                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('vip', this)">مميزة VIP</button>
+            <div class="flex justify-center overflow-x-auto pb-3 mb-10" role="group" aria-label="تصفية برامج العمرة" data-aos="fade-up">
+                <div class="inline-flex gap-2 rounded-full bg-white p-2 shadow-sm border border-gray-200">
+                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="true" onclick="filterPackages('all', this)">الكل</button>
+                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('economy', this)">عمرة اقتصادية</button>
+                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('madinah', this)">عمرة مكة والمدينة</button>
+                    <button type="button" class="package-filter rounded-full px-5 py-2.5 text-sm font-bold" aria-pressed="false" onclick="filterPackages('vip', this)">عمرة مميزة</button>
                 </div>
             </div>
 
-            <div id="package-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-7 items-stretch">
+            <div id="package-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-7 items-start">
                 <article class="pricing-card package-card" data-category="economy" data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-52 w-full overflow-hidden relative">
-                        <span class="absolute top-4 right-4 z-10 rounded-full bg-white/95 px-4 py-1.5 text-xs font-extrabold text-brandDark shadow">اختيار اقتصادي</span>
-                        <img src="assets/makkah-landmark.jpg" alt="مشهد لمكة المكرمة ضمن الباقة الأساسية" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <span class="absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1">عمرة اقتصادية</span>
+                        <img src="assets/makkah-landmark.jpg" alt="مشهد من مكة المكرمة لبرنامج العمرة الاقتصادية" class="w-full h-full object-cover" loading="lazy">
                     </div>
-                    <div class="p-6 md:p-7 flex flex-col flex-grow">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <div><p class="text-xs font-bold text-brandYellow mb-1">عمرة 7 ليالٍ</p><h3 class="text-2xl font-extrabold text-brandDark">الباقة الأساسية</h3></div>
-                            <span class="w-11 h-11 rounded-2xl bg-brandBg flex items-center justify-center text-brandYellow"><i class="fa-solid fa-kaaba text-lg"></i></span>
+                    <div class="p-6 flex flex-col text-center">
+                        <p class="text-sm text-gray-500 font-bold mb-2">7 ليالٍ</p>
+                        <h3 class="text-2xl font-extrabold text-brandDark mb-3">الباقة الأساسية</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">رحلة عمرة بإقامة في مكة المكرمة وخدمات أساسية منظمة.</p>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق مكة المكرمة: قريب من الحرم</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق المدينة المنورة: غير مشمولة في البرنامج</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">الطيران: الناقل والمسار يؤكدان قبل الحجز</div>
+                        <div class="flex justify-center items-end gap-2 my-5">
+                            <span class="text-3xl font-extrabold text-brandDark">12,500</span><span class="text-sm text-gray-500 font-bold mb-1">ج.م</span>
                         </div>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-5">برنامج ميسر بإقامة في مكة، وخدمات أساسية منظمة من الوصول وحتى العودة.</p>
-                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-5">
-                            <li><i class="fa-solid fa-hotel text-brandYellow ml-2"></i> فندق قريب من الحرم</li>
-                            <li><i class="fa-solid fa-car text-brandYellow ml-2"></i> نقل من وإلى المطار</li>
-                            <li><i class="fa-solid fa-passport text-brandYellow ml-2"></i> تأشيرة العمرة</li>
-                            <li><i class="fa-solid fa-plane text-brandYellow ml-2"></i> تذاكر طيران وفق تفاصيل العرض</li>
-                        </ul>
-                        <div class="mt-auto">
-                            <div class="flex items-end justify-between gap-3 border-t border-gray-100 pt-5 mb-4">
-                                <span class="text-xs text-gray-500 font-bold">السعر الاسترشادي للفرد</span>
-                                <span class="text-2xl font-extrabold text-brandDark">12,500 <small class="text-sm text-gray-500">ج.م</small></span>
-                            </div>
-                            <button type="button" class="w-full rounded-xl bg-brandDark text-white font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-gray-800 transition" onclick="openPackageDetails('basic')">تفاصيل البرنامج <i class="fa-solid fa-arrow-left text-brandYellow"></i></button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="programs/?id=basic" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
+                            <a href="https://wa.me/201012345678" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="pricing-card package-card" data-category="madinah" data-aos="fade-up" data-aos-delay="200">
-                    <div class="h-52 w-full overflow-hidden relative">
-                        <span class="absolute top-4 right-4 z-10 rounded-full bg-brandYellow px-4 py-1.5 text-xs font-extrabold text-brandDark shadow">مكة والمدينة</span>
-                        <img src="assets/medina.jpg" alt="المسجد النبوي في المدينة المنورة" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <span class="absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1">مكة والمدينة</span>
+                        <img src="assets/medina.jpg" alt="المسجد النبوي ضمن برنامج مكة والمدينة" class="w-full h-full object-cover" loading="lazy">
                     </div>
-                    <div class="p-6 md:p-7 flex flex-col flex-grow">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <div><p class="text-xs font-bold text-brandYellow mb-1">برنامج 10 ليالٍ</p><h3 class="text-2xl font-extrabold text-brandDark">عمرة والمدينة</h3></div>
-                            <span class="w-11 h-11 rounded-2xl bg-brandBg flex items-center justify-center text-brandYellow"><i class="fa-solid fa-mosque text-lg"></i></span>
+                    <div class="p-6 flex flex-col text-center">
+                        <p class="text-sm text-gray-500 font-bold mb-2">10 ليالٍ</p>
+                        <h3 class="text-2xl font-extrabold text-brandDark mb-3">عمرة والمدينة</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">برنامج يجمع مكة المكرمة والمدينة المنورة وزيارة المسجد النبوي.</p>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق مكة المكرمة: يُؤكد قبل الحجز</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق المدينة المنورة: يُؤكد قبل الحجز</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">الانتقال بين المدينتين: قطار الحرمين</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">الطيران: الناقل والمسار يؤكدان قبل الحجز</div>
+                        <div class="flex justify-center items-end gap-2 my-5">
+                            <span class="text-3xl font-extrabold text-brandDark">21,000</span><span class="text-sm text-gray-500 font-bold mb-1">ج.م</span>
                         </div>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-5">يجمع بين مكة المكرمة والمدينة المنورة، مع وقت لزيارة المسجد النبوي.</p>
-                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-5">
-                            <li><i class="fa-solid fa-moon text-brandYellow ml-2"></i> إقامة 10 ليالٍ في مكة والمدينة</li>
-                            <li><i class="fa-solid fa-train text-brandYellow ml-2"></i> قطار الحرمين – الدرجة الاقتصادية</li>
-                            <li><i class="fa-solid fa-car text-brandYellow ml-2"></i> نقل VIP من المطار</li>
-                            <li><i class="fa-solid fa-utensils text-brandYellow ml-2"></i> إفطار يومي وزيارة المسجد النبوي</li>
-                        </ul>
-                        <div class="mt-auto">
-                            <div class="flex items-end justify-between gap-3 border-t border-gray-100 pt-5 mb-4">
-                                <span class="text-xs text-gray-500 font-bold">السعر الاسترشادي للفرد</span>
-                                <span class="text-2xl font-extrabold text-brandDark">21,000 <small class="text-sm text-gray-500">ج.م</small></span>
-                            </div>
-                            <button type="button" class="w-full rounded-xl bg-brandDark text-white font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-gray-800 transition" onclick="openPackageDetails('madinah')">تفاصيل البرنامج <i class="fa-solid fa-arrow-left text-brandYellow"></i></button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="programs/?id=madinah" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
+                            <a href="https://wa.me/201012345678" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="pricing-card package-card" data-category="vip" data-aos="fade-up" data-aos-delay="300">
-                    <div class="h-52 w-full overflow-hidden relative">
-                        <span class="absolute top-4 right-4 z-10 rounded-full bg-brandDark px-4 py-1.5 text-xs font-extrabold text-brandYellow shadow">تجربة VIP</span>
-                        <img src="assets/transport.jpg" alt="وسائل النقل والخدمات المريحة في رحلة العمرة" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" loading="lazy">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <span class="absolute top-4 right-4 z-10 rounded-full bg-brandDark text-brandYellow text-xs font-bold px-3 py-1">عمرة مميزة</span>
+                        <img src="assets/transport.jpg" alt="وسائل النقل ضمن برنامج العمرة المميز" class="w-full h-full object-cover" loading="lazy">
                     </div>
-                    <div class="p-6 md:p-7 flex flex-col flex-grow">
-                        <div class="flex items-start justify-between gap-3 mb-2">
-                            <div><p class="text-xs font-bold text-brandYellow mb-1">عمرة 14 ليلة</p><h3 class="text-2xl font-extrabold text-brandDark">برنامج VIP</h3></div>
-                            <span class="w-11 h-11 rounded-2xl bg-brandBg flex items-center justify-center text-brandYellow"><i class="fa-solid fa-star text-lg"></i></span>
+                    <div class="p-6 flex flex-col text-center">
+                        <p class="text-sm text-gray-500 font-bold mb-2">14 ليلة</p>
+                        <h3 class="text-2xl font-extrabold text-brandDark mb-3">برنامج VIP</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4">برنامج متكامل بإقامة فندقية وخدمات خاصة طوال الرحلة.</p>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق مكة المكرمة: 5 نجوم بإطلالة على الحرم</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">فندق المدينة المنورة: تفاصيله تؤكد قبل الحجز</div>
+                        <div class="package-meta py-3 text-sm text-gray-600">الطيران: الناقل والمسار يؤكدان قبل الحجز</div>
+                        <div class="flex justify-center items-end gap-2 my-5">
+                            <span class="text-3xl font-extrabold text-brandDark">38,000</span><span class="text-sm text-gray-500 font-bold mb-1">ج.م</span>
                         </div>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-5">إقامة فندقية مميزة وخدمات نقل ووجبات وجولات ضمن برنامج واحد.</p>
-                        <ul class="space-y-3 text-sm text-brandDark font-bold mb-5">
-                            <li><i class="fa-solid fa-hotel text-brandYellow ml-2"></i> إقامة 14 ليلة VIP</li>
-                            <li><i class="fa-solid fa-kaaba text-brandYellow ml-2"></i> فندق 5 نجوم بإطلالة على الحرم</li>
-                            <li><i class="fa-solid fa-car-side text-brandYellow ml-2"></i> سيارة خاصة طوال الرحلة</li>
-                            <li><i class="fa-solid fa-utensils text-brandYellow ml-2"></i> إفطار وعشاء وجولات بالمعالم الإسلامية</li>
-                        </ul>
-                        <div class="mt-auto">
-                            <div class="flex items-end justify-between gap-3 border-t border-gray-100 pt-5 mb-4">
-                                <span class="text-xs text-gray-500 font-bold">السعر الاسترشادي للفرد</span>
-                                <span class="text-2xl font-extrabold text-brandDark">38,000 <small class="text-sm text-gray-500">ج.م</small></span>
-                            </div>
-                            <button type="button" class="w-full rounded-xl bg-brandDark text-white font-bold py-3.5 flex items-center justify-center gap-2 hover:bg-gray-800 transition" onclick="openPackageDetails('vip')">تفاصيل البرنامج <i class="fa-solid fa-arrow-left text-brandYellow"></i></button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="programs/?id=vip" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
+                            <a href="https://wa.me/201012345678" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
             </div>
-
-            <p class="text-center text-xs md:text-sm text-gray-500 mt-8 leading-relaxed"><i class="fa-solid fa-circle-info text-brandYellow ml-1"></i> الأسعار والخدمات استرشادية وقابلة للتغيير حسب الموسم والتوافر. يُرجى تأكيد السعر واسم الفندق ومسار الرحلة كتابيًا قبل الدفع.</p>
+            <p class="text-center text-xs text-gray-500 mt-8 leading-relaxed">الأسعار استرشادية وقابلة للتغيير. يُؤكَّد السعر النهائي وأسماء الفنادق ومسار الرحلة كتابيًا قبل الدفع.</p>
         </div>
     </section>
-
-    <dialog id="package-dialog" class="package-dialog" aria-label="تفاصيل برنامج العمرة" onclick="closePackageDialogOnBackdrop(event)">
-        <div id="package-dialog-content" class="package-dialog-content"></div>
-    </dialog>
 
     <!-- قسم الأسئلة الشائعة (FAQ) -->
     <section id="faq" class="py-24 bg-white">
@@ -517,83 +483,6 @@
             document.querySelectorAll('.package-card').forEach(card => {
                 card.hidden = category !== 'all' && card.dataset.category !== category;
             });
-        }
-
-        const packageDetails = {
-            basic: {
-                title: 'الباقة الأساسية',
-                label: 'اختيار اقتصادي',
-                duration: '7 ليالٍ',
-                price: '12,500 ج.م',
-                summary: 'برنامج عمرة ميسر بإقامة في مكة المكرمة وخدمات أساسية منظمة.',
-                accommodation: 'فندق قريب من الحرم؛ يُؤكد اسم الفندق وموقعه كتابيًا قبل الدفع.',
-                flight: 'تذاكر طيران وفق تفاصيل العرض، ويُؤكد الناقل ومسار الرحلة قبل الحجز.',
-                services: ['إقامة 7 ليالٍ في مكة', 'نقل من وإلى المطار', 'تأشيرة العمرة'],
-                whatsapp: 'أريد الاستفسار عن الباقة الأساسية للعمرة'
-            },
-            madinah: {
-                title: 'عمرة والمدينة',
-                label: 'مكة والمدينة',
-                duration: '10 ليالٍ',
-                price: '21,000 ج.م',
-                summary: 'برنامج يجمع بين مكة المكرمة والمدينة المنورة ويتضمن زيارة المسجد النبوي.',
-                accommodation: 'الإقامة موزعة بين مكة والمدينة؛ أسماء الفنادق وعدد الليالي في كل مدينة تُؤكد قبل الحجز.',
-                flight: 'تذاكر الطيران ضمن البرنامج حسب التفاصيل المعلنة؛ الناقل والمسار يُحددان عند تأكيد العرض.',
-                services: ['قطار الحرمين – الدرجة الاقتصادية', 'نقل VIP من المطار', 'إفطار يومي', 'زيارة المسجد النبوي'],
-                whatsapp: 'أريد الاستفسار عن برنامج العمرة والمدينة'
-            },
-            vip: {
-                title: 'برنامج VIP',
-                label: 'تجربة مميزة',
-                duration: '14 ليلة',
-                price: '38,000 ج.م',
-                summary: 'برنامج إقامة فندقية مميزة مع خدمات نقل ووجبات وجولات ضمن الرحلة.',
-                accommodation: 'فندق 5 نجوم بإطلالة على الحرم؛ اسم الفندق ومعلومات الإقامة النهائية تُثبت قبل الدفع.',
-                flight: 'تفاصيل شركة الطيران ومسار الرحلة تُحدد عند تأكيد العرض.',
-                services: ['إقامة 14 ليلة VIP', 'سيارة خاصة طوال الرحلة', 'إفطار وعشاء', 'جولات في المعالم الإسلامية'],
-                whatsapp: 'أريد الاستفسار عن برنامج عمرة VIP لمدة 14 ليلة'
-            }
-        };
-
-        function openPackageDetails(packageId) {
-            const program = packageDetails[packageId];
-            const dialog = document.getElementById('package-dialog');
-            const content = document.getElementById('package-dialog-content');
-            if (!program || !dialog || !content) return;
-
-            const whatsappUrl = 'https://wa.me/201012345678?text=' + encodeURIComponent(program.whatsapp);
-            content.innerHTML = `
-                <div class="bg-brandDark text-white p-6 md:p-8 relative">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <span class="inline-flex rounded-full bg-brandYellow/15 text-brandYellow px-3 py-1 text-xs font-bold mb-3">${program.label}</span>
-                            <h2 id="package-dialog-title" class="text-2xl md:text-3xl font-extrabold">${program.title}</h2>
-                            <p class="text-gray-300 mt-2 leading-relaxed">${program.summary}</p>
-                        </div>
-                        <button type="button" class="package-dialog-close rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="إغلاق تفاصيل البرنامج" onclick="document.getElementById('package-dialog').close()"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                </div>
-                <div class="p-6 md:p-8">
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div class="rounded-2xl bg-white border border-gray-100 p-5"><p class="text-xs text-gray-500 font-bold mb-2"><i class="fa-regular fa-calendar text-brandYellow ml-1"></i> مدة الرحلة</p><p class="font-extrabold">${program.duration}</p></div>
-                        <div class="rounded-2xl bg-white border border-gray-100 p-5"><p class="text-xs text-gray-500 font-bold mb-2"><i class="fa-solid fa-hotel text-brandYellow ml-1"></i> الإقامة الفندقية</p><p class="font-bold text-sm leading-relaxed">${program.accommodation}</p></div>
-                        <div class="rounded-2xl bg-white border border-gray-100 p-5 sm:col-span-2"><p class="text-xs text-gray-500 font-bold mb-2"><i class="fa-solid fa-plane text-brandYellow ml-1"></i> الطيران ومسار الرحلة</p><p class="font-bold text-sm leading-relaxed">${program.flight}</p></div>
-                    </div>
-                    <div class="mt-6">
-                        <h3 class="font-extrabold text-lg mb-3">الخدمات المذكورة في البرنامج</h3>
-                        <ul class="grid sm:grid-cols-2 gap-3">${program.services.map(service => `<li class="rounded-xl bg-white border border-gray-100 px-4 py-3 text-sm font-bold"><i class="fa-solid fa-check text-brandYellow ml-2"></i>${service}</li>`).join('')}</ul>
-                    </div>
-                </div>
-                <div class="bg-white border-t border-gray-100 p-6 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="text-center sm:text-right"><p class="text-xs text-gray-500 font-bold">السعر الاسترشادي للفرد</p><p class="text-2xl font-extrabold text-brandDark mt-1">${program.price}</p></div>
-                    <a href="${whatsappUrl}" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brandYellow px-6 py-3.5 font-extrabold text-brandDark hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp text-xl"></i> استفسر عن هذا البرنامج</a>
-                </div>
-                <p class="px-6 md:px-8 py-4 text-xs text-gray-500 leading-relaxed">السعر والخدمات قابلة للتغيير حسب الموسم والتوافر. يُرجى تأكيد أسماء الفنادق ومسار الرحلة والشروط كتابيًا قبل الدفع.</p>`;
-            dialog.showModal();
-        }
-
-        function closePackageDialogOnBackdrop(event) {
-            if (event.target === event.currentTarget) event.currentTarget.close();
         }
     </script>
 </body>
