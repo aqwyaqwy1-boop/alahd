@@ -3,9 +3,9 @@
   const client = window.umrahSupabase;
   const stage = document.querySelector('.hero-media-stage');
   const fallback = {
-    right: { url: 'assets/hero-reel.mp4', alt: 'فيديو مميزات رحلة العمرة', media_type: 'video' },
+    right: { url: 'assets/medina.jpg', alt: 'المدينة المنورة', media_type: 'image' },
     center: { url: 'assets/kaaba-video.mp4', alt: 'فيديو الكعبة المشرفة', media_type: 'video' },
-    left: { url: 'assets/hero-reel-2.mp4', alt: 'فيديو رحلة العمرة', media_type: 'video' },
+    left: { url: 'assets/pilgrims.jpg', alt: 'معتمرون في الحرم', media_type: 'image' },
   };
 
   function reveal() {
