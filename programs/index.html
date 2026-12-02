@@ -4,8 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111111">
-    <meta name="description" content="تفاصيل برنامج العمرة من تسهيل العمرة: المدة والإقامة والخدمات والسعر الاسترشادي.">
-    <title>تفاصيل برنامج العمرة | تسهيل العمرة</title>
+    <title>تفاصيل برامج العمرة | تسهيل العمرة</title>
+    <meta name="description" content="تعرّف على تفاصيل برامج العمرة من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.">
+    <meta name="keywords" content="تفاصيل برامج العمرة، تسهيل العمرة، الإقامة، خدمات العمرة">
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://aqwyaqwy1-boop.github.io/umrah-site/programs/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="تسهيل العمرة">
+    <meta property="og:title" content="تفاصيل برامج العمرة | تسهيل العمرة">
+    <meta property="og:description" content="تعرّف على تفاصيل برامج العمرة من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.">
+    <meta property="og:url" content="https://aqwyaqwy1-boop.github.io/umrah-site/programs/">
+    <meta property="og:image" content="https://aqwyaqwy1-boop.github.io/umrah-site/assets/social-preview.jpg">
+    <meta property="og:image:alt" content="منظر لمكة المكرمة عند غروب الشمس">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="تفاصيل برامج العمرة | تسهيل العمرة">
+    <meta name="twitter:description" content="تعرّف على تفاصيل برامج العمرة من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.">
+    <meta name="twitter:image" content="https://aqwyaqwy1-boop.github.io/umrah-site/assets/social-preview.jpg">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -52,7 +66,7 @@
                     <span id="program-badge" class="self-start bg-brandYellow text-brandDark px-4 py-1 rounded-full text-sm font-extrabold">برنامج عمرة</span>
                     <div class="flex flex-wrap items-center justify-between gap-4 mt-5">
                         <h1 id="program-title" class="text-3xl md:text-4xl font-extrabold">تفاصيل برنامج العمرة</h1>
-                        <span class="bg-brandYellow/20 text-brandDark rounded-xl px-4 py-2 font-extrabold"><i class="fa-solid fa-tag text-brandYellow ml-1"></i><span id="program-price">—</span></span>
+                        <span class="bg-brandYellow/20 text-brandDark rounded-xl px-4 py-2 font-extrabold"><i class="fa-solid fa-tag text-brandYellow ml-1"></i><span class="text-xs text-red-700 ml-1">تجريبي</span><span id="program-price">—</span></span>
                     </div>
                     <p id="program-duration" class="text-gray-600 font-bold mt-3"></p>
                     <p id="program-route" class="text-sm text-gray-600 mt-3 leading-relaxed"></p>
@@ -94,7 +108,7 @@
             </section>
 
             <section class="bg-brandDark text-white rounded-3xl p-6 md:p-9 mt-6 flex flex-col md:flex-row items-center justify-between gap-5">
-                <div><p class="text-gray-300 text-sm font-bold">السعر الاسترشادي للفرد</p><p id="program-price-large" class="text-brandYellow text-3xl font-extrabold mt-1"></p><p class="text-gray-400 text-xs mt-2">السعر والخدمات قابلان للتغيير حسب الموسم والتوافر.</p></div>
+                <div><p class="text-gray-300 text-sm font-bold">السعر التجريبي للفرد — غير معتمد</p><p id="program-price-large" class="text-brandYellow text-3xl font-extrabold mt-1"></p><p id="program-price-note" class="text-gray-300 text-xs mt-2">بيانات البرنامج والسعر تجريبية ولا تمثل عرضًا تجاريًا أو سعرًا صالحًا للحجز أو الدفع.</p></div>
                 <a id="program-cta" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brandYellow text-brandDark font-extrabold px-7 py-4 hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp text-2xl"></i> استفسر عن البرنامج الآن</a>
             </section>
 
@@ -148,11 +162,29 @@
         const id = params.get('id');
         const program = programs[id];
         const detail = document.getElementById('program-detail');
+        const setMetaContent = (selector, value) => {
+            const node = document.querySelector(selector);
+            if (node) node.setAttribute('content', value);
+        };
+        const pageUrl = new URL(location.href);
+        pageUrl.hash = '';
         if (!program) {
             document.title = 'البرنامج غير موجود | تسهيل العمرة';
+            setMetaContent('meta[name="robots"]', 'noindex,follow');
             detail.innerHTML = '<div class="detail-card p-8 text-center"><h1 class="text-3xl font-extrabold mb-3">البرنامج غير موجود</h1><p class="text-gray-600 mb-6">ارجع إلى قائمة البرامج واختر البرنامج الذي تريد معرفة تفاصيله.</p><a href="../#packages" class="inline-block bg-brandDark text-white px-6 py-3 rounded-xl font-bold">العودة إلى برامج العمرة</a></div>';
         } else {
-            document.title = program.title + ' | تسهيل العمرة';
+            const title = program.title + ' | تفاصيل برنامج العمرة | تسهيل العمرة';
+            const description = 'تعرّف على تفاصيل برنامج ' + program.title + ' من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.';
+            document.title = title;
+            setMetaContent('meta[name="robots"]', 'index,follow');
+            setMetaContent('meta[name="description"]', description);
+            setMetaContent('meta[property="og:title"]', title);
+            setMetaContent('meta[property="og:description"]', description);
+            setMetaContent('meta[property="og:url"]', pageUrl.href);
+            setMetaContent('meta[name="twitter:title"]', title);
+            setMetaContent('meta[name="twitter:description"]', description);
+            const canonical = document.querySelector('link[rel="canonical"]');
+            if (canonical) canonical.href = pageUrl.href;
             document.getElementById('breadcrumb-title').textContent = program.title;
             document.getElementById('program-badge').textContent = program.badge;
             document.getElementById('program-title').textContent = program.title;
@@ -168,11 +200,15 @@
             document.getElementById('program-madinah').textContent = program.madinah;
             document.getElementById('program-image').src = program.image;
             document.getElementById('program-image').alt = program.title;
+            const shareImageUrl = new URL(program.image, document.baseURI).href;
+            setMetaContent('meta[property="og:image"]', shareImageUrl);
+            setMetaContent('meta[property="og:image:alt"]', program.title);
+            setMetaContent('meta[name="twitter:image"]', shareImageUrl);
             const wa = 'https://wa.me/201012345678?text=' + encodeURIComponent(program.whatsapp);
             document.getElementById('program-whatsapp').href = wa;
             document.getElementById('program-cta').href = wa;
             document.getElementById('program-services').innerHTML = program.services.map(item => '<li class="rounded-xl bg-brandBg px-4 py-3 text-sm font-bold"><i class="fa-solid fa-check text-brandYellow ml-2"></i>' + item + '</li>').join('');
-            document.getElementById('program-suggestions').innerHTML = Object.entries(programs).filter(([key]) => key !== id).map(([key, other]) => '<a class="suggestion-card bg-white rounded-2xl p-5 flex items-center justify-between gap-4" href="?id=' + key + '"><span><span class="block text-xs text-brandYellow font-extrabold mb-1">' + other.badge + '</span><span class="font-extrabold">' + other.title + '</span><span class="block text-xs text-gray-500 mt-1">' + other.duration + ' · ' + other.price + '</span></span><i class="fa-solid fa-arrow-left text-brandYellow"></i></a>').join('');
+            document.getElementById('program-suggestions').innerHTML = Object.entries(programs).filter(([key]) => key !== id).map(([key, other]) => '<a class="suggestion-card bg-white rounded-2xl p-5 flex items-center justify-between gap-4" href="?id=' + key + '"><span><span class="block text-xs text-brandYellow font-extrabold mb-1">' + other.badge + '</span><span class="font-extrabold">' + other.title + '</span><span class="block text-xs text-gray-500 mt-1">' + other.duration + ' · سعر تجريبي: ' + other.price + '</span></span><i class="fa-solid fa-arrow-left text-brandYellow"></i></a>').join('');
         }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

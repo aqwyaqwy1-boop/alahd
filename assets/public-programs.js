@@ -34,10 +34,13 @@
     const meta = [row.makkah_hotel && `فندق مكة المكرمة: ${row.makkah_hotel}`, row.madinah_hotel && `فندق المدينة المنورة: ${row.madinah_hotel}`, row.route && `الانتقال والمسار: ${row.route}`].filter(Boolean);
     meta.forEach((line) => content.append(make('div', 'package-meta py-3 text-sm text-gray-600', line)));
 
-    const price = make('div', 'flex justify-center items-end gap-2 my-5');
+    const price = make('div', 'flex flex-col items-center gap-1 my-5');
+    price.append(make('span', 'text-xs font-extrabold text-red-700', 'سعر تجريبي — غير معتمد'));
     const cardPrice = String(row.price || 'يُحدد عند الاستفسار').replace(/\s*(ج\.?\s*م\.?|جنيه(?:اً|ا)?|EGP)$/i, '').trim();
-    price.append(make('span', 'text-3xl font-extrabold text-brandDark', cardPrice));
-    price.append(make('span', 'text-sm text-gray-500 font-bold mb-1', 'ج.م'));
+    const amount = make('div', 'flex justify-center items-end gap-2');
+    amount.append(make('span', 'text-3xl font-extrabold text-brandDark', cardPrice));
+    amount.append(make('span', 'text-sm text-gray-500 font-bold mb-1', 'ج.م'));
+    price.append(amount);
 
     const actions = make('div', 'grid grid-cols-2 gap-2');
     const details = make('a', 'package-details-link block w-full py-3 rounded-xl font-bold text-sm', 'تفاصيل البرنامج');

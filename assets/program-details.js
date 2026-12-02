@@ -8,6 +8,10 @@
     const node = document.getElementById(id);
     if (node) node.textContent = value || '';
   };
+  const setMeta = (selector, value) => {
+    const node = document.querySelector(selector);
+    if (node) node.setAttribute('content', value);
+  };
   const make = (tag, className, value) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -19,7 +23,19 @@
     const { data: row, error } = await client.from('programs').select('*').eq('slug', slug).eq('is_published', true).maybeSingle();
     if (error || !row) return; // The existing static record remains a fallback.
 
-    document.title = `${row.title || 'برنامج العمرة'} | تسهيل العمرة`;
+    const title = `${row.title || 'برنامج العمرة'} | تفاصيل برنامج العمرة | تسهيل العمرة`;
+    const description = `تعرّف على تفاصيل برنامج ${row.title || 'العمرة'} من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.`;
+    const pageUrl = new URL(window.location.href);
+    pageUrl.hash = '';
+    document.title = title;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = pageUrl.href;
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', pageUrl.href);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
     text('breadcrumb-title', row.title);
     text('program-badge', row.badge);
     text('program-title', row.title);
@@ -35,16 +51,24 @@
     text('program-madinah', row.madinah_hotel);
 
     const image = document.getElementById('program-image');
+    let shareImageUrl = new URL('../assets/social-preview.jpg', document.baseURI).href;
     if (image) {
       image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.jpg';
       image.alt = row.image_alt || row.title || 'برنامج العمرة';
+      shareImageUrl = image.src;
     }
+    setMeta('meta[property="og:image"]', shareImageUrl);
+    setMeta('meta[property="og:image:alt"]', row.image_alt || row.title || 'برنامج عمرة');
+    setMeta('meta[name="twitter:image"]', shareImageUrl);
     const message = row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`;
     const wa = `https://wa.me/201012345678?text=${encodeURIComponent(message)}`;
     ['program-whatsapp', 'program-cta'].forEach((id) => { const link = document.getElementById(id); if (link) link.href = wa; });
 
-    const note = document.getElementById('program-price-large')?.parentElement?.querySelector('p.text-gray-400');
-    if (note && row.price_note) note.textContent = row.price_note;
+    const note = document.getElementById('program-price-note');
+    if (note) {
+      const extraNote = row.price_note ? ` ${row.price_note}` : '';
+      note.textContent = `السعر المعروض تجريبي وغير معتمد، ولا يمثل عرضًا تجاريًا.${extraNote}`;
+    }
     const serviceList = document.getElementById('program-services');
     if (serviceList) {
       const fragment = document.createDocumentFragment();
@@ -73,7 +97,7 @@
         copy.append(
           make('span', 'block text-xs text-brandYellow font-extrabold mb-1', other.badge || ''),
           make('span', 'font-extrabold', other.title || ''),
-          make('span', 'block text-xs text-gray-500 mt-1', `${other.duration || ''}${other.price ? ` · ${other.price}` : ''}`),
+          make('span', 'block text-xs text-gray-500 mt-1', `${other.duration || ''}${other.price ? ` · سعر تجريبي: ${other.price}` : ''}`),
         );
         link.append(copy, make('i', 'fa-solid fa-arrow-left text-brandYellow'));
         fragment.append(link);
