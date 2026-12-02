@@ -61,7 +61,7 @@
     setMeta('meta[property="og:image:alt"]', row.image_alt || row.title || 'برنامج عمرة');
     setMeta('meta[name="twitter:image"]', shareImageUrl);
     const message = row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`;
-    const wa = `https://wa.me/201012345678?text=${encodeURIComponent(message)}`;
+    const wa = `https://wa.me/201095403624?text=${encodeURIComponent(message)}`;
     ['program-whatsapp', 'program-cta'].forEach((id) => { const link = document.getElementById(id); if (link) link.href = wa; });
 
     const note = document.getElementById('program-price-note');

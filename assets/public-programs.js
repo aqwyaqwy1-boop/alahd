@@ -46,7 +46,7 @@
     const details = make('a', 'package-details-link block w-full py-3 rounded-xl font-bold text-sm', 'تفاصيل البرنامج');
     details.href = `programs/?id=${encodeURIComponent(row.slug)}`;
     const enquiry = make('a', 'flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition', 'استفسار');
-    enquiry.href = `https://wa.me/201012345678?text=${encodeURIComponent(row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`)}`;
+    enquiry.href = `https://wa.me/201095403624?text=${encodeURIComponent(row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`)}`;
     enquiry.target = '_blank';
     enquiry.rel = 'noopener noreferrer';
     const icon = document.createElement('i');
