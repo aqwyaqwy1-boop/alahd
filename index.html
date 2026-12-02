@@ -241,9 +241,9 @@
         </div>
         <nav class="hidden lg:flex gap-4 xl:gap-7 text-sm font-bold text-gray-600">
             <a href="#home" class="hover:text-brandDark transition">الرئيسية</a>
+            <a href="#features" class="hover:text-brandDark transition">مميزاتنا</a>
             <a href="#packages" class="hover:text-brandDark transition">باقاتنا</a>
             <a href="#about" class="hover:text-brandDark transition">من نحن</a>
-            <a href="#features" class="hover:text-brandDark transition">مميزاتنا</a>
             <a href="#faq" class="hover:text-brandDark transition">أسئلة شائعة</a>
             <a href="contact.html" class="hover:text-brandDark transition">تواصل معنا</a>
         </nav>
@@ -259,16 +259,16 @@
     <nav id="mobile-menu" class="mobile-menu lg:hidden container mx-auto px-6 bg-brandBg/95" aria-label="القائمة الرئيسية للجوال">
         <div class="flex flex-col gap-1 border-t border-gray-200 pt-3 text-right font-bold text-gray-700">
             <a href="#home" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">الرئيسية</a>
+            <a href="#features" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">مميزاتنا</a>
             <a href="#packages" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">باقاتنا</a>
             <a href="#about" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">من نحن</a>
-            <a href="#features" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">مميزاتنا</a>
             <a href="#faq" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">أسئلة شائعة</a>
             <a href="contact.html" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">تواصل معنا</a>
         </div>
     </nav>
 
     <!-- القسم الرئيسي (Hero) -->
-    <main id="home" class="container mx-auto px-6 pt-12 pb-24 lg:pt-20">
+    <main id="home" class="container mx-auto px-6 pt-12 pb-12 sm:pb-14 lg:pt-20 lg:pb-16">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
             <div class="w-full lg:w-1/2 text-right z-10" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
                 <div class="inline-flex items-center gap-2 border border-gray-300 rounded-full px-4 py-1.5 mb-8 bg-white/50">
@@ -309,6 +309,27 @@
             </div>
         </div>
     </main>
+
+    <!-- شريط مميزات مختصر من ثلاث نقاط -->
+    <section id="features" class="border-y border-gray-200 bg-white py-4 sm:py-5" aria-label="مميزات العهد للسياحة">
+        <div class="container mx-auto px-6">
+            <h2 class="sr-only">لماذا تختار العهد للسياحة؟</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-gray-200">
+                <li class="flex items-center gap-3 px-2 py-2.5 sm:justify-center sm:px-4">
+                    <i class="fa-solid fa-kaaba w-5 text-center text-brandYellow" aria-hidden="true"></i>
+                    <span class="text-sm sm:text-base font-bold text-brandDark">فنادق قريبة من الحرم</span>
+                </li>
+                <li class="flex items-center gap-3 px-2 py-2.5 sm:justify-center sm:px-4">
+                    <i class="fa-solid fa-list-check w-5 text-center text-brandYellow" aria-hidden="true"></i>
+                    <span class="text-sm sm:text-base font-bold text-brandDark">تفاصيل واضحة قبل الحجز</span>
+                </li>
+                <li class="flex items-center gap-3 px-2 py-2.5 sm:justify-center sm:px-4">
+                    <i class="fa-brands fa-whatsapp w-5 text-center text-brandYellow" aria-hidden="true"></i>
+                    <span class="text-sm sm:text-base font-bold text-brandDark">متابعة معك طوال الرحلة</span>
+                </li>
+            </ul>
+        </div>
+    </section>
 
     <!-- قسم برامج العمرة - مستوحى من ترتيب بطاقات المرجع بهوية العهد للسياحة -->
     <section id="packages" class="py-24 bg-brandBg relative">
@@ -439,32 +460,6 @@
                     <article class="founder-card"><div class="founder-copy"><h4>محمود أشرف</h4><p>شريك مؤسس</p></div></article>
                     <article class="founder-card"><div class="founder-copy"><h4>إيهاب علي</h4><p>شريك مؤسس</p></div></article>
                     <article class="founder-card"><div class="founder-copy"><h4>الأستاذة ليلى ياسين</h4><p>شريكة مؤسسة</p></div></article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم المميزات -->
-    <section id="features" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-4xl font-extrabold mb-4">لماذا تختار <span class="text-brandYellow">العهد للسياحة؟</span></h2>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-hotel text-brandYellow text-2xl"></i></div>
-                    <h3 class="text-xl font-bold mb-3">فنادق قريبة</h3>
-                    <p class="text-gray-500 text-sm font-medium">أفضل الفنادق بخطوات معدودة من الحرم.</p>
-                </div>
-                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-passport text-brandYellow text-2xl"></i></div>
-                    <h3 class="text-xl font-bold mb-3">تأشيرات سريعة</h3>
-                    <p class="text-gray-500 text-sm font-medium">إجراءات ميسرة وتأمين صحي متكامل.</p>
-                </div>
-                <div class="bg-brandBg rounded-3xl p-8 text-center border-2 border-transparent hover:border-brandYellow transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><i class="fa-solid fa-headset text-brandYellow text-2xl"></i></div>
-                    <h3 class="text-xl font-bold mb-3">دعم 24 ساعة</h3>
-                    <p class="text-gray-500 text-sm font-medium">فريقنا معك طوال الرحلة عبر الواتساب.</p>
                 </div>
             </div>
         </div>
