@@ -60,7 +60,10 @@
   client.from('hero_media').select('slot,media_type,media_url,alt_text').then(({ data, error }) => {
     if (error || !Array.isArray(data)) return;
     data.forEach((row) => {
-      if (Object.hasOwn(fallback, row.slot)) render(row.slot, row);
+      const staleKaabaImage = row.slot === 'center'
+        && row.media_type === 'image'
+        && row.media_url === 'assets/kaaba.jpg';
+      if (!staleKaabaImage && Object.hasOwn(fallback, row.slot)) render(row.slot, row);
     });
   });
 })();
