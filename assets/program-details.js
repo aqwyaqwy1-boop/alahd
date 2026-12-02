@@ -23,8 +23,8 @@
     const { data: row, error } = await client.from('programs').select('*').eq('slug', slug).eq('is_published', true).maybeSingle();
     if (error || !row) return; // The existing static record remains a fallback.
 
-    const title = `${row.title || 'برنامج العمرة'} | تفاصيل برنامج العمرة | تسهيل للسياحة`;
-    const description = `تعرّف على تفاصيل برنامج ${row.title || 'العمرة'} من تسهيل للسياحة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.`;
+    const title = `${row.title || 'برنامج العمرة'} | تفاصيل برنامج العمرة | تسهيل العمرة`;
+    const description = `تعرّف على تفاصيل برنامج ${row.title || 'العمرة'} من تسهيل العمرة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.`;
     const pageUrl = new URL(window.location.href);
     pageUrl.hash = '';
     document.title = title;
