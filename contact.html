@@ -61,6 +61,11 @@
         .whatsapp-float:hover { transform: scale(1.08); }
         .info-card { background: #fff; border: 2px solid transparent; border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.07); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
         .info-card:hover { border-color: #F5A623; transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(245,166,35,.14); }
+        .ripple-target { position: relative; overflow: hidden; isolation: isolate; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .ripple-target > * { position: relative; z-index: 1; }
+        .touch-ripple { position: absolute; z-index: 0; border-radius: 50%; background: rgba(245,166,35,.28); pointer-events: none; transform: scale(0); animation: touch-ripple-wave .58s cubic-bezier(.2,.7,.25,1) forwards; }
+        @keyframes touch-ripple-wave { to { transform: scale(1); opacity: 0; } }
+        @media (hover: none) and (pointer: coarse) { .ripple-target:active { transform: scale(.985); } }
         .form-input { width: 100%; background: #FCFAF6; border: 1.5px solid #E5E0D6; border-radius: 12px; padding: 14px 16px; font-family: 'Tajawal', sans-serif; font-size: 1rem; color: #111; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
         .form-input:focus { border-color: #F5A623; box-shadow: 0 0 0 3px rgba(245,166,35,.12); background: #fff; }
         .highlight-yellow { position: relative; display: inline-block; z-index: 1; }
@@ -86,7 +91,7 @@
             <a href="contact.html" aria-current="page" class="text-brandYellow font-extrabold">تواصل معنا</a>
         </nav>
         <div class="flex items-center gap-3">
-            <a href="https://wa.me/201095403624?text=أريد%20الاستفسار%20عن%20العمرة" target="_blank" rel="noopener noreferrer" class="bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 transition shadow-lg">
+            <a href="https://wa.me/201095403624?text=أريد%20الاستفسار%20عن%20العمرة" target="_blank" rel="noopener noreferrer" class="ripple-target bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 transition shadow-lg">
                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="hidden sm:inline">تواصل واتساب</span><span class="sm:hidden">واتساب</span>
             </a>
             <button type="button" class="md:hidden w-11 h-11 rounded-full border border-gray-300 bg-white flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
@@ -124,21 +129,21 @@
             <div class="container mx-auto px-6 max-w-6xl">
                 <h2 id="contact-options-title" class="sr-only">طرق التواصل والعنوان</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <a href="https://www.google.com/maps?q=30.9153056%2C29.9381111" target="_blank" rel="noopener noreferrer" class="info-card p-7 text-center block" data-aos="fade-up" aria-label="افتح موقع العهد للسياحة على خرائط Google">
+                    <a href="https://www.google.com/maps?q=30.9153056%2C29.9381111" target="_blank" rel="noopener noreferrer" class="info-card ripple-target p-7 text-center block" data-aos="fade-up" aria-label="افتح موقع العهد للسياحة على خرائط Google">
                         <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-5"><i class="fa-solid fa-location-dot text-brandYellow text-2xl" aria-hidden="true"></i></div>
                         <p class="text-sm font-bold text-brandYellow mb-2">موقعنا</p>
                         <h2 class="text-xl font-extrabold mb-3">العنوان</h2>
                         <p class="text-gray-600 text-sm font-medium leading-relaxed">محافظة البحيرة<br>شمال التحرير، قرية الرابعة<br>بجوار السيد ذكي</p>
                         <p class="inline-flex mt-4 text-sm font-bold text-brandDark underline decoration-brandYellow underline-offset-4">اضغط لفتح موقعنا على خرائط Google</p>
                     </a>
-                    <a href="tel:+201095403624" dir="ltr" class="info-card p-7 text-center block" data-aos="fade-up" data-aos-delay="100" aria-label="اتصل بالعهد للسياحة على الرقم +20 109 540 3624">
+                    <a href="tel:+201095403624" dir="ltr" class="info-card ripple-target p-7 text-center block" data-aos="fade-up" data-aos-delay="100" aria-label="اتصل بالعهد للسياحة على الرقم +20 109 540 3624">
                         <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-5"><i class="fa-solid fa-phone text-brandYellow text-2xl" aria-hidden="true"></i></div>
                         <p class="text-sm font-bold text-brandYellow mb-2">اتصال مباشر</p>
                         <h2 class="text-xl font-extrabold mb-3">اتصل بنا</h2>
                         <span class="inline-block text-gray-700 text-lg font-bold">+20 109 540 3624</span>
                         <p class="text-gray-500 text-sm mt-3">اضغط على البطاقة للاتصال.</p>
                     </a>
-                    <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" class="info-card p-7 text-center block" data-aos="fade-up" data-aos-delay="200" aria-label="افتح محادثة واتساب مع العهد للسياحة">
+                    <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" class="info-card ripple-target p-7 text-center block" data-aos="fade-up" data-aos-delay="200" aria-label="افتح محادثة واتساب مع العهد للسياحة">
                         <div class="w-16 h-16 mx-auto bg-brandDark rounded-2xl flex items-center justify-center mb-5"><i class="fa-brands fa-whatsapp text-brandYellow text-2xl" aria-hidden="true"></i></div>
                         <p class="text-sm font-bold text-brandYellow mb-2">رسالة سريعة</p>
                         <h2 class="text-xl font-extrabold mb-3">واتساب</h2>
@@ -164,7 +169,7 @@
                             <label class="block font-bold mb-2" for="f-msg">رسالتك</label>
                             <textarea id="f-msg" name="message" rows="4" placeholder="اكتب سؤالك أو استفسارك هنا" required class="form-input resize-y"></textarea>
                         </div>
-                        <button type="submit" class="w-full bg-brandYellow text-brandDark font-extrabold rounded-2xl text-lg py-4 hover:bg-yellow-500 transition shadow-lg flex items-center justify-center gap-2">
+                        <button type="submit" class="ripple-target w-full bg-brandYellow text-brandDark font-extrabold rounded-2xl text-lg py-4 hover:bg-yellow-500 transition shadow-lg flex items-center justify-center gap-2">
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> تجهيز الرسالة وفتح واتساب
                         </button>
                     </form>
@@ -234,6 +239,25 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         if (window.AOS) AOS.init({ once: true, offset: 50 });
+
+        document.addEventListener('pointerdown', function (event) {
+            if (event.pointerType !== 'touch') return;
+            const target = event.target.closest('.ripple-target');
+            if (!target) return;
+
+            const rect = target.getBoundingClientRect();
+            const diameter = Math.max(rect.width, rect.height) * 2;
+            const ripple = document.createElement('span');
+            ripple.className = 'touch-ripple';
+            ripple.setAttribute('aria-hidden', 'true');
+            ripple.style.width = diameter + 'px';
+            ripple.style.height = diameter + 'px';
+            ripple.style.left = (event.clientX - rect.left - diameter / 2) + 'px';
+            ripple.style.top = (event.clientY - rect.top - diameter / 2) + 'px';
+            target.querySelectorAll('.touch-ripple').forEach(function (item) { item.remove(); });
+            target.appendChild(ripple);
+            ripple.addEventListener('animationend', function () { ripple.remove(); }, { once: true });
+        }, { passive: true });
 
         function toggleMobileMenu(button) {
             const menu = document.getElementById('mobile-menu');
