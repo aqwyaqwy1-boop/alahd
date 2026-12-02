@@ -4,7 +4,7 @@
   const stage = document.querySelector('.hero-media-stage');
   const fallback = {
     right: { url: 'assets/medina.jpg', alt: 'المدينة المنورة', media_type: 'image' },
-    center: { url: 'assets/kaaba-video.mp4', alt: 'فيديو الكعبة المشرفة', media_type: 'video' },
+    center: { url: 'assets/hero-reel.mp4', alt: 'فيديو رحلة العمرة', media_type: 'video' },
     left: { url: 'assets/pilgrims.jpg', alt: 'معتمرون في الحرم', media_type: 'image' },
   };
 
