@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aqwyaqwy1-boop.github.io/alahd/sitemap.xml
