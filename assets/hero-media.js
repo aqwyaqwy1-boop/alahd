@@ -4,7 +4,7 @@
   const stage = document.querySelector('.hero-media-stage');
   const fallback = {
     right: { url: 'assets/medina.jpg', alt: 'المدينة المنورة', media_type: 'image' },
-    center: { url: 'assets/kaaba-video.mp4', poster: 'assets/kaaba.jpg', alt: 'فيديو الكعبة المشرفة', media_type: 'video' },
+    center: { url: 'assets/kaaba-video.mp4', alt: 'فيديو الكعبة المشرفة', media_type: 'video' },
     left: { url: 'assets/pilgrims.jpg', alt: 'معتمرون في الحرم', media_type: 'image' },
   };
 
@@ -25,7 +25,6 @@
     element.className = current.className;
     if (isVideo) {
       element.src = window.umrahAssetUrl(media.url);
-      element.poster = window.umrahAssetUrl(media.poster);
       element.autoplay = true;
       element.muted = true;
       element.loop = true;
