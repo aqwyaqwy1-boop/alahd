@@ -14,7 +14,10 @@
   let exitSent = false;
   let queue = [];
   let flushTimer;
+  let retryTimer;
   let flushing = false;
+  let retryDelay = 1000;
+  let missingClientWarned = false;
 
   const safeText = (value, max = 240) => {
     const text = String(value ?? '').trim();
@@ -110,10 +113,27 @@
     queue.push(row);
     gaEvent(name, { section_name: row.section_name, package_slug: row.package_slug, package_title: row.package_title, source, medium, scroll_percent: row.scroll_percent, duration_seconds: row.duration_seconds });
     if (queue.length >= 10) flush();
+    else if (!flushing) scheduleFlush(120);
   }
+  function scheduleFlush(delay = 120) {
+    if (retryTimer) window.clearTimeout(retryTimer);
+    retryTimer = window.setTimeout(() => {
+      retryTimer = null;
+      flush();
+    }, delay);
+  }
+
   function flush() {
-    if (!queue.length || !client) return;
-    if (flushing) { window.setTimeout(flush, 250); return; }
+    if (!queue.length) return;
+    if (!client) {
+      if (!missingClientWarned) {
+        missingClientWarned = true;
+        console.warn('Alahd analytics is disabled because the Supabase client did not initialize.');
+      }
+      return;
+    }
+    if (flushing) return;
+
     const batch = queue.splice(0, 10);
     flushing = true;
     void fetch(`${client.supabaseUrl.replace(/\/$/, '')}/functions/v1/track-analytics`, {
@@ -121,12 +141,29 @@
       headers: { 'Content-Type': 'application/json', apikey: client.supabaseKey },
       body: JSON.stringify({ events: batch }),
       keepalive: true,
-    }).then((response) => {
-      if (!response.ok) queue.unshift(...batch);
-    }).catch(() => {
+    }).then(async (response) => {
+      if (response.ok) {
+        retryDelay = 1000;
+        return;
+      }
+
+      const body = await response.json().catch(() => ({}));
+      const retryable = response.status === 429 || response.status >= 500;
+      if (retryable) {
+        queue.unshift(...batch);
+        console.warn('Alahd analytics request will retry:', response.status, body.error || 'server_error');
+        retryDelay = Math.min(retryDelay * 2, 30000);
+      } else {
+        // Permanent client/config errors must be visible and must not poison the queue forever.
+        console.error('Alahd analytics event rejected:', response.status, body.error || 'request_rejected');
+      }
+    }).catch((error) => {
       queue.unshift(...batch);
+      console.warn('Alahd analytics network request failed; retry scheduled:', error?.message || 'network_error');
+      retryDelay = Math.min(retryDelay * 2, 30000);
     }).finally(() => {
       flushing = false;
+      if (queue.length) scheduleFlush(retryDelay);
     });
   }
   window.alahdTrack = track;
@@ -185,6 +222,7 @@
     track('page_exit', { duration_seconds: Math.round((Date.now() - startedAt) / 1000), scroll_percent: [25,50,75,100].includes(maxScroll) ? maxScroll : (maxScroll >= 75 ? 75 : maxScroll >= 50 ? 50 : maxScroll >= 25 ? 25 : null), event_params: { last_section: safeText([...sectionSeen].pop() || '', 120) } });
     flush();
     clearInterval(flushTimer);
+    if (retryTimer) window.clearTimeout(retryTimer);
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendExit(); });
   window.addEventListener('pagehide', sendExit);
