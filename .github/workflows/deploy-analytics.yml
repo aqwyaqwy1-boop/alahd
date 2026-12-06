@@ -1,0 +1,45 @@
+name: Deploy analytics Edge Function to Supabase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-analytics-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: fbwszuedxnvqshexsaee
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check deployment credential
+        shell: bash
+        run: |
+          if [[ -z "$SUPABASE_ACCESS_TOKEN" ]]; then
+            echo "::error::Add SUPABASE_ACCESS_TOKEN in Settings > Secrets and variables > Actions, then run this workflow again."
+            exit 1
+          fi
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: lts
+      - name: Validate analytics function
+        run: |
+          deno fmt --check supabase/functions/track-analytics
+          deno check supabase/functions/track-analytics/index.ts
+          deno test supabase/functions/track-analytics/analytics-utils_test.ts
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: latest
+      - name: Deploy analytics function
+        run: supabase functions deploy track-analytics --project-ref "$SUPABASE_PROJECT_ID"
