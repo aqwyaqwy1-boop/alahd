@@ -55,7 +55,15 @@ function sanitizeEvent(input: Record<string, unknown>): Record<string, unknown> 
   const sessionId = typeof input.session_id === "string" ? input.session_id.trim().slice(0, 128) : "";
   if (!ALLOWED_EVENTS.has(name) || sessionId.length < 8 || !/^[a-zA-Z0-9-]+$/.test(sessionId)) return null;
 
-  const row: Record<string, unknown> = { event_name: name, session_id: sessionId };
+  const row: Record<string, unknown> = {
+    event_name: name,
+    session_id: sessionId,
+    // Keep a uniform column set across every object in a PostgREST batch.
+    ip_address: null,
+    country: null,
+    country_code: null,
+    ip_captured_at: null,
+  };
   for (const [key, limit] of Object.entries(FIELD_LIMITS)) row[key] = boundedText(input[key], limit);
 
   const when = typeof input.occurred_at === "string" ? Date.parse(input.occurred_at) : Number.NaN;
@@ -180,13 +188,13 @@ async function enrichCountryInBackground(
     const url = new URL(`${PROJECT_URL}/rest/v1/site_analytics_events`);
     url.searchParams.set("session_id", `eq.${sessionId}`);
     url.searchParams.set("event_name", "eq.session_start");
-    // Match the exact session-start event without requiring optional metadata columns.
-    url.searchParams.set("occurred_at", `eq.${capturedAt}`);
+    // Match the exact session-start event that received this IP capture.
+    url.searchParams.set("ip_captured_at", `eq.${capturedAt}`);
 
     const response = await fetch(url, {
       method: "PATCH",
       headers: serviceHeaders(serviceCredentials),
-      body: JSON.stringify({ country: geo.country }),
+      body: JSON.stringify({ country: geo.country, country_code: geo.country_code }),
       signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) {
@@ -279,6 +287,8 @@ Deno.serve(async (req: Request) => {
     capturedAt = ipResult.ip ? String(start.occurred_at) : null;
     start.ip_address = ipResult.ip;
     start.country = gatewayCountry.country;
+    start.country_code = gatewayCountry.country_code;
+    start.ip_captured_at = capturedAt;
   }
 
   let inserted: Response;
