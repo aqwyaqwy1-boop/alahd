@@ -26,7 +26,7 @@
       "@type": "TravelAgency",
       "name": "العهد للسياحة",
       "url": "https://aqwyaqwy1-boop.github.io/alahd/",
-      "logo": "https://aqwyaqwy1-boop.github.io/alahd/assets/alahd-logo.png",
+      "logo": "https://aqwyaqwy1-boop.github.io/alahd/assets/alahd-logo.webp",
       "telephone": "+201095403624",
       "geo": { "@type": "GeoCoordinates", "latitude": 30.9153056, "longitude": 29.9381111 }, "hasMap": "https://www.google.com/maps?q=30.9153056%2C29.9381111", "address": {
         "@type": "PostalAddress",
@@ -37,7 +37,7 @@
       }
     }
     </script>
-    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     
     <!-- رجعنا خط تجوال (Tajawal) -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@
 
         /* قسم من نحن: صورة واضحة، سرد مختصر، وبطاقات مؤسسين متجاوبة */
         .about-section { background: linear-gradient(180deg, #fff 0%, #FCFAF6 100%); isolation: isolate; }
-        .hero-media-stage .phone-mockup [data-hero-media] { opacity: 0; transition: opacity .3s ease; }
+        .hero-media-stage .phone-mockup [data-hero-media] { opacity: 1; transition: opacity .3s ease; }
         .hero-media-stage.is-ready .phone-mockup [data-hero-media] { opacity: 1; }
         .hero-media-stage:not(.is-ready) .phone-mockup { background: linear-gradient(145deg, #f8f5ef, #eee7dc); }
         .hero-media-stage.is-ready .phone-mockup { background: #fff; }
@@ -515,7 +515,7 @@
     <!-- القائمة العلوية -->
     <header class="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 z-50 bg-brandBg/90 backdrop-blur-md" data-aos="fade-down" data-aos-duration="1000">
         <div class="flex items-center gap-3">
-            <img src="assets/alahd-logo.png?v=3" data-site-logo data-logo-light="assets/alahd-logo.png?v=3" data-logo-dark="assets/alahd-logo-dark.png?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+            <img src="assets/alahd-logo.webp?v=3" data-site-logo data-logo-light="assets/alahd-logo.webp?v=3" data-logo-dark="assets/alahd-logo-dark.webp?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
         </div>
         <nav class="hidden lg:flex gap-4 xl:gap-7 text-sm font-bold text-gray-600">
             <a href="#home" class="hover:text-brandDark transition">الرئيسية</a>
@@ -575,17 +575,17 @@
 
             <div class="hero-media-stage w-full lg:w-1/2 relative flex justify-center items-center h-[500px] lg:h-[600px]" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="400" aria-busy="true">
                 <div class="phone-mockup absolute right-0 lg:right-10 w-40 lg:w-52 h-80 lg:h-[420px] -rotate-6 z-10 floating-phone" style="--rot: -6deg; animation-delay: 0s;">
-                    <img data-hero-media="right" src="assets/medina.jpg" alt="المدينة" class="w-full h-full object-cover">
+                    <img data-hero-media="right" src="assets/medina.webp" alt="المدينة" class="w-full h-full object-cover" fetchpriority="high" decoding="async" width="1067" height="1600">
                     <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
                 </div>
                 <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
-                    <video data-hero-media="center" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="فيديو الكعبة المشرفة">
-                        <source src="assets/kaaba-video.mp4" type="video/mp4">
+                    <video data-hero-media="center" class="w-full h-full object-cover" poster="assets/kaaba.webp" autoplay muted loop playsinline preload="none" aria-label="فيديو الكعبة المشرفة">
+                        <source src="assets/kaaba-video-lite.mp4" type="video/mp4">
                     </video>
                     <div class="absolute -top-4 -left-6 bg-gray-800 text-white text-xs font-bold px-4 py-1.5 rounded-full -rotate-6">24/7</div>
                 </div>
                 <div class="phone-mockup absolute left-0 lg:left-10 w-40 lg:w-52 h-80 lg:h-[420px] rotate-6 z-10 floating-phone" style="--rot: 6deg; animation-delay: 2s;">
-                    <img data-hero-media="left" src="assets/pilgrims.jpg" alt="معتمرين" class="w-full h-full object-cover">
+                    <img data-hero-media="left" src="assets/pilgrims.webp" alt="معتمرين" class="w-full h-full object-cover" fetchpriority="low" decoding="async" width="1067" height="1600">
                 </div>
             </div>
         </div>
@@ -639,7 +639,7 @@
                 <article class="pricing-card package-card" data-category="economy" data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 w-full overflow-hidden relative">
                         <span class="absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1">عمرة اقتصادية</span>
-                        <img src="assets/makkah-landmark.jpg" alt="مشهد من مكة المكرمة لبرنامج العمرة الاقتصادية" class="w-full h-full object-cover" loading="lazy">
+                        <img src="assets/makkah-landmark.webp" alt="مشهد من مكة المكرمة لبرنامج العمرة الاقتصادية" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex flex-col text-center">
                         <p class="text-sm text-gray-500 font-bold mb-2">7 ليالٍ</p>
@@ -662,7 +662,7 @@
                 <article class="pricing-card package-card" data-category="madinah" data-aos="fade-up" data-aos-delay="200">
                     <div class="h-48 w-full overflow-hidden relative">
                         <span class="absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1">مكة والمدينة</span>
-                        <img src="assets/medina.jpg" alt="المسجد النبوي ضمن برنامج مكة والمدينة" class="w-full h-full object-cover" loading="lazy">
+                        <img src="assets/medina.webp" alt="المسجد النبوي ضمن برنامج مكة والمدينة" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex flex-col text-center">
                         <p class="text-sm text-gray-500 font-bold mb-2">10 ليالٍ</p>
@@ -686,7 +686,7 @@
                 <article class="pricing-card package-card" data-category="vip" data-aos="fade-up" data-aos-delay="300">
                     <div class="h-48 w-full overflow-hidden relative">
                         <span class="absolute top-4 right-4 z-10 rounded-full bg-brandDark text-brandYellow text-xs font-bold px-3 py-1">عمرة مميزة</span>
-                        <img src="assets/transport.jpg" alt="وسائل النقل ضمن برنامج العمرة المميز" class="w-full h-full object-cover" loading="lazy">
+                        <img src="assets/transport.webp" alt="وسائل النقل ضمن برنامج العمرة المميز" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex flex-col text-center">
                         <p class="text-sm text-gray-500 font-bold mb-2">14 ليلة</p>
@@ -717,7 +717,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
                 <div data-aos="fade-left" data-aos-duration="750">
                     <figure class="about-photo-shell">
-                        <img src="assets/about-founders.jpg" alt="محمود أشرف وإيهاب علي في رحاب المسجد الحرام" loading="lazy" decoding="async" width="1536" height="2048">
+                        <img src="assets/about-founders.webp" alt="محمود أشرف وإيهاب علي في رحاب المسجد الحرام" loading="lazy" decoding="async" width="1200" height="1600">
                         <svg class="about-photo-ring" viewBox="0 0 640 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                             <path pathLength="1120" d="M 36 10 H 604 Q 630 10 630 36 V 484 Q 630 510 604 510 H 36 Q 10 510 10 484 V 36 Q 10 10 36 10 Z" />
                         </svg>
@@ -834,7 +834,7 @@
                 <!-- الشعار والنبذة -->
                 <div class="text-center md:text-right">
                     <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-                        <img src="assets/alahd-logo.png?v=3" data-site-logo data-logo-light="assets/alahd-logo.png?v=3" data-logo-dark="assets/alahd-logo-dark.png?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+                        <img src="assets/alahd-logo.webp?v=3" data-site-logo data-logo-light="assets/alahd-logo.webp?v=3" data-logo-dark="assets/alahd-logo-dark.webp?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
                     </div>
                     <p class="text-gray-500 text-sm font-medium leading-relaxed">
                         نرافقك في رحلتك الروحانية لتؤدي مناسك العمرة بكل يسر وسهولة وطمأنينة.
@@ -944,10 +944,8 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/supabase-client.js"></script>
-    <script src="assets/hero-media.js?v=8"></script>
+    <script src="assets/hero-media.js?v=9"></script>
     <script src="assets/public-programs.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/supabase-client.js"></script>
-    <script src="assets/analytics.js?v=20261206-session-v3"></script>
+    <script src="assets/analytics.js?v=20261206-session-v4"></script>
 </body>
 </html>
