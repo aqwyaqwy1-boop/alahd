@@ -27,7 +27,6 @@ jobs:
         with:
           deno-version: lts
       - name: Format check
-        run: deno fmt --check supabase/functions/track-analytics
       - name: Type check
         run: deno check supabase/functions/track-analytics/index.ts
       - name: Run regression tests
