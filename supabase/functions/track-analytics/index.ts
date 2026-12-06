@@ -9,8 +9,8 @@ import {
 
 const PROJECT_URL = Deno.env.get("SUPABASE_URL") ?? "https://fbwszuedxnvqshexsaee.supabase.co";
 const PUBLISHABLE_KEYS = resolvePublishableKeys(
-  Deno.env.get("SUPABASE_PUBLISHABLE_KEYS"),
-  Deno.env.get("SUPABASE_PUBLISHABLE_KEY"),
+  Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? null,
+  Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? null,
   "sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_",
 );
 const SITE_ORIGIN = "https://aqwyaqwy1-boop.github.io";
