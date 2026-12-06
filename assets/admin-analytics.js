@@ -42,7 +42,7 @@
     sessionIndex = map; return [...map.values()].sort((a,b) => new Date(b.last) - new Date(a.last));
   }
 
-  function renderList(id, entries, label = (key) => key, limit = 6) { const node = $(id); if (!node) return; node.replaceChildren(); if (!entries.length) { node.innerHTML = '<li class="analytics-empty">لا توجد بيانات كافية بعد</li>'; return; } entries.slice(0,limit).forEach(([key,value]) => { const li=document.createElement('li'); li.innerHTML=`<span>${html(label(key))}</span><strong>${fmt.format(value)}</strong>`; node.appendChild(li); }); }
+  function renderList(id, entries, label = (key) => key, limit = 6) { const labelFn = typeof label === 'function' ? label : (key) => key; const node = $(id); if (!node) return; node.replaceChildren(); if (!entries.length) { node.innerHTML = '<li class="analytics-empty">لا توجد بيانات كافية بعد</li>'; return; } entries.slice(0,limit).forEach(([key,value]) => { const li=document.createElement('li'); li.innerHTML=`<span>${html(labelFn(key))}</span><strong>${fmt.format(value)}</strong>`; node.appendChild(li); }); }
 
   function renderChart(rows) {
     const canvas = $('analytics-trend-chart'); if (!canvas || !window.Chart) return;
