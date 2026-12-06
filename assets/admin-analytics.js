@@ -125,7 +125,7 @@
     renderList('analytics-packages',groupCount(selectedRows.filter((row)=>['package_view','package_details_click','whatsapp_click'].includes(row.event_name)),(row)=>row.package_title||row.package_slug),8);
     renderList('analytics-faqs',groupCount(selectedRows.filter((row)=>row.event_name==='faq_open'),(row)=>eventParam(row,'question')));
     renderList('analytics-events',groupCount(selectedRows,(row)=>row.event_name),(key)=>eventNames[key]||key,12);
-    renderList('analytics-scroll',groupCount(selectedRows.filter((row)=>row.event_name==='scroll_depth' && row.scroll_percent !== null && row.scroll_percent !== undefined && Number.isFinite(Number(row.scroll_percent))),(row)=>`${row.scroll_percent}%`),4);
+    renderList('analytics-scroll',groupCount(selectedRows.filter((row)=>row.event_name==='scroll_depth' && row.scroll_percent !== null && row.scroll_percent !== undefined && Number.isFinite(Number(row.scroll_percent))),(row)=>`${row.scroll_percent}%`),(key)=>key,4);
   }
 
   async function fetchAllEvents(value, from, to, generation) {
