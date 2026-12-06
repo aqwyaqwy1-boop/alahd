@@ -181,10 +181,11 @@
             pointer-events: none; overflow: visible;
         }
         .about-photo-ring path {
-            fill: none; stroke: #F5A623; stroke-width: 5.5; stroke-linecap: round;
-            stroke-linejoin: round; stroke-dasharray: 330 1370; stroke-dashoffset: 0;
-            opacity: 1; filter: drop-shadow(0 5px 4px rgba(245, 166, 35, .25));
-            animation: orbit-about-ring 6s linear infinite;
+            fill: none; stroke: #FFB300; stroke-width: 7; stroke-linecap: round;
+            stroke-linejoin: round; stroke-dasharray: 470 1230; stroke-dashoffset: 0;
+            opacity: 1;
+            filter: drop-shadow(0 0 3px #F5A623) drop-shadow(0 0 10px rgba(245, 166, 35, .72));
+            animation: orbit-about-ring 4.5s linear infinite;
         }
         @keyframes orbit-about-ring { to { stroke-dashoffset: -1700; } }
         .about-photo-shell img {
