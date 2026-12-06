@@ -26,7 +26,6 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: lts
-      - name: Format check
       - name: Type check
         run: deno check supabase/functions/track-analytics/index.ts
       - name: Run regression tests
