@@ -37,20 +37,26 @@ Deno.test("public IPv4 and private/documentation IPv4 are classified correctly",
   assert(!isPublicIp("999.1.1.1"), "Malformed IPv4 must fail");
 });
 
-Deno.test("Cloudflare IP is preferred and invalid values safely fall back", () => {
-  const preferred = clientIp(new Headers({
+Deno.test("only the Cloudflare client IP header is trusted", () => {
+  const trusted = clientIp(new Headers({
     "cf-connecting-ip": "1.1.1.1",
     "x-forwarded-for": "8.8.8.8, 10.0.0.1",
+    "x-real-ip": "9.9.9.9",
   }));
-  assert(preferred.ip === "1.1.1.1", "Cloudflare client IP should be preferred");
-  assert(preferred.source === "cf-connecting-ip", "Cloudflare source should be returned");
+  assert(trusted.ip === "1.1.1.1", "Cloudflare client IP should be preferred");
+  assert(trusted.source === "cf-connecting-ip", "Cloudflare source should be reported");
 
-  const fallback = clientIp(new Headers({
-    "cf-connecting-ip": "192.168.1.3",
-    "x-forwarded-for": "8.8.8.8, 10.0.0.1",
+  const spoofedOnly = clientIp(new Headers({
+    "x-forwarded-for": "8.8.8.8, 1.1.1.1",
+    "x-real-ip": "9.9.9.9",
   }));
-  assert(fallback.ip === "8.8.8.8", "Forwarded public IP should be the fallback");
-  assert(fallback.source === "x-forwarded-for", "Forwarded source should be returned");
+  assert(spoofedOnly.ip === null, "Untrusted forwarding headers must not create a visitor IP");
+
+  const privateCloudflare = clientIp(new Headers({
+    "cf-connecting-ip": "192.168.1.3",
+    "x-forwarded-for": "8.8.8.8",
+  }));
+  assert(privateCloudflare.ip === null, "Invalid Cloudflare client IP must remain null");
 });
 
 Deno.test("country header is normalized and unknown values stay null", () => {
