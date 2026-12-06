@@ -183,9 +183,9 @@
       if(generation!==loadGeneration||!rows)return;
       render(rows);
       const period=value==='all'?'كل الفترة':`آخر ${value} يومًا`;
-      setText('analytics-status',`${period} · ${fmt.format(rows.length)} حدث كامل · الأوقات المعروضة بتوقيت القاهرة`);
+      setText('analytics-status',`${period} · ${fmt.format(rows.length)} حدث`);
     } catch(error) {
-      if(generation===loadGeneration)setText('analytics-status',`تعذر تحميل قراءة مكتملة: ${error?.message||'خطأ غير معروف'}`);
+      if(generation===loadGeneration)setText('analytics-status',`تعذر تحميل السجل: ${error?.message||'خطأ غير معروف'}`);
     } finally {
       if(generation===loadGeneration) {
         loading = false;
