@@ -1,6 +1,7 @@
 /*
  * Alahd first-party analytics.
- * Stores event context without IP addresses or direct personal identifiers.
+ * IP and approximate country are added server-side only on session_start.
+ * Never send names, emails, phone numbers, or contact message content.
  * Set window.ALAHD_GA_MEASUREMENT_ID = 'G-XXXXXXXXXX' before this script to enable GA4.
  */
 (() => {
@@ -13,8 +14,13 @@
   let exitSent = false;
   let queue = [];
   let flushTimer;
+  let flushing = false;
 
-  const safeText = (value, max = 240) => String(value ?? '').trim().slice(0, max);
+  const safeText = (value, max = 240) => {
+    const text = String(value ?? '').trim();
+    if (/\b[^\s@]+@[^\s@]+\.[^\s@]+\b/.test(text)) return '';
+    return text.slice(0, max);
+  };
   const randomId = () => {
     try { return crypto.randomUUID(); } catch (_) { return `${Date.now()}-${Math.random().toString(36).slice(2)}`; }
   };
@@ -32,16 +38,20 @@
   };
   const session = readSession();
   const params = new URLSearchParams(location.search);
-  const referrer = safeText(document.referrer, 500);
-  const refHost = (() => { try { return new URL(referrer).hostname; } catch (_) { return ''; } })();
+  const referrer = (() => { try { return new URL(document.referrer).hostname.slice(0, 180); } catch (_) { return ''; } })();
+  const refHost = referrer;
   const source = safeText(params.get('utm_source') || (refHost ? refHost : 'direct'), 160);
   const medium = safeText(params.get('utm_medium') || (refHost ? 'referral' : 'direct'), 160);
   const campaign = safeText(params.get('utm_campaign') || '', 160);
   const language = safeText(navigator.language || '', 40);
   const ua = navigator.userAgent || '';
-  const deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop';
+  const deviceType = /iPad/i.test(ua) ? 'iPad' : /iPhone|iPod/i.test(ua) ? 'iPhone' : /Android/i.test(ua) ? (/Mobile/i.test(ua) ? 'Android phone' : 'Android tablet') : /Mobi/i.test(ua) ? 'mobile' : 'desktop';
   const operatingSystem = /Windows/i.test(ua) ? 'Windows' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Mac OS/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'Other';
   const browser = /Edg\//i.test(ua) ? 'Edge' : /Chrome\//i.test(ua) ? 'Chrome' : /Firefox\//i.test(ua) ? 'Firefox' : /Safari\//i.test(ua) ? 'Safari' : /Opera|OPR\//i.test(ua) ? 'Opera' : 'Other';
+  const pagePath = () => {
+    const id = params.get('id');
+    return `${location.pathname}${id && /^[a-zA-Z0-9_-]{1,120}$/.test(id) ? `?id=${encodeURIComponent(id)}` : ''}`;
+  };
 
   function initGa() {
     if (!/^G-[A-Z0-9]+$/i.test(GA_ID)) return;
@@ -82,7 +92,7 @@
       event_name: name,
       session_id: session.id,
       occurred_at: new Date().toISOString(),
-      page_path: safeText(location.pathname + location.search, 500),
+      page_path: safeText(pagePath(), 500),
       page_title: safeText(document.title, 300),
       section_name: safeText(data.section_name || currentSection(data.element), 120),
       source, medium, campaign, referrer,
@@ -103,11 +113,19 @@
   }
   async function flush() {
     if (!queue.length || !client) return;
+    if (flushing) { window.setTimeout(flush, 250); return; }
     const batch = queue.splice(0, 10);
+    flushing = true;
     try {
-      const { error } = await client.from('site_analytics_events').insert(batch);
-      if (error) queue.unshift(...batch);
+      const response = await fetch(`${client.supabaseUrl.replace(/\/$/, '')}/functions/v1/track-analytics`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: client.supabaseKey },
+        body: JSON.stringify({ events: batch }),
+        keepalive: true,
+      });
+      if (!response.ok) queue.unshift(...batch);
     } catch (_) { queue.unshift(...batch); }
+    finally { flushing = false; }
   }
   window.alahdTrack = track;
   flushTimer = window.setInterval(flush, 4000);

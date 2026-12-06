@@ -159,12 +159,8 @@
                 <div class="bg-white rounded-3xl p-7 md:p-9 shadow-lg border border-gray-100" data-aos="fade-left">
                     <p class="text-brandYellow text-sm font-bold mb-2">اكتب استفسارك</p>
                     <h2 id="message-title" class="text-3xl font-extrabold mb-3">أرسل رسالة عبر واتساب</h2>
-                    <p class="text-gray-600 text-sm font-medium mb-6 leading-relaxed">املأ البيانات وسنجهز لك نص الرسالة. سيفتح واتساب لتراجعها وتضغط «إرسال» بنفسك؛ الموقع لا يرسلها تلقائيًا.</p>
+                    <p class="text-gray-600 text-sm font-medium mb-6 leading-relaxed">اكتب استفسارك فقط، دون طلب الاسم أو البريد. سنجهز نص الرسالة على جهازك؛ سيفتح واتساب لتراجعه وتضغط «إرسال» بنفسك، ولا تُحفظ الرسالة في الموقع أو التحليلات.</p>
                     <form id="contactForm" class="space-y-5">
-                        <div>
-                            <label class="block font-bold mb-2" for="f-name">الاسم</label>
-                            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="الاسم" required class="form-input">
-                        </div>
                         <div>
                             <label class="block font-bold mb-2" for="f-msg">رسالتك</label>
                             <textarea id="f-msg" name="message" rows="4" placeholder="اكتب سؤالك أو استفسارك هنا" required class="form-input resize-y"></textarea>
@@ -233,6 +229,7 @@
                     <p class="text-gray-400 text-xs font-medium">جميع الحقوق محفوظة &copy; 2026.</p>
                 </div>
             </div>
+            <p class="text-gray-500 text-xs text-center mt-6 leading-relaxed">لتحسين الموقع، نسجل عنوان IP والبلد التقريبي ونوع الجهاز والمتصفح لأغراض إحصائية؛ وقد يُرسل IP إلى خدمة خارجية لتقدير البلد. لا نطلب أو نجمع بريدك الإلكتروني أو اسمك أو نص رسالة التواصل.</p>
         </div>
     </footer>
 
@@ -279,9 +276,8 @@
             event.preventDefault();
             if (!this.reportValidity()) return;
 
-            const name = document.getElementById('f-name').value.trim();
             const message = document.getElementById('f-msg').value.trim();
-            const text = `السلام عليكم، أنا ${name}.\n\n${message}`;
+            const text = `السلام عليكم،\n\n${message}`;
             const whatsappUrl = `https://wa.me/201095403624?text=${encodeURIComponent(text)}`;
             document.getElementById('waFallback').href = whatsappUrl;
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

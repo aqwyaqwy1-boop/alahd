@@ -1,0 +1,4 @@
+project_id = "fbwszuedxnvqshexsaee"
+
+[functions.track-analytics]
+verify_jwt = false
