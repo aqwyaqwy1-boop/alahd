@@ -19,7 +19,7 @@
     const imageWrap = make('div', 'h-48 w-full overflow-hidden relative');
     const badge = make('span', 'absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1', row.badge || 'برنامج عمرة');
     const image = make('img', 'w-full h-full object-cover');
-    image.src = window.umrahAssetUrl(row.image_url) || 'assets/kaaba.jpg';
+    image.src = window.umrahAssetUrl(row.image_url) || 'assets/kaaba.webp';
     image.alt = row.image_alt || row.title || 'برنامج عمرة';
     image.loading = 'lazy';
     imageWrap.append(badge, image);

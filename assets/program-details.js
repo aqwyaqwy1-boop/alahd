@@ -53,7 +53,7 @@
     const image = document.getElementById('program-image');
     let shareImageUrl = new URL('../assets/social-preview.jpg', document.baseURI).href;
     if (image) {
-      image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.jpg';
+      image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.webp';
       image.alt = row.image_alt || row.title || 'برنامج العمرة';
       shareImageUrl = image.src;
     }
