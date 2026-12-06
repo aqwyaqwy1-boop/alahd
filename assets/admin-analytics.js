@@ -5,20 +5,21 @@
   const html = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
   const sourceName = (value) => { const v=String(value||'').toLowerCase(); if(v==='direct')return 'مباشر'; if(/google|bing|yahoo|duckduckgo/.test(v))return /google/.test(v)?'Google':/bing/.test(v)?'Bing':/yahoo/.test(v)?'Yahoo':'بحث'; if(/facebook|fb\.com/.test(v))return 'Facebook'; if(/instagram/.test(v))return 'Instagram'; if(/tiktok/.test(v))return 'TikTok'; if(/youtube/.test(v))return 'YouTube'; return safe(value); };
   const mediumName = (source, medium) => { const m=String(medium||'').toLowerCase(); if(['cpc','ppc','paid','paid_social','ads','ad'].includes(m))return 'إعلان ممول'; if(['organic','seo'].includes(m)||(/google|bing|yahoo|duckduckgo/i.test(String(source||''))&&m==='referral'))return 'بحث طبيعي'; if(['social','social-media','social_media'].includes(m)||/facebook|instagram|tiktok/i.test(String(source||'')))return 'منشور اجتماعي'; if(m==='direct')return 'دون إحالة خارجية'; return m==='referral'?'إحالة خارجية':safe(medium); };
-  const eventNames = { session_start:'بداية الزيارة', page_view:'مشاهدة صفحة', section_view:'مشاهدة قسم', scroll_depth:'عمق تمرير', time_on_page:'وقت على الصفحة', package_view:'مشاهدة باقة', package_details_click:'فتح تفاصيل باقة', whatsapp_click:'محاولة تواصل واتساب', faq_open:'فتح سؤال شائع', cta_click:'ضغط زر تواصل', page_exit:'نهاية الزيارة' };
+  const eventNames = { session_start:'بداية الزيارة', page_view:'مشاهدة صفحة', section_view:'مشاهدة قسم', scroll_depth:'عمق تمرير', time_on_page:'وقت على الصفحة', package_view:'مشاهدة باقة', package_details_click:'فتح تفاصيل باقة', whatsapp_click:'محاولة تواصل واتساب', faq_open:'فتح سؤال شائع', cta_click:'ضغط زر تواصل', page_exit:'نهاية الصفحة' };
+  const TEST_MARKERS = new Set(['qa-check','test','qa-test','test-traffic']);
   let client;
   let chart;
   let initialized = false;
-  let lastRows = [];
   let sessionIndex = new Map();
   const $ = (id) => document.getElementById(id);
   const setText = (id, value) => { const node = $(id); if (node) node.textContent = value; };
   const eventParam = (row, key) => row.event_params && typeof row.event_params === 'object' ? row.event_params[key] : '';
   const dateKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(iso));
-  const dateTime = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', hour12:false }).format(new Date(iso)) : 'غير محدد';
-  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'medium', hour12:false }).format(new Date(iso)) : '—';
+  const dateTime = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', hour12:false, timeZone:'Africa/Cairo' }).format(new Date(iso)) : 'غير محدد';
+  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'medium', hour12:false, timeZone:'Africa/Cairo' }).format(new Date(iso)) : '—';
   const groupCount = (rows, keyFn) => { const map = new Map(); rows.forEach((row) => { const key = safe(keyFn(row)); map.set(key, (map.get(key) || 0) + 1); }); return [...map.entries()].sort((a,b) => b[1] - a[1]); };
   const uniqueSessions = (rows) => new Set(rows.map((row) => row.session_id).filter(Boolean));
+  const isTestMarker = (value) => TEST_MARKERS.has(String(value || '').trim().toLowerCase());
 
   function buildSessions(rows) {
     const map = new Map();
@@ -29,8 +30,8 @@
       if (row.ip_address) s.ip = row.ip_address; if (row.country) s.country = row.country;
       if (row.page_path) s.pages.add(row.page_path.split('?')[0]); if (row.section_name) s.sections.add(row.section_name); if (row.package_title || row.package_slug) s.packages.add(row.package_title || row.package_slug); s.maxScroll = Math.max(s.maxScroll, Number(row.scroll_percent || 0));
       if (row.event_name === 'page_exit') { s.duration = Number(row.duration_seconds || 0); s.exitPage = row.page_path || 'غير محدد'; }
-      if (row.event_name === 'whatsapp_click') { s.outcome = 'تواصل واتساب'; s.whatsapp = (s.whatsapp || 0) + 1; }
-      if (row.event_name === 'package_details_click') { s.outcome = s.outcome === 'تواصل واتساب' ? s.outcome : 'اهتمام بباقة'; }
+      if (row.event_name === 'whatsapp_click') { s.outcome = 'ضغط رابط واتساب'; s.whatsapp = (s.whatsapp || 0) + 1; }
+      if (row.event_name === 'package_details_click') { s.outcome = s.outcome === 'ضغط رابط واتساب' ? s.outcome : 'اهتمام بباقة'; }
     });
     sessionIndex = map; return [...map.values()].sort((a,b) => new Date(b.last) - new Date(a.last));
   }
@@ -41,7 +42,7 @@
     const canvas = $('analytics-trend-chart'); if (!canvas || !window.Chart) return;
     const daily = new Map(); rows.filter((r) => r.event_name === 'session_start' || r.event_name === 'page_view').forEach((r) => { const day=dateKey(r.occurred_at); if(!daily.has(day)) daily.set(day,new Set()); daily.get(day).add(r.session_id); });
     const days=[...daily.keys()].sort(); if(chart) chart.destroy();
-    chart=new Chart(canvas,{type:'line',data:{labels:days.length?days:['لا بيانات'],datasets:[{label:'الزيارات',data:days.map((d)=>daily.get(d).size),borderColor:'#f0b84b',backgroundColor:'rgba(240,184,75,.15)',fill:true,tension:.38,pointRadius:3,pointBackgroundColor:'#f0b84b'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0,color:'#aab4c3'},grid:{color:'rgba(255,255,255,.08)'}},x:{grid:{display:false},ticks:{maxTicksLimit:8,color:'#aab4c3'}}}}});
+    chart=new Chart(canvas,{type:'line',data:{labels:days.length?days:['لا بيانات'],datasets:[{label:'جلسات فريدة',data:days.map((d)=>daily.get(d).size),borderColor:'#f0b84b',backgroundColor:'rgba(240,184,75,.15)',fill:true,tension:.38,pointRadius:3,pointBackgroundColor:'#f0b84b'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0,color:'#aab4c3'},grid:{color:'rgba(255,255,255,.08)'}},x:{grid:{display:false},ticks:{maxTicksLimit:8,color:'#aab4c3'}}}}});
   }
 
   function renderSessionDetail(sessionId) {
@@ -57,21 +58,79 @@
     const filtered=sessions.filter((s)=>{ const hay=[s.id,s.source,s.device,s.os,s.browser,s.ip,s.country,s.outcome,[...s.packages].join(' ')].join(' ').toLowerCase(); const matchesTerm=!term||hay.includes(term); const matchesFilter=filter==='all'||(filter==='whatsapp'&&s.whatsapp)||(filter==='package'&&s.packages.size)||(filter==='exit'&&s.exitPage!=='—'); return matchesTerm&&matchesFilter; });
     setText('session-count-label', `${fmt.format(filtered.length)} ملف زيارة`);
     if(!filtered.length){body.innerHTML='<tr><td colspan="7" class="table-empty">لا توجد زيارات مطابقة للفلاتر الحالية</td></tr>'; return;}
-    filtered.slice(0,80).forEach((s,i)=>{ const tr=document.createElement('tr'); tr.tabIndex=0; tr.dataset.sessionId=s.id; tr.innerHTML=`<td><strong>#${String(i+1).padStart(2,'0')}</strong><small>${html(s.id.slice(0,10))}</small></td><td><strong>${html(timeOnly(s.first))}</strong><small>${html(dateKey(s.first))}</small></td><td>${html(sourceName(s.source))}<small>${html(mediumName(s.source,s.medium))}</small></td><td dir="ltr">${html(s.ip||'غير متاح')}<small dir="rtl">${html(s.country||'البلد غير متاح')}</small></td><td>${html(safe(s.device))}<small>${html(safe(s.os))} · ${html(safe(s.browser))}</small></td><td>${s.packages.size?html([...s.packages].slice(0,1).join('')):'—'}<small>${fmt.format(s.sections.size)} أقسام · ${fmt.format(s.pages.size)} صفحات</small></td><td><span class="status-pill ${s.outcome==='تواصل واتساب'?'hot':''}">${html(s.outcome)}</span><small><button class="inspect-session" type="button">فحص الملف <i class="fa-solid fa-arrow-left"></i></button></small></td>`; body.appendChild(tr); });
+    filtered.slice(0,80).forEach((s,i)=>{ const tr=document.createElement('tr'); tr.tabIndex=0; tr.dataset.sessionId=s.id; tr.innerHTML=`<td><strong>#${String(i+1).padStart(2,'0')}</strong><small>${html(s.id.slice(0,10))}</small></td><td><strong>${html(timeOnly(s.first))}</strong><small>${html(dateKey(s.first))}</small></td><td>${html(sourceName(s.source))}<small>${html(mediumName(s.source,s.medium))}</small></td><td dir="ltr">${html(s.ip||'غير متاح')}<small dir="rtl">${html(s.country||'البلد غير متاح أو غير موجود في النطاق')}</small></td><td>${html(safe(s.device))}<small>${html(safe(s.os))} · ${html(safe(s.browser))}</small></td><td>${s.packages.size?html([...s.packages].slice(0,1).join('')):'—'}<small>${fmt.format(s.sections.size)} أقسام · ${fmt.format(s.pages.size)} صفحات</small></td><td><span class="status-pill ${s.outcome==='ضغط رابط واتساب'?'hot':''}">${html(s.outcome)}</span><small><button class="inspect-session" type="button">فحص الملف <i class="fa-solid fa-arrow-left"></i></button></small></td>`; body.appendChild(tr); });
     body.querySelectorAll('tr[data-session-id]').forEach((row)=>{ row.addEventListener('click',()=>renderSessionDetail(row.dataset.sessionId)); row.querySelector('button')?.addEventListener('click',(e)=>{e.stopPropagation();renderSessionDetail(row.dataset.sessionId);}); });
   }
 
   function render(rows) {
-    lastRows=rows; const sessions=buildSessions(rows), exits=rows.filter((r)=>r.event_name==='page_exit'), wa=rows.filter((r)=>r.event_name==='whatsapp_click').length, details=rows.filter((r)=>r.event_name==='package_details_click').length;
-    const avgDuration=exits.length?exits.reduce((sum,r)=>sum+Number(r.duration_seconds||0),0)/exits.length:0; const maxScroll=[...sessionIndex.values()]; const avgScroll=maxScroll.length?maxScroll.reduce((a,s)=>a+s.maxScroll,0)/maxScroll.length:0;
-    setText('metric-sessions',fmt.format(sessions.length)); setText('metric-pageviews',fmt.format(rows.filter((r)=>r.event_name==='page_view').length)); setText('metric-whatsapp',fmt.format(wa)); setText('metric-details',fmt.format(details)); setText('metric-duration',avgDuration?`${Math.round(avgDuration)}ث`:'—'); setText('metric-scroll',avgScroll?pct(avgScroll):'—'); setText('metric-conversion',sessions.length?pct(wa/sessions.length*100):'—'); setText('analytics-record-count',`${fmt.format(rows.length)} حدث`); setText('funnel-sessions',fmt.format(sessions.length)); setText('funnel-package',fmt.format(rows.filter((r)=>r.event_name==='package_view').length)); setText('funnel-details',fmt.format(details)); setText('funnel-whatsapp',fmt.format(wa));
-    renderChart(rows); renderSessions(sessions); renderList('analytics-sources',groupCount(rows.filter((r)=>r.event_name==='session_start'),(r)=>sourceName(r.source))); renderList('analytics-sections',groupCount(rows.filter((r)=>r.event_name==='section_view'),(r)=>r.section_name)); renderList('analytics-devices',groupCount(rows.filter((r)=>r.event_name==='session_start'),(r)=>r.device_type)); renderList('analytics-packages',groupCount(rows.filter((r)=>['package_view','package_details_click','whatsapp_click'].includes(r.event_name)),(r)=>r.package_title||r.package_slug),8); renderList('analytics-faqs',groupCount(rows.filter((r)=>r.event_name==='faq_open'),(r)=>eventParam(r,'question'))); renderList('analytics-events',groupCount(rows,(r)=>r.event_name),(key)=>eventNames[key]||key,12); renderList('analytics-scroll',groupCount(rows.filter((r)=>r.event_name==='scroll_depth'),(r)=>`${r.scroll_percent}%`),4);
+    const testSessionIds = new Set(rows.filter((row) => [row.source,row.medium,row.campaign].some(isTestMarker)).map((row) => row.session_id).filter(Boolean));
+    const includeTests = Boolean($('include-test-traffic')?.checked);
+    const selectedRows = includeTests ? rows : rows.filter((row) => !testSessionIds.has(row.session_id));
+    const sessions = buildSessions(selectedRows);
+    const starts = selectedRows.filter((row) => row.event_name === 'session_start');
+    const startedIds = uniqueSessions(starts);
+    const eventCount = (name) => selectedRows.filter((row) => row.event_name === name).length;
+    const stageSessions = (name) => new Set(selectedRows.filter((row) => row.event_name === name && startedIds.has(row.session_id)).map((row) => row.session_id));
+    const stageText = (ids) => `${fmt.format(ids.size)} · ${startedIds.size ? pct(ids.size / startedIds.size * 100) : '—'}`;
+    const exits = selectedRows.filter((row) => row.event_name === 'page_exit');
+    const avgPageTime = exits.length ? exits.reduce((sum,row) => sum + Number(row.duration_seconds || 0),0) / exits.length : 0;
+    const sessionList = [...sessionIndex.values()];
+    const avgScroll = sessionList.length ? sessionList.reduce((sum,s) => sum + s.maxScroll,0) / sessionList.length : 0;
+    const whatsappSessions = stageSessions('whatsapp_click');
+
+    setText('metric-sessions', fmt.format(startedIds.size));
+    setText('metric-pageviews', fmt.format(eventCount('page_view')));
+    setText('metric-whatsapp', fmt.format(eventCount('whatsapp_click')));
+    setText('metric-details', fmt.format(eventCount('package_details_click')));
+    setText('metric-duration', avgPageTime ? `${Math.round(avgPageTime)}ث` : '—');
+    setText('metric-scroll', avgScroll ? pct(avgScroll) : '—');
+    setText('metric-conversion', startedIds.size ? pct(whatsappSessions.size / startedIds.size * 100) : '—');
+    setText('analytics-record-count', `${fmt.format(selectedRows.length)} حدث`);
+    setText('funnel-sessions', stageText(startedIds));
+    setText('funnel-package', stageText(stageSessions('package_view')));
+    setText('funnel-details', stageText(stageSessions('package_details_click')));
+    setText('funnel-whatsapp', stageText(whatsappSessions));
+    setText('analytics-quality-summary', includeTests
+      ? `يشمل العرض ${fmt.format(testSessionIds.size)} جلسة موسومة للاختبار ضمن الفترة.`
+      : `استُبعدت ${fmt.format(testSessionIds.size)} جلسة موسومة للاختبار من المؤشرات؛ يمكن إظهارها من الخيار أعلاه.`);
+
+    const countryBySession = new Map();
+    starts.forEach((row) => { const country = String(row.country || '').trim(); if (country && row.session_id && !countryBySession.has(row.session_id)) countryBySession.set(row.session_id, country); });
+    const countryCounts = new Map();
+    countryBySession.forEach((country) => countryCounts.set(country, (countryCounts.get(country) || 0) + 1));
+    const detected = countryBySession.size;
+    const missing = Math.max(0, startedIds.size - detected);
+    setText('metric-countries', fmt.format(countryCounts.size));
+    setText('country-known', fmt.format(detected));
+    setText('country-missing', fmt.format(missing));
+    setText('country-coverage', startedIds.size ? pct(detected / startedIds.size * 100) : '—');
+    renderList('analytics-countries', [...countryCounts.entries()].sort((a,b) => b[1] - a[1]), (country) => country, 12);
+
+    renderChart(selectedRows);
+    renderSessions(sessions);
+    renderList('analytics-sources',groupCount(starts,(row)=>sourceName(row.source)));
+    renderList('analytics-sections',groupCount(selectedRows.filter((row)=>row.event_name==='section_view'),(row)=>row.section_name));
+    renderList('analytics-devices',groupCount(starts,(row)=>row.device_type));
+    renderList('analytics-packages',groupCount(selectedRows.filter((row)=>['package_view','package_details_click','whatsapp_click'].includes(row.event_name)),(row)=>row.package_title||row.package_slug),8);
+    renderList('analytics-faqs',groupCount(selectedRows.filter((row)=>row.event_name==='faq_open'),(row)=>eventParam(row,'question')));
+    renderList('analytics-events',groupCount(selectedRows,(row)=>row.event_name),(key)=>eventNames[key]||key,12);
+    renderList('analytics-scroll',groupCount(selectedRows.filter((row)=>row.event_name==='scroll_depth'),(row)=>`${row.scroll_percent}%`),4);
   }
 
   async function load() {
-    if(!client)return; const button=$('analytics-refresh'); if(button)button.disabled=true; setText('analytics-status','جارٍ بناء ملفات الزيارات…'); const value=$('analytics-range')?.value||'30',to=new Date(),from=new Date(to); if(value!=='all')from.setDate(from.getDate()-Number(value));
-    let query=client.from('site_analytics_events').select('event_name,session_id,occurred_at,page_path,page_title,section_name,source,medium,campaign,referrer,device_type,operating_system,browser,language,screen_width,screen_height,scroll_percent,duration_seconds,package_slug,package_title,package_price,event_params,ip_address,country').order('occurred_at',{ascending:true}).limit(5000); if(value!=='all')query=query.gte('occurred_at',from.toISOString()); query=query.lte('occurred_at',to.toISOString()); const {data,error}=await query;
-    if(error){setText('analytics-status',`تعذر تحميل الملفات: ${error.message}`);if(button)button.disabled=false;return;} render(data||[]); setText('analytics-status',value==='all'?'كل الملفات المتاحة':`آخر ${value} يومًا · كل زيارة في ملف مستقل`); if(button)button.disabled=false;
+    if(!client)return;
+    const button=$('analytics-refresh'); if(button)button.disabled=true; setText('analytics-status','جارٍ تحميل البيانات…');
+    const value=$('analytics-range')?.value||'30',to=new Date(),from=new Date(to);
+    if(value!=='all')from.setDate(from.getDate()-Number(value));
+    let query=client.from('site_analytics_events').select('event_name,session_id,occurred_at,page_path,page_title,section_name,source,medium,campaign,referrer,device_type,operating_system,browser,language,screen_width,screen_height,scroll_percent,duration_seconds,package_slug,package_title,package_price,event_params,ip_address,country').order('occurred_at',{ascending:false}).limit(5000);
+    if(value!=='all')query=query.gte('occurred_at',from.toISOString());
+    query=query.lte('occurred_at',to.toISOString());
+    const {data,error}=await query;
+    if(error){setText('analytics-status',`تعذر تحميل البيانات: ${error.message}`);if(button)button.disabled=false;return;}
+    const rows=(data||[]).reverse(); render(rows);
+    setText('analytics-status',value==='all'?'كل الفترة · أحدث ٥٬٠٠٠ حدث كحد أقصى · التوقيت القاهرة':`آخر ${value} يومًا · أحدث ٥٬٠٠٠ حدث كحد أقصى · التوقيت القاهرة`);
+    if(button)button.disabled=false;
   }
-  window.initAnalyticsDashboard=(supabaseClient)=>{client=supabaseClient;if(initialized)return load();initialized=true;$('analytics-refresh')?.addEventListener('click',load);$('analytics-range')?.addEventListener('change',load);$('session-search')?.addEventListener('input',()=>renderSessions([...sessionIndex.values()]));$('session-filter')?.addEventListener('change',()=>renderSessions([...sessionIndex.values()]));load();};
+
+  window.initAnalyticsDashboard=(supabaseClient)=>{client=supabaseClient;if(initialized)return load();initialized=true;$('analytics-refresh')?.addEventListener('click',load);$('analytics-range')?.addEventListener('change',load);$('session-search')?.addEventListener('input',()=>renderSessions([...sessionIndex.values()]));$('session-filter')?.addEventListener('change',()=>renderSessions([...sessionIndex.values()]));$('include-test-traffic')?.addEventListener('change',load);load();};
 })();
