@@ -186,12 +186,7 @@
             opacity: 1; filter: drop-shadow(0 5px 4px rgba(245, 166, 35, .25));
             animation: orbit-about-ring 6s linear infinite;
         }
-        .about-photo-ring .ring-echo {
-            stroke: #F8C34A; stroke-width: 2.5; stroke-dasharray: 180 1520;
-            stroke-dashoffset: -620; opacity: .75; animation: orbit-about-ring-echo 6s linear infinite;
-        }
         @keyframes orbit-about-ring { to { stroke-dashoffset: -1700; } }
-        @keyframes orbit-about-ring-echo { to { stroke-dashoffset: -1700; } }
         .about-photo-shell img {
             display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; border-radius: 30px;
             transition: transform .75s cubic-bezier(.2,.7,.2,1);
@@ -230,7 +225,6 @@
         @media (prefers-reduced-motion: reduce) {
             .hero-media-stage .phone-mockup [data-hero-media], .about-photo-shell img { transition: none; }
             .about-photo-ring path { animation: none; stroke-dashoffset: 0; }
-            .about-photo-ring .ring-echo { animation: none; }
         }
 
         /* تنسيق الأسئلة الشائعة */
@@ -456,7 +450,6 @@
                         <img src="assets/about-founders.jpg" alt="محمود أشرف وإيهاب علي في رحاب المسجد الحرام" loading="lazy" decoding="async" width="1536" height="2048">
                         <svg class="about-photo-ring" viewBox="0 0 640 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                             <path d="M 70 22 H 570 Q 618 22 618 70 V 450 Q 618 498 570 498 H 70 Q 22 498 22 450 V 70 Q 22 22 70 22 Z" />
-                            <path class="ring-echo" d="M 70 22 H 570 Q 618 22 618 70 V 450 Q 618 498 570 498 H 70 Q 22 498 22 450 V 70 Q 22 22 70 22 Z" />
                         </svg>
                         <figcaption class="about-photo-caption">من رحاب المسجد الحرام — بداية حكاية العهد للسياحة</figcaption>
                     </figure>
