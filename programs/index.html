@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="تفاصيل برامج العمرة | العهد للسياحة">
     <meta name="twitter:description" content="تعرّف على تفاصيل برامج العمرة من العهد للسياحة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.">
     <meta name="twitter:image" content="https://aqwyaqwy1-boop.github.io/alahd/assets/social-preview.jpg">
-    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -39,7 +39,7 @@
     <header class="sticky top-0 z-40 bg-brandBg/95 backdrop-blur border-b border-gray-200">
         <div class="container mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-5">
             <a href="../#home" class="flex items-center gap-3" aria-label="العهد للسياحة - الرئيسية">
-                <img src="../assets/alahd-logo.png" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+                <img src="../assets/alahd-logo.webp" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
             </a>
             <nav class="hidden sm:flex items-center gap-6 text-sm font-bold text-gray-600" aria-label="القائمة الرئيسية">
                 <a href="../#home" class="hover:text-brandDark">الرئيسية</a>
@@ -60,7 +60,7 @@
 
         <div id="program-detail">
             <div class="detail-card overflow-hidden grid lg:grid-cols-[1.1fr_.9fr]">
-                <div class="min-h-[260px] lg:min-h-[470px] bg-gray-200"><img id="program-image" src="../assets/makkah-landmark.jpg" alt="برنامج العمرة" class="w-full h-full object-cover"></div>
+                <div class="min-h-[260px] lg:min-h-[470px] bg-gray-200"><img id="program-image" src="../assets/makkah-landmark.webp" alt="برنامج العمرة" class="w-full h-full object-cover"></div>
                 <div class="p-6 md:p-10 flex flex-col justify-center">
                     <span id="program-badge" class="self-start bg-brandYellow text-brandDark px-4 py-1 rounded-full text-sm font-extrabold">برنامج عمرة</span>
                     <div class="flex flex-wrap items-center justify-between gap-4 mt-5">
@@ -132,7 +132,7 @@
         const programs = {
             basic: {
                 title: 'الباقة الأساسية', badge: 'عمرة اقتصادية', duration: '7 ليالٍ', days: 'إقامة 7 ليالٍ في مكة المكرمة.', price: '12,500 ج.م',
-                image: '../assets/makkah-landmark.jpg', summary: 'خيار أساسي لمن يبحث عن برنامج عمرة مكتمل بأقل تكلفة، مع إقامة مريحة وتنقلات منظمة.',
+                image: '../assets/makkah-landmark.webp', summary: 'خيار أساسي لمن يبحث عن برنامج عمرة مكتمل بأقل تكلفة، مع إقامة مريحة وتنقلات منظمة.',
                 route: 'تذاكر الطيران وفق تفاصيل العرض؛ الناقل ومسار الرحلة يُؤكدان قبل الحجز.', airline: 'تذاكر الطيران ضمن تفاصيل العرض. تُراجع شركة الطيران ومسار الرحلة عند تأكيد الحجز.',
                 makkah: 'فندق قريب من الحرم. يرسل اسم الفندق وموقعه قبل تأكيد الحجز.', madinah: 'لا تشمل الإقامة في المدينة المنورة بحسب تفاصيل هذه الباقة المنشورة.',
                 overview: 'برنامج عمرة اقتصادي مدته 7 ليالٍ في مكة المكرمة. يشمل الإقامة في فندق قريب من الحرم، والنقل من وإلى المطار، وتأشيرة العمرة. تفاصيل الرحلة النهائية واسم الفندق تؤكد كتابياً قبل الدفع.',
@@ -141,7 +141,7 @@
             },
             madinah: {
                 title: 'عمرة والمدينة', badge: 'مكة والمدينة', duration: '10 ليالٍ', days: 'برنامج 10 ليالٍ في مكة المكرمة والمدينة المنورة؛ توزيع الليالي بين المدينتين يُؤكد عند الحجز.', price: '21,000 ج.م',
-                image: '../assets/medina.jpg', summary: 'برنامج يشمل مكة والمدينة، وخيارات انتقال وزيارة للمسجد النبوي.',
+                image: '../assets/medina.webp', summary: 'برنامج يشمل مكة والمدينة، وخيارات انتقال وزيارة للمسجد النبوي.',
                 route: 'يشمل الانتقال بقطار الحرمين (الدرجة الاقتصادية)؛ تفاصيل الطيران ومساره تُؤكد مع العرض.', airline: 'تذاكر الطيران ضمن البرنامج وفق تفاصيل العرض. الناقل والمسار غير محددين في المعلومات الحالية ويؤكدان قبل الحجز.',
                 makkah: 'اسم فندق مكة المكرمة يُؤكد مع تفاصيل العرض قبل الحجز.', madinah: 'اسم فندق المدينة المنورة يُؤكد مع تفاصيل العرض قبل الحجز.',
                 overview: 'برنامج مدته 10 ليالٍ يجمع مكة المكرمة والمدينة المنورة. يتضمن قطار الحرمين بالدرجة الاقتصادية، ونقل VIP من المطار، ووجبات إفطار، وزيارة المسجد النبوي. أسماء الفنادق وتوزيع الإقامة بين المدينتين تُثبت قبل الدفع.',
@@ -150,7 +150,7 @@
             },
             vip: {
                 title: 'برنامج 14 ليلة VIP', badge: 'عمرة مميزة', duration: '14 ليلة', days: 'إقامة 14 ليلة VIP؛ تفاصيل توزيع الإقامة تؤكد قبل الحجز.', price: '38,000 ج.م',
-                image: '../assets/transport.jpg', summary: 'برنامج متكامل بإقامة فندقية ممتازة وخدمات خاصة طوال الرحلة.',
+                image: '../assets/transport.webp', summary: 'برنامج متكامل بإقامة فندقية ممتازة وخدمات خاصة طوال الرحلة.',
                 route: 'شركة الطيران ومسار الرحلة يؤكدان عند تثبيت العرض.', airline: 'تفاصيل شركة الطيران ومسار الرحلة تُراجع مع فريق الحجز قبل تأكيد البرنامج.',
                 makkah: 'فندق 5 نجوم بإطلالة على الحرم. اسم الفندق النهائي يؤكد كتابياً قبل الدفع.', madinah: 'اسم فندق المدينة المنورة يُؤكد مع تفاصيل العرض قبل الحجز.',
                 overview: 'برنامج عمرة VIP مدته 14 ليلة، ويشمل فندقاً من فئة 5 نجوم بإطلالة على الحرم، وسيارة خاصة طوال الرحلة، ووجبات الإفطار والعشاء، وجولات في المعالم الإسلامية. يؤكد اسم الفندق ومسار الرحلة والشروط قبل الدفع.',
@@ -215,6 +215,6 @@
     <script src="../assets/supabase-client.js"></script>
     <script src="../assets/program-details.js"></script>
     <script>window.ALAHD_GA_MEASUREMENT_ID = "";</script>
-    <script src="../assets/analytics.js?v=20261206-session-v2"></script>
+    <script src="../assets/analytics.js?v=20261206-session-v4"></script>
 </body>
 </html>
