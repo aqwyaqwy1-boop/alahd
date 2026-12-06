@@ -1,5 +1,18 @@
+import {
+  clientIp,
+  countryFromGateway,
+  isAllowedPublishableKey,
+  resolvePublishableKeys,
+  type Country,
+  type IpResult,
+} from "./analytics-utils.ts";
+
 const PROJECT_URL = Deno.env.get("SUPABASE_URL") ?? "https://fbwszuedxnvqshexsaee.supabase.co";
-const PUBLIC_API_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_";
+const PUBLISHABLE_KEYS = resolvePublishableKeys(
+  Deno.env.get("SUPABASE_PUBLISHABLE_KEYS"),
+  Deno.env.get("SUPABASE_PUBLISHABLE_KEY"),
+  "sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_",
+);
 const SITE_ORIGIN = "https://aqwyaqwy1-boop.github.io";
 const ALLOWED_EVENTS = new Set([
   "session_start", "page_view", "section_view", "scroll_depth", "time_on_page",
@@ -22,9 +35,6 @@ const corsHeaders = {
   "Vary": "Origin",
 };
 
-type Country = { country: string | null; country_code: string | null };
-type IpResult = { ip: string | null; source: "cf-connecting-ip" | "x-forwarded-for" | "x-real-ip" | null };
-
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -38,96 +48,6 @@ function boundedText(value: unknown, limit: number): string {
   // Analytics must never collect visitor contact details from event metadata.
   if (/\b[^\s@]+@[^\s@]+\.[^\s@]+\b/.test(text) || text.replace(/\D/g, "").length >= 10) return "";
   return text.slice(0, limit);
-}
-
-function normalizeIp(raw: string): string | null {
-  const input = raw.trim();
-  if (!input || input.length > 64) return null;
-  let value = input.toLowerCase();
-  if (value.startsWith("[") && value.endsWith("]")) value = value.slice(1, -1);
-  // IPv6 zone identifiers are not part of an address that should be stored.
-  if (value.includes("%")) return null;
-
-  const dottedMapped = value.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
-  if (dottedMapped) return dottedMapped[1];
-  const hexMapped = value.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
-  if (hexMapped) {
-    const high = Number.parseInt(hexMapped[1], 16);
-    const low = Number.parseInt(hexMapped[2], 16);
-    return `${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`;
-  }
-  return value;
-}
-
-function isPublicIp(ip: string): boolean {
-  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)) {
-    const octets = ip.split(".").map(Number);
-    if (octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false;
-    const [a, b, c] = octets;
-    // Exclude private, loopback, link-local, shared, documentation, multicast and reserved IPv4 ranges.
-    return !(a === 0 || a === 10 || a === 127 || a >= 224 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 0 && c === 0) ||
-      (a === 192 && b === 0 && c === 2) ||
-      (a === 192 && b === 88 && c === 99) ||
-      (a === 192 && b === 168) ||
-      (a === 198 && (b === 18 || b === 19)) ||
-      (a === 198 && b === 51 && c === 100) ||
-      (a === 203 && b === 0 && c === 113));
-  }
-
-  if (!ip.includes(":")) return false;
-  try {
-    const parsed = new URL(`http://[${ip}]/`);
-    const canonical = parsed.hostname.slice(1, -1).toLowerCase();
-    if (!canonical || canonical === "::" || canonical === "::1") return false;
-    // Accept global-unicast IPv6 only (2000::/3), excluding known special-use ranges.
-    if (!/^[23]/.test(canonical)) return false;
-    return !(canonical.startsWith("2001:db8") || canonical.startsWith("2001:10") ||
-      canonical.startsWith("2001:20") || canonical.startsWith("64:ff9b") ||
-      canonical.startsWith("ff"));
-  } catch {
-    return false;
-  }
-}
-
-function clientIp(req: Request): IpResult {
-  // Supabase's public gateway is behind Cloudflare. Prefer its single-value client-IP header.
-  const cloudflareIp = normalizeIp(req.headers.get("cf-connecting-ip") ?? "");
-  if (cloudflareIp && isPublicIp(cloudflareIp)) {
-    return { ip: cloudflareIp, source: "cf-connecting-ip" };
-  }
-
-  // Supabase examples use the first X-Forwarded-For item as the originating client address.
-  const forwarded = req.headers.get("x-forwarded-for") ?? "";
-  const firstForwarded = forwarded.split(",", 1)[0] ?? "";
-  const forwardedIp = normalizeIp(firstForwarded);
-  if (forwardedIp && isPublicIp(forwardedIp)) {
-    return { ip: forwardedIp, source: "x-forwarded-for" };
-  }
-
-  // Last-resort fallback. This is accepted only when it is a syntactically valid public IP.
-  const realIp = normalizeIp(req.headers.get("x-real-ip") ?? "");
-  if (realIp && isPublicIp(realIp)) {
-    return { ip: realIp, source: "x-real-ip" };
-  }
-  return { ip: null, source: null };
-}
-
-function countryFromGateway(req: Request): Country {
-  // Cloudflare supplies the country code at the edge; no external network request is needed.
-  const code = (req.headers.get("cf-ipcountry") ?? "").trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code) || code === "XX") {
-    return { country: null, country_code: null };
-  }
-  try {
-    const country = new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? null;
-    return { country, country_code: code };
-  } catch {
-    return { country: null, country_code: code };
-  }
 }
 
 function sanitizeEvent(input: Record<string, unknown>): Record<string, unknown> | null {
@@ -163,9 +83,68 @@ function sanitizeEvent(input: Record<string, unknown>): Record<string, unknown> 
   return row;
 }
 
-function authAndOriginOk(req: Request): boolean {
-  return req.headers.get("origin") === SITE_ORIGIN &&
-    req.headers.get("apikey") === PUBLIC_API_KEY;
+function authorizationError(req: Request): string | null {
+  if (req.headers.get("origin") !== SITE_ORIGIN) return "origin_not_allowed";
+  const suppliedKey = req.headers.get("apikey")?.trim() ?? "";
+  if (!suppliedKey) return "publishable_api_key_missing";
+  if (!isAllowedPublishableKey(suppliedKey, PUBLISHABLE_KEYS)) {
+    return "publishable_api_key_not_allowed";
+  }
+  return null;
+}
+
+type ServiceCredentials = {
+  apiKey: string;
+  authorization: string | null;
+};
+
+function getServiceCredentials(): ServiceCredentials | null {
+  // Prefer the modern secret-key map. Secret API keys must be sent only in the apikey header,
+  // not in Authorization: Bearer, because they are not JWTs.
+  const rawSecretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (rawSecretKeys) {
+    try {
+      const parsed: unknown = JSON.parse(rawSecretKeys);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const values = parsed as Record<string, unknown>;
+        const secret = typeof values.default === "string"
+          ? values.default
+          : Object.values(values).find((value): value is string =>
+            typeof value === "string" && value.startsWith("sb_secret_")
+          );
+        if (typeof secret === "string" && secret.startsWith("sb_secret_")) {
+          return { apiKey: secret, authorization: null };
+        }
+      }
+    } catch {
+      console.error("analytics_secret_key_configuration_invalid");
+    }
+  }
+
+  // Backwards compatibility for projects that still expose the legacy JWT service-role key.
+  const legacyServiceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (legacyServiceRoleKey) {
+    return {
+      apiKey: legacyServiceRoleKey,
+      authorization: "Bearer " + legacyServiceRoleKey,
+    };
+  }
+  return null;
+}
+
+function serviceHeaders(
+  credentials: ServiceCredentials,
+  prefer = "return=minimal",
+): Record<string, string> {
+  const headers: Record<string, string> = {
+    apikey: credentials.apiKey,
+    "Content-Type": "application/json",
+    Prefer: prefer,
+  };
+  if (credentials.authorization) {
+    headers.Authorization = credentials.authorization;
+  }
+  return headers;
 }
 
 async function lookupCountryInBackground(ip: string): Promise<Country> {
@@ -192,7 +171,7 @@ async function enrichCountryInBackground(
   ip: string,
   sessionId: string,
   capturedAt: string,
-  serviceKey: string,
+  serviceCredentials: ServiceCredentials,
 ): Promise<void> {
   try {
     const geo = await lookupCountryInBackground(ip);
@@ -201,17 +180,13 @@ async function enrichCountryInBackground(
     const url = new URL(`${PROJECT_URL}/rest/v1/site_analytics_events`);
     url.searchParams.set("session_id", `eq.${sessionId}`);
     url.searchParams.set("event_name", "eq.session_start");
-    url.searchParams.set("ip_captured_at", `eq.${capturedAt}`);
+    // Match the exact session-start event without requiring optional metadata columns.
+    url.searchParams.set("occurred_at", `eq.${capturedAt}`);
 
     const response = await fetch(url, {
       method: "PATCH",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({ country: geo.country, country_code: geo.country_code }),
+      headers: serviceHeaders(serviceCredentials),
+      body: JSON.stringify({ country: geo.country }),
       signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) {
@@ -233,10 +208,18 @@ Deno.serve(async (req: Request) => {
       : new Response("forbidden", { status: 403 });
   }
   if (req.method !== "GET" && req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!authAndOriginOk(req)) return json({ error: "origin_or_api_key_not_allowed" }, 403);
+  const authError = authorizationError(req);
+  if (authError) {
+    console.warn("analytics_request_rejected", {
+      reason: authError,
+      origin_present: Boolean(req.headers.get("origin")),
+      apikey_present: Boolean(req.headers.get("apikey")),
+    });
+    return json({ error: authError }, 403);
+  }
 
-  const ipResult = clientIp(req);
-  const gatewayCountry = ipResult.ip ? countryFromGateway(req) : { country: null, country_code: null };
+  const ipResult = clientIp(req.headers);
+  const gatewayCountry = ipResult.ip ? countryFromGateway(req.headers) : { country: null, country_code: null };
 
   // Safe diagnostic: confirms header presence without disclosing the visitor's IP address.
   if (req.method === "GET") {
@@ -284,32 +267,25 @@ Deno.serve(async (req: Request) => {
   const sessionStarts = validRows.filter((row) => row.event_name === "session_start");
   if (sessionStarts.length > 1) return json({ error: "multiple_session_start_events" }, 400);
 
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!serviceKey) {
-    console.error("analytics_configuration_error", { missing: "SUPABASE_SERVICE_ROLE_KEY" });
+  const serviceCredentials = getServiceCredentials();
+  if (!serviceCredentials) {
+    console.error("analytics_configuration_error", { missing: "SUPABASE_SECRET_KEYS or SUPABASE_SERVICE_ROLE_KEY" });
     return json({ error: "analytics_unavailable" }, 503);
   }
 
   let capturedAt: string | null = null;
   if (sessionStarts.length === 1) {
     const start = sessionStarts[0];
-    capturedAt = ipResult.ip ? new Date().toISOString() : null;
+    capturedAt = ipResult.ip ? String(start.occurred_at) : null;
     start.ip_address = ipResult.ip;
     start.country = gatewayCountry.country;
-    start.country_code = gatewayCountry.country_code;
-    start.ip_captured_at = capturedAt;
   }
 
   let inserted: Response;
   try {
     inserted = await fetch(`${PROJECT_URL}/rest/v1/site_analytics_events`, {
       method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
+      headers: serviceHeaders(serviceCredentials),
       body: JSON.stringify(validRows),
       signal: AbortSignal.timeout(6000),
     });
@@ -336,7 +312,7 @@ Deno.serve(async (req: Request) => {
         ipResult.ip,
         String(sessionStarts[0].session_id),
         capturedAt,
-        serviceKey,
+        serviceCredentials,
       ));
     } else {
       console.warn("analytics_geo_fallback_skipped", { reason: "waitUntil_unavailable" });
