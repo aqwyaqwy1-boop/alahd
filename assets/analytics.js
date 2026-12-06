@@ -111,21 +111,23 @@
     gaEvent(name, { section_name: row.section_name, package_slug: row.package_slug, package_title: row.package_title, source, medium, scroll_percent: row.scroll_percent, duration_seconds: row.duration_seconds });
     if (queue.length >= 10) flush();
   }
-  async function flush() {
+  function flush() {
     if (!queue.length || !client) return;
     if (flushing) { window.setTimeout(flush, 250); return; }
     const batch = queue.splice(0, 10);
     flushing = true;
-    try {
-      const response = await fetch(`${client.supabaseUrl.replace(/\/$/, '')}/functions/v1/track-analytics`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: client.supabaseKey },
-        body: JSON.stringify({ events: batch }),
-        keepalive: true,
-      });
+    void fetch(`${client.supabaseUrl.replace(/\/$/, '')}/functions/v1/track-analytics`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: client.supabaseKey },
+      body: JSON.stringify({ events: batch }),
+      keepalive: true,
+    }).then((response) => {
       if (!response.ok) queue.unshift(...batch);
-    } catch (_) { queue.unshift(...batch); }
-    finally { flushing = false; }
+    }).catch(() => {
+      queue.unshift(...batch);
+    }).finally(() => {
+      flushing = false;
+    });
   }
   window.alahdTrack = track;
   flushTimer = window.setInterval(flush, 4000);
