@@ -18,8 +18,8 @@
   const setText = (id, value) => { const node = $(id); if (node) node.textContent = value; };
   const eventParam = (row, key) => row.event_params && typeof row.event_params === 'object' ? row.event_params[key] : '';
   const dateKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(iso));
-  const dateTime = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', hour12:false, timeZone:'Africa/Cairo' }).format(new Date(iso)) : 'غير محدد';
-  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'medium', hour12:false, timeZone:'Africa/Cairo' }).format(new Date(iso)) : '—';
+  const dateTime = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', hour12:true, timeZone:'Africa/Cairo' }).format(new Date(iso)) : 'غير محدد';
+  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'medium', hour12:true, timeZone:'Africa/Cairo' }).format(new Date(iso)) : '—';
   const groupCount = (rows, keyFn) => { const map = new Map(); rows.forEach((row) => { const key = safe(keyFn(row)); map.set(key, (map.get(key) || 0) + 1); }); return [...map.entries()].sort((a,b) => b[1] - a[1]); };
   const uniqueSessions = (rows) => new Set(rows.map((row) => row.session_id).filter(Boolean));
   const isTestMarker = (value) => TEST_MARKERS.has(String(value || '').trim().toLowerCase());
