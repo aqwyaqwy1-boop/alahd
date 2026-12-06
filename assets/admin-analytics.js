@@ -19,7 +19,7 @@
   const eventParam = (row, key) => row.event_params && typeof row.event_params === 'object' ? row.event_params[key] : '';
   const dateKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(iso));
   const dateTime = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { dateStyle:'medium', timeStyle:'short', hour12:true, timeZone:'Africa/Cairo' }).format(new Date(iso)) : 'غير محدد';
-  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'medium', hour12:true, timeZone:'Africa/Cairo' }).format(new Date(iso)) : '—';
+  const timeOnly = (iso) => iso ? new Intl.DateTimeFormat('ar-EG', { timeStyle:'short', hour12:true, timeZone:'Africa/Cairo' }).format(new Date(iso)) : '—';
   const groupCount = (rows, keyFn) => { const map = new Map(); rows.forEach((row) => { const key = safe(keyFn(row)); map.set(key, (map.get(key) || 0) + 1); }); return [...map.entries()].sort((a,b) => b[1] - a[1]); };
   const uniqueSessions = (rows) => new Set(rows.map((row) => row.session_id).filter(Boolean));
   const isTestMarker = (value) => TEST_MARKERS.has(String(value || '').trim().toLowerCase());
@@ -63,8 +63,8 @@
     const body=$('analytics-sessions'); if(!body) return; body.replaceChildren(); const term=($('session-search')?.value||'').toLowerCase().trim(); const filter=$('session-filter')?.value||'all';
     const filtered=sessions.filter((s)=>{ const hay=[s.id,s.source,s.device,s.os,s.browser,s.ip,s.country,s.outcome,[...s.packages].join(' ')].join(' ').toLowerCase(); const matchesTerm=!term||hay.includes(term); const matchesFilter=filter==='all'||(filter==='whatsapp'&&s.whatsapp)||(filter==='package'&&s.packages.size)||(filter==='exit'&&s.exitPage!=='—'); return matchesTerm&&matchesFilter; });
     const shown=Math.min(filtered.length,80); setText('session-count-label', filtered.length>80 ? `يعرض أول ${fmt.format(shown)} من ${fmt.format(filtered.length)} ملف زيارة مطابق` : `${fmt.format(filtered.length)} ملف زيارة مطابق`);
-    if(!filtered.length){body.innerHTML='<tr><td colspan="7" class="table-empty">لا توجد زيارات مطابقة للفلاتر الحالية</td></tr>'; return;}
-    filtered.slice(0,80).forEach((s,i)=>{ const tr=document.createElement('tr'); tr.tabIndex=0; tr.dataset.sessionId=s.id; tr.innerHTML=`<td><strong>#${String(i+1).padStart(2,'0')}</strong><small>${html(s.id.slice(0,10))}</small></td><td><strong>${html(timeOnly(s.last))}</strong><small>${html(dateKey(s.last))} · آخر نشاط · بدأت ${html(timeOnly(s.first))}</small></td><td>${html(sourceName(s.source))}<small>${html(mediumName(s.source,s.medium))}</small></td><td dir="ltr">${html(s.ip||'غير متاح')}<small dir="rtl">${html(s.country||'البلد غير متاح أو غير موجود في البيانات')}</small></td><td>${html(safe(s.device))}<small>${html(safe(s.os))} · ${html(safe(s.browser))}</small></td><td>${s.packages.size?html([...s.packages].slice(0,1).join('')):'—'}<small>${fmt.format(s.events.length)} أحداث · ${fmt.format(s.sections.size)} أقسام · ${fmt.format(s.pages.size)} صفحات</small></td><td><span class="status-pill ${s.outcome==='ضغط رابط واتساب'?'hot':''}">${html(s.outcome)}</span><small><button class="inspect-session" type="button">فحص الملف <i class="fa-solid fa-arrow-left"></i></button></small></td>`; body.appendChild(tr); });
+    if(!filtered.length){body.innerHTML='<tr><td colspan="7" class="table-empty">لا توجد نتائج</td></tr>'; return;}
+    filtered.slice(0,80).forEach((s,i)=>{ const tr=document.createElement('tr'); tr.tabIndex=0; tr.dataset.sessionId=s.id; tr.innerHTML=`<td><strong>#${String(i+1).padStart(2,'0')}</strong><small>${html(s.id.slice(0,10))}</small></td><td><strong>${html(timeOnly(s.last))}</strong><small>${html(dateKey(s.last))} · آخر نشاط · بدأت ${html(timeOnly(s.first))}</small></td><td>${html(sourceName(s.source))}<small>${html(mediumName(s.source,s.medium))}</small></td><td dir="ltr">${html(s.ip||'غير متاح')}<small dir="rtl">${html(s.country||'البلد غير متاح أو غير موجود في البيانات')}</small></td><td>${html(safe(s.device))}<small>${html(safe(s.os))} · ${html(safe(s.browser))}</small></td><td>${s.packages.size?html([...s.packages].slice(0,1).join('')):'—'}<small>${fmt.format(s.events.length)} أحداث · ${fmt.format(s.sections.size)} أقسام · ${fmt.format(s.pages.size)} صفحات</small></td><td><span class="status-pill ${s.outcome==='ضغط رابط واتساب'?'hot':''}">${html(s.outcome)}</span><small><button class="inspect-session" type="button">فتح الملف <i class="fa-solid fa-arrow-left"></i></button></small></td>`; body.appendChild(tr); });
     body.querySelectorAll('tr[data-session-id]').forEach((row)=>{ row.addEventListener('click',()=>renderSessionDetail(row.dataset.sessionId)); row.querySelector('button')?.addEventListener('click',(e)=>{e.stopPropagation();renderSessionDetail(row.dataset.sessionId);}); });
   }
 
@@ -105,8 +105,8 @@
     setText('funnel-details', stageText(stageSessions('package_details_click')));
     setText('funnel-whatsapp', stageText(whatsappSessions));
     setText('analytics-quality-summary', includeTests
-      ? `يتضمن العرض ${fmt.format(testSessionIds.size)} جلسة موسومة للاختبار${excludedUnlinkedTests ? ` و${fmt.format(excludedUnlinkedTests)} حدثًا موسومًا بلا معرّف جلسة` : ''}.`
-      : `استُبعدت ${fmt.format(testSessionIds.size)} جلسة موسومة للاختبار${excludedUnlinkedTests ? ` و${fmt.format(excludedUnlinkedTests)} حدثًا موسومًا بلا معرّف جلسة` : ''} من المؤشرات؛ يمكن إظهارها من الخيار أعلاه.`);
+      ? `يشمل ${fmt.format(testSessionIds.size)} جلسة اختبار.`
+      : `جلسات الاختبار المستبعدة: ${fmt.format(testSessionIds.size)}.`);
 
     const countryBySession = new Map();
     sessionList.forEach((session) => {
