@@ -20,6 +20,8 @@
     .form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.form-head h2{margin:0;font-size:24px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;font-weight:800}.check input{width:18px;height:18px;accent-color:#c9850f}.file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preview{width:110px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}.hero-card{padding:17px}.hero-card h3{margin:0 0 10px;font-size:18px}.hero-preview{width:100%;height:210px;object-fit:cover;border-radius:12px;background:#111}.hero-card .field{margin-top:10px}.hero-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}@media(max-width:850px){.hero-grid{grid-template-columns:1fr}}.footnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #aaa;border-top-color:#222;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:850px){.content{grid-template-columns:1fr}.list{max-height:260px}.toolbar{align-items:center}}@media(max-width:560px){.top{padding:14px 16px}.top-actions{gap:8px}.wrap{margin:18px auto;padding:0 12px}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.title,.toolbar h1{font-size:25px}.toolbar{align-items:flex-start;flex-direction:column}}
    .brand-logo{width:56px;height:38px;object-fit:contain;border-radius:8px;background:#fcfaf6;}
+    .admin-shell{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}.admin-sidebar{position:sticky;top:20px;background:#151515;color:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 42px -30px #111}.sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 20px;border-bottom:1px solid #ffffff1c}.sidebar-brand img{width:42px;height:32px;object-fit:contain;background:#fcfaf6;border-radius:7px}.sidebar-brand strong{font-size:14px}.sidebar-kicker{font-size:11px;color:#c9a25a;font-weight:800;letter-spacing:.4px;margin:22px 8px 9px}.sidebar-nav{display:grid;gap:6px}.sidebar-nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;border-radius:12px;background:transparent;color:#d5d5d5;padding:12px 12px;text-align:right;font-weight:800;transition:.18s}.sidebar-nav button i{width:18px;text-align:center;color:#c9a25a}.sidebar-nav button:hover,.sidebar-nav button.active{background:#f5a623;color:#171717}.sidebar-nav button:hover i,.sidebar-nav button.active i{color:#171717}.sidebar-foot{margin-top:28px;padding:13px;border-radius:14px;background:#ffffff0d;color:#bcbcbc;font-size:12px;line-height:1.7}.sidebar-foot strong{display:block;color:#fff;margin-bottom:3px}.admin-main{min-width:0}.admin-view{display:none}.admin-view.is-active{display:block}.content.admin-view.is-active{display:grid}.page-kicker{color:#b2730e;font-size:12px;font-weight:800}.toolbar{padding:4px 3px 18px}.toolbar h1{font-size:34px;letter-spacing:-.5px}.toolbar .muted{font-size:14px}.analytics-panel,.admin-main>.panel{box-shadow:0 18px 45px -32px #111}@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static}.sidebar-brand{padding-bottom:14px}.sidebar-nav{grid-template-columns:repeat(3,1fr)}.sidebar-nav button{justify-content:center;flex-direction:column;gap:5px;padding:10px 6px;font-size:12px}.sidebar-foot{display:none}}@media(max-width:560px){.sidebar-nav{grid-template-columns:1fr 1fr 1fr}.toolbar h1{font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -42,9 +44,21 @@
     </section>
 
     <section id="app-panel" class="app">
-      <div class="toolbar"><div><span class="eyebrow">إدارة المحتوى</span><h1>برامج العمرة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold"><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
+      <div class="admin-shell">
+        <aside class="admin-sidebar" aria-label="أقسام لوحة الإدارة">
+          <div class="sidebar-brand"><img src="../assets/alahd-logo.png" alt=""><strong>مركز التحكم</strong></div>
+          <div class="sidebar-kicker">مساحة الإدارة</div>
+          <nav class="sidebar-nav">
+            <button type="button" class="active" data-view-link="analytics"><i class="fa-solid fa-chart-line"></i><span>نظرة عامة</span></button>
+            <button type="button" data-view-link="programs"><i class="fa-solid fa-kaaba"></i><span>برامج العمرة</span></button>
+            <button type="button" data-view-link="media"><i class="fa-solid fa-images"></i><span>الواجهة والوسائط</span></button>
+          </nav>
+          <div class="sidebar-foot"><strong>نظام العهد</strong>بيانات الإدارة محمية عبر Supabase RLS، وتبقى الجلسة محفوظة على هذا المتصفح.</div>
+        </aside>
+        <div class="admin-main">
+      <div class="toolbar"><div><span id="page-kicker" class="eyebrow">نظرة عامة</span><h1 id="page-title">نظرة عامة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold" hidden><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
       <div id="app-message" class="notice" hidden></div>
-      <section id="analytics-dashboard" class="panel analytics-panel" aria-labelledby="analytics-title">
+      <section id="analytics-dashboard" class="panel analytics-panel admin-view is-active" data-view-panel="analytics" aria-labelledby="analytics-title">
         <div class="analytics-head">
           <div><span class="eyebrow">قراءة سلوك الزوار</span><h2 id="analytics-title">مركز التحليلات الاحترافي</h2><p class="muted">جلسات، تفاعل، رحلة الباقة، مصادر الزيارات وعمق التمرير من الأحداث المجمّعة في Supabase.</p><div id="analytics-status" class="analytics-status">جاهز للتحميل</div></div>
           <div class="analytics-actions"><select id="analytics-range" aria-label="الفترة الزمنية"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="all">كل الفترة</option></select><button id="analytics-refresh" class="btn gold" type="button"><i class="fa-solid fa-rotate"></i> تحديث البيانات</button></div>
@@ -61,7 +75,7 @@
         </div>
         <p class="analytics-note"><strong>الخصوصية:</strong> تُحفظ أحداث مجهّلة دون IP أو بيانات شخصية مباشرة. عند وضع Measurement ID حقيقي في الصفحات، تُرسل الأحداث نفسها إلى GA4 أيضًا. البلد والمدينة التفصيلية يحتاجان تفعيلهما من تقارير GA4 أو خدمة جغرافية منفصلة، ولا يتم استنتاجهما من IP داخل Supabase.</p>
       </section>
-      <section class="panel" style="margin-bottom:20px" aria-labelledby="hero-media-title">
+      <section class="panel admin-view" data-view-panel="media" style="margin-bottom:20px" aria-labelledby="hero-media-title">
         <div class="form-head"><div><h2 id="hero-media-title">صور وفيديوهات واجهة البداية</h2><p class="muted">غيّر الوسائط الثلاث بجانب عنوان «عمرة تريح القلب وتنير الروح».</p></div><span class="eyebrow">الموقع يحدّثها للزوار</span></div>
         <div class="hero-grid">
           <article class="panel hero-card" data-hero-card="right"><h3>الإطار الأيمن</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/medina.jpg" alt="معاينة الإطار الأيمن"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: المسجد النبوي"></div></article>
@@ -70,7 +84,7 @@
         </div>
         <div class="hero-actions"><p class="footnote" style="margin:0">الصور يمكن رفعها إلى Supabase أو استخدام رابط HTTPS. الفيديو حاليًا عبر رابط مباشر لملف MP4 أو WebM؛ رفع ملفات الفيديو غير متاح في مخزن الصور الحالي.</p><button id="save-hero-media" class="btn gold" type="button"><i class="fa-solid fa-floppy-disk"></i> حفظ وسائط الواجهة</button></div>
       </section>
-      <div class="content">
+      <div class="content admin-view" data-view-panel="programs">
         <aside class="panel">
           <div class="list-head"><strong>البرامج الموجودة</strong><button id="refresh-list" class="btn outline" title="تحديث القائمة" aria-label="تحديث القائمة"><i class="fa-solid fa-rotate"></i></button></div>
           <div id="program-list" class="list"><div class="empty"><span class="spinner"></span> جارٍ التحميل…</div></div>
@@ -106,6 +120,8 @@
           <p class="footnote">الصور ترفع إلى مخزن <b>program-images</b> في Supabase. إخفاء البرنامج يوقف ظهوره للزوار ولا يحذفه. حذف البرنامج نهائي من قاعدة البيانات، وسيظهر تأكيد قبل التنفيذ.</p>
         </section>
       </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -125,6 +141,17 @@
       let originalSlug = null;
       let programs = [];
       const heroDefaults = { right: ['assets/medina.jpg', 'المدينة المنورة'], center: ['assets/kaaba.jpg', 'الكعبة المشرفة'], left: ['assets/pilgrims.jpg', 'معتمرون في الحرم'] };
+      const viewMeta = { analytics: ['نظرة عامة', 'تحليلات الموقع', false], programs: ['إدارة البرامج', 'إدارة برامج العمرة', true], media: ['الواجهة والوسائط', 'محتوى الواجهة', false] };
+      function setAdminView(view) {
+        if (!viewMeta[view]) view = 'analytics';
+        document.querySelectorAll('[data-view-panel]').forEach((panel) => panel.classList.toggle('is-active', panel.dataset.viewPanel === view));
+        document.querySelectorAll('[data-view-link]').forEach((button) => button.classList.toggle('active', button.dataset.viewLink === view));
+        const meta = viewMeta[view];
+        $('#page-kicker').textContent = meta[0]; $('#page-title').textContent = meta[1]; $('#new-program').hidden = !meta[2];
+        try { localStorage.setItem('alahd_admin_view', view); } catch (_) {}
+      }
+      document.querySelectorAll('[data-view-link]').forEach((button) => button.addEventListener('click', () => setAdminView(button.dataset.viewLink)));
+      try { setAdminView(localStorage.getItem('alahd_admin_view') || 'analytics'); } catch (_) { setAdminView('analytics'); }
 
       function message(target, text, kind = '') {
         target.textContent = text;
