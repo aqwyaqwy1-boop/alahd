@@ -92,8 +92,6 @@
     @media(max-width:900px){.wrap{padding-left:18px;padding-right:18px}.toolbar h1{font-size:31px}}
     @media(max-width:560px){body{font-size:15px}.wrap{padding-left:12px;padding-right:12px}.brand{font-size:16px}.toolbar h1{font-size:28px}.analytics-panel .analytics-kpi strong{font-size:25px}.session-log td{padding:13px 12px}}
   </style>
-
-  
 </head>
 <body>
   <header class="top">
@@ -130,35 +128,103 @@
       <div class="toolbar"><div><span id="page-kicker" class="eyebrow">الرصد</span><h1 id="page-title">غرفة المتابعة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold" hidden><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
       <div id="app-message" class="notice" hidden></div>
       <section id="analytics-dashboard" class="panel analytics-panel admin-view is-active" data-view-panel="analytics" aria-labelledby="analytics-title">
-        <div class="analytics-head">
-          <div><span class="eyebrow">المتابعة الحية</span><h2 id="analytics-title">سجل النشاط</h2><p class="muted">الزوار · مصادر الدخول · الأجهزة · التفاعل</p><div id="analytics-status" class="analytics-status">جاهز للتحميل</div><div id="analytics-quality-summary" class="analytics-quality-summary" aria-live="polite"></div></div>
-          <div class="analytics-actions"><select id="analytics-range" aria-label="الفترة الزمنية"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="all">كل الفترة</option></select><label class="test-control"><input id="include-test-traffic" type="checkbox"><span>عرض زيارات الاختبار الموسومة</span></label><button id="analytics-refresh" class="btn gold" type="button"><i class="fa-solid fa-rotate"></i> تحديث البيانات</button></div>
-        </div>
-        <div class="analytics-kpis">
-          <div class="analytics-kpi"><small>الجلسات</small><strong id="metric-sessions">—</strong></div>
-        <article class="analytics-card ops-card">
-          <div class="ops-heading"><div><h3>سجل الزوار</h3><p class="ops-caption">آخر نشاط مسجل لكل جلسة</p></div><div class="ops-controls"><input id="session-search" type="search" placeholder="بحث: IP أو مصدر أو معرّف" aria-label="البحث في ملفات الزيارات"><select id="session-filter" aria-label="تصفية ملفات الزيارات"><option value="all">كل الملفات</option><option value="whatsapp">لديها واتساب</option><option value="package">شاهدت باقة</option><option value="exit">لها صفحة خروج</option></select></div></div>
-          <p id="session-count-label" class="ops-caption" aria-live="polite"></p>
-          <div class="session-log"><table><thead><tr><th>رقم الملف</th><th>آخر نشاط مسجل</th><th>مصدر الزيارة</th><th>IP / الدولة</th><th>الجهاز</th><th>التصفح</th><th>الحالة</th></tr></thead><tbody id="analytics-sessions"><tr><td colspan="7" class="table-empty">جارٍ بناء ملفات الزيارات…</td></tr></tbody></table></div>
-          <div id="analytics-session-detail" class="session-detail"><div class="detail-head"><div><h3 id="detail-session-id">ملف الزيارة</h3><span id="detail-session-full" class="detail-id"></span></div><span class="status-pill hot">تفاصيل الملف</span></div><div class="detail-grid"><div class="detail-item"><small>أول نشاط ضمن البيانات</small><strong id="detail-start">—</strong></div><div class="detail-item"><small>آخر نشاط</small><strong id="detail-end">—</strong></div><div class="detail-item"><small>مصدر الزيارة</small><strong id="detail-source">—</strong></div><div class="detail-item"><small>عنوان IP</small><strong id="detail-ip">غير متاح</strong></div><div class="detail-item"><small>البلد التقريبي</small><strong id="detail-country">غير متاح</strong></div><div class="detail-item"><small>الجهاز والنظام</small><strong id="detail-device">—</strong></div><div class="detail-item"><small>المتصفح</small><strong id="detail-browser">—</strong></div><div class="detail-item"><small>الصفحات والتمرير المرصود</small><strong id="detail-pages">—</strong></div></div><p class="ops-caption"><span id="detail-outcome">—</span> · المُحيل: <span id="detail-referrer">—</span></p><ol id="analytics-timeline" class="timeline"></ol></div>
-        </article>
-        <article class="analytics-card country-card">
-          <div class="country-heading"><div><h3>التوزيع الجغرافي</h3><p class="ops-caption">تحديد تقريبي حسب عنوان IP</p></div><span class="country-coverage-pill"><span>تغطية البلد</span><strong id="country-coverage">—</strong></span></div>
-          <div class="country-stats"><div><small>جلسات ببلد متاح</small><strong id="country-known">—</strong></div><div><small>جلسات ببلد غير متاح</small><strong id="country-missing">—</strong></div></div>
-          <ul id="analytics-countries" class="analytics-list country-list"></ul>
-        </article><div class="analytics-kpi"><small>مشاهدات الصفحات</small><strong id="metric-pageviews">—</strong></div><div class="analytics-kpi"><small>ضغطات واتساب</small><strong id="metric-whatsapp">—</strong></div><div class="analytics-kpi"><small>تفاصيل البرامج</small><strong id="metric-details">—</strong></div><div class="analytics-kpi"><small>متوسط البقاء</small><strong id="metric-duration">—</strong></div><div class="analytics-kpi"><small>متوسط التمرير</small><strong id="metric-scroll">—</strong></div><div class="analytics-kpi"><small>تفاعل واتساب</small><strong id="metric-conversion">—</strong></div><div class="analytics-kpi"><small>البلدان</small><strong id="metric-countries">—</strong></div>
-        </div>
-        
-        
-        <div class="analytics-grid">
-          <article class="analytics-card"><h3>النشاط عبر الزمن <span id="analytics-record-count" class="analytics-status"></span></h3><div class="chart-wrap"><canvas id="analytics-trend-chart"></canvas></div></article>
-          <article class="analytics-card"><h3>مسار التفاعل</h3><div class="analytics-funnel"><div class="funnel-row"><span>جلسات مرصودة</span><strong id="funnel-sessions">يظهر في البيانات</strong></div><div class="funnel-row"><span>سجلت مشاهدة باقة</span><strong id="funnel-package">يتوفر قريبًا</strong></div><div class="funnel-row"><span>سجلت تفاصيل برنامج</span><strong id="funnel-details">يتوفر قريبًا</strong></div><div class="funnel-row"><span>سجلت ضغط واتساب</span><strong id="funnel-whatsapp">يتوفر قريبًا</strong></div></div><p class="analytics-note">الأعداد والنسب تحسب الجلسات الفريدة ذات أحداث المرحلة ضمن الفترة، ولا تعني إثبات تسلسل زمني أو تحويل مكتمل.</p></article>
-        </div>
-        <div class="analytics-lists">
-          <article class="analytics-card"><h3>المصادر</h3><ul id="analytics-sources" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأقسام</h3><ul id="analytics-sections" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأجهزة</h3><ul id="analytics-devices" class="analytics-list"></ul></article><article class="analytics-card"><h3>البرامج</h3><ul id="analytics-packages" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأسئلة</h3><ul id="analytics-faqs" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأحداث والتمرير</h3><ul id="analytics-events" class="analytics-list"></ul><ul id="analytics-scroll" class="analytics-list" style="margin-top:10px"></ul></article>
-        </div>
-        <p class="analytics-note">البيانات تعرض الأحداث المسجلة فقط. الدولة تقديرية، وقد لا تتوفر لبعض الزيارات.</p>
-      </section>
+  <div class="analytics-head">
+    <div>
+      <span class="eyebrow">المتابعة الحية</span>
+      <h2 id="analytics-title">سجل النشاط</h2>
+      <p class="muted">الزوار · مصادر الدخول · الأجهزة</p>
+      <div id="analytics-status" class="analytics-status">جاهز</div>
+      <div id="analytics-quality-summary" class="analytics-quality-summary" aria-live="polite"></div>
+    </div>
+    <div class="analytics-actions">
+      <select id="analytics-range" aria-label="الفترة الزمنية">
+        <option value="7">7 أيام</option><option value="30" selected>30 يومًا</option>
+        <option value="90">90 يومًا</option><option value="all">كل الفترة</option>
+      </select>
+      <label class="test-control"><input id="include-test-traffic" type="checkbox"><span>بيانات الاختبار</span></label>
+      <button id="analytics-refresh" class="btn gold" type="button"><i class="fa-solid fa-rotate"></i> تحديث</button>
+    </div>
+  </div>
+  <div class="analytics-kpis">
+    <div class="analytics-kpi"><small>الجلسات</small><strong id="metric-sessions">—</strong></div>
+    <div class="analytics-kpi"><small>مشاهدات الصفحات</small><strong id="metric-pageviews">—</strong></div>
+    <div class="analytics-kpi"><small>ضغطات واتساب</small><strong id="metric-whatsapp">—</strong></div>
+    <div class="analytics-kpi"><small>تفاصيل البرامج</small><strong id="metric-details">—</strong></div>
+    <div class="analytics-kpi"><small>متوسط البقاء</small><strong id="metric-duration">—</strong></div>
+    <div class="analytics-kpi"><small>متوسط التمرير</small><strong id="metric-scroll">—</strong></div>
+    <div class="analytics-kpi"><small>تفاعل واتساب</small><strong id="metric-conversion">—</strong></div>
+    <div class="analytics-kpi"><small>البلدان</small><strong id="metric-countries">—</strong></div>
+  </div>
+  <article class="analytics-card ops-card">
+    <div class="ops-heading">
+      <div><h3>سجل الزوار</h3><p class="ops-caption">آخر نشاط مسجل لكل جلسة</p></div>
+      <div class="ops-controls">
+        <input id="session-search" type="search" placeholder="بحث في السجل" aria-label="بحث في سجل الزوار">
+        <select id="session-filter" aria-label="تصفية سجل الزوار">
+          <option value="all">كل السجلات</option><option value="whatsapp">ضغط واتساب</option>
+          <option value="package">مشاهدة برنامج</option><option value="exit">مغادرة الصفحة</option>
+        </select>
+      </div>
+    </div>
+    <p id="session-count-label" class="ops-caption" aria-live="polite"></p>
+    <div class="session-log">
+      <table>
+        <thead><tr><th>الملف</th><th>آخر نشاط</th><th>المصدر</th><th>IP / الدولة</th><th>الجهاز والمتصفح</th><th>التصفح</th><th>الحالة</th></tr></thead>
+        <tbody id="analytics-sessions"><tr><td colspan="7" class="table-empty">جارٍ تحميل السجل…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="analytics-session-detail" class="session-detail">
+      <div class="detail-head">
+        <div><h3 id="detail-session-id">ملف الزيارة</h3><span id="detail-session-full" class="detail-id"></span></div>
+        <span class="status-pill hot">تفاصيل</span>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item"><small>أول نشاط</small><strong id="detail-start">—</strong></div>
+        <div class="detail-item"><small>آخر نشاط</small><strong id="detail-end">—</strong></div>
+        <div class="detail-item"><small>المصدر</small><strong id="detail-source">—</strong></div>
+        <div class="detail-item"><small>IP</small><strong id="detail-ip">غير متاح</strong></div>
+        <div class="detail-item"><small>الدولة</small><strong id="detail-country">غير متاح</strong></div>
+        <div class="detail-item"><small>الجهاز والنظام</small><strong id="detail-device">—</strong></div>
+        <div class="detail-item"><small>المتصفح</small><strong id="detail-browser">—</strong></div>
+        <div class="detail-item"><small>الصفحات والتمرير</small><strong id="detail-pages">—</strong></div>
+      </div>
+      <p class="ops-caption"><span id="detail-outcome">—</span> · المُحيل: <span id="detail-referrer">—</span></p>
+      <ol id="analytics-timeline" class="timeline"></ol>
+    </div>
+  </article>
+  <article class="analytics-card country-card">
+    <div class="country-heading">
+      <div><h3>التوزيع الجغرافي</h3><p class="ops-caption">البلد تقديري حسب عنوان IP</p></div>
+      <span class="country-coverage-pill"><span>التغطية</span><strong id="country-coverage">—</strong></span>
+    </div>
+    <div class="country-stats">
+      <div><small>بلد متاح</small><strong id="country-known">—</strong></div>
+      <div><small>بلد غير متاح</small><strong id="country-missing">—</strong></div>
+    </div>
+    <ul id="analytics-countries" class="analytics-list country-list"></ul>
+  </article>
+  <div class="analytics-grid">
+    <article class="analytics-card"><h3>النشاط عبر الزمن <span id="analytics-record-count" class="analytics-status"></span></h3><div class="chart-wrap"><canvas id="analytics-trend-chart"></canvas></div></article>
+    <article class="analytics-card">
+      <h3>مسار التفاعل</h3>
+      <div class="analytics-funnel">
+        <div class="funnel-row"><span>الجلسات</span><strong id="funnel-sessions">—</strong></div>
+        <div class="funnel-row"><span>مشاهدة برنامج</span><strong id="funnel-package">—</strong></div>
+        <div class="funnel-row"><span>تفاصيل برنامج</span><strong id="funnel-details">—</strong></div>
+        <div class="funnel-row"><span>ضغط واتساب</span><strong id="funnel-whatsapp">—</strong></div>
+      </div>
+    </article>
+  </div>
+  <div class="analytics-lists">
+    <article class="analytics-card"><h3>المصادر</h3><ul id="analytics-sources" class="analytics-list"></ul></article>
+    <article class="analytics-card"><h3>الأقسام</h3><ul id="analytics-sections" class="analytics-list"></ul></article>
+    <article class="analytics-card"><h3>الأجهزة</h3><ul id="analytics-devices" class="analytics-list"></ul></article>
+    <article class="analytics-card"><h3>البرامج</h3><ul id="analytics-packages" class="analytics-list"></ul></article>
+    <article class="analytics-card"><h3>الأسئلة</h3><ul id="analytics-faqs" class="analytics-list"></ul></article>
+    <article class="analytics-card"><h3>الأحداث والتمرير</h3><ul id="analytics-events" class="analytics-list"></ul><ul id="analytics-scroll" class="analytics-list" style="margin-top:10px"></ul></article>
+  </div>
+  <p class="analytics-note">الدولة تقديرية. لا تُعرض بيانات IP غير المحفوظة وقت الزيارة.</p>
+</section>
       <section class="panel admin-view" data-view-panel="media" style="margin-bottom:20px" aria-labelledby="hero-media-title">
         <div class="form-head"><div><h2 id="hero-media-title">صور وفيديوهات واجهة البداية</h2><p class="muted">غيّر الوسائط الثلاث بجانب عنوان «عمرة تريح القلب وتنير الروح».</p></div><span class="eyebrow">الموقع يحدّثها للزوار</span></div>
         <div class="hero-grid">
@@ -212,463 +278,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../assets/supabase-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="../assets/admin-analytics.js?v=20261206-ops-v7"></script>
-  <script>
-    (() => {
-      const client = window.umrahSupabase;
-      const $ = (selector) => document.querySelector(selector);
-      const loginPanel = $('#login-panel');
-      const appPanel = $('#app-panel');
-      const loginMessage = $('#login-message');
-      const appMessage = $('#app-message');
-      const form = $('#program-form');
-      let originalSlug = null;
-      let programs = [];
-      const heroDefaults = { right: ['assets/medina.webp', 'المدينة المنورة'], center: ['assets/kaaba.webp', 'الكعبة المشرفة'], left: ['assets/pilgrims.webp', 'معتمرون في الحرم'] };
-      const viewMeta = { analytics: ['نظرة عامة', 'تحليلات الموقع', false], programs: ['إدارة البرامج', 'إدارة برامج العمرة', true], media: ['الواجهة والوسائط', 'محتوى الواجهة', false] };
-      function setAdminView(view) {
-        if (!viewMeta[view]) view = 'analytics';
-        document.querySelectorAll('[data-view-panel]').forEach((panel) => panel.classList.toggle('is-active', panel.dataset.viewPanel === view));
-        document.querySelectorAll('[data-view-link]').forEach((button) => button.classList.toggle('active', button.dataset.viewLink === view));
-        const meta = viewMeta[view];
-        $('#page-kicker').textContent = meta[0]; $('#page-title').textContent = meta[1]; $('#new-program').hidden = !meta[2];
-        try { localStorage.setItem('alahd_admin_view', view); } catch (_) {}
-      }
-      document.querySelectorAll('[data-view-link]').forEach((button) => button.addEventListener('click', () => setAdminView(button.dataset.viewLink)));
-      try { setAdminView(localStorage.getItem('alahd_admin_view') || 'analytics'); } catch (_) { setAdminView('analytics'); }
-
-      function message(target, text, kind = '') {
-        target.textContent = text;
-        target.className = `notice ${kind}`.trim();
-        target.hidden = !text;
-      }
-      function busy(button, on, label) {
-        button.disabled = on;
-        if (on) { button.dataset.label = button.innerHTML; button.innerHTML = `<span class="spinner"></span>${label}`; }
-        else if (button.dataset.label) { button.innerHTML = button.dataset.label; delete button.dataset.label; }
-      }
-      function validImageFile(file) {
-        const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-        return file && allowed.includes(file.type) && file.size <= 8 * 1024 * 1024;
-      }
-      function syncImagePreview(value) {
-        const preview = $('#image-preview');
-        const url = window.umrahAssetUrl(value);
-        preview.src = url || '../assets/kaaba.webp';
-        preview.onerror = () => { preview.src = '../assets/kaaba.webp'; };
-      }
-      function resetForm() {
-        form.reset();
-        originalSlug = null;
-        $('#editor-title').textContent = 'برنامج جديد';
-        $('#is_published').checked = true;
-        $('#sort_order').value = String(programs.length + 1);
-        $('#image_url').value = '';
-        $('#image-file').value = '';
-        $('#delete-program').hidden = true;
-        syncImagePreview('assets/kaaba.webp');
-      }
-      function fillForm(row) {
-        originalSlug = row.slug;
-        $('#editor-title').textContent = `تعديل: ${row.title}`;
-        for (const field of form.querySelectorAll('[data-field]')) {
-          const key = field.dataset.field;
-          if (key === 'is_published') field.checked = Boolean(row[key]);
-          else field.value = row[key] ?? '';
-        }
-        $('#services').value = Array.isArray(row.services) ? row.services.join('\n') : '';
-        $('#image-file').value = '';
-        $('#delete-program').hidden = false;
-        syncImagePreview(row.image_url);
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      function renderList() {
-        const list = $('#program-list');
-        list.replaceChildren();
-        if (!programs.length) { list.innerHTML = '<div class="empty">لا توجد برامج بعد. أضف أول برنامج من النموذج.</div>'; return; }
-        programs.forEach((row) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = `program-item${row.slug === originalSlug ? ' active' : ''}`;
-          const image = document.createElement('img');
-          image.className = 'thumb'; image.alt = ''; image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.webp';
-          image.onerror = () => { image.src = '../assets/kaaba.webp'; };
-          const info = document.createElement('span');
-          const title = document.createElement('span'); title.className = 'item-title'; title.textContent = row.title || row.slug;
-          const meta = document.createElement('span'); meta.className = 'item-meta'; meta.textContent = `${row.price || 'بدون سعر'} · ${row.is_published ? 'منشور' : 'مسودة'}`;
-          info.append(title, meta); button.append(image, info); button.addEventListener('click', () => fillForm(row)); list.append(button);
-        });
-      }
-      async function loadPrograms() {
-        const { data, error } = await client.from('programs').select('*').order('sort_order', { ascending: true }).order('title', { ascending: true });
-        if (error) throw error;
-        programs = data || [];
-        renderList();
-        return programs;
-      }
-      function setHeroPreview(card, type, url) {
-        const image = card.querySelector('[data-preview-image]');
-        const video = card.querySelector('[data-preview-video]');
-        const resolved = /^https:\/\//i.test(url) ? url : window.umrahAssetUrl(url);
-        if (type === 'video' && resolved) {
-          image.hidden = true; video.hidden = false; video.src = resolved; video.load();
-          video.play().catch(() => {});
-        } else {
-          video.pause(); video.removeAttribute('src'); video.load(); video.hidden = true;
-          image.hidden = false; image.src = resolved || window.umrahAssetUrl(heroDefaults[card.dataset.heroCard][0]);
-        }
-      }
-      async function loadHeroMedia() {
-        const { data, error } = await client.from('hero_media').select('slot,media_type,media_url,alt_text');
-        if (error) throw error;
-        for (const slot of Object.keys(heroDefaults)) {
-          const card = document.querySelector(`[data-hero-card="${slot}"]`);
-          const row = (data || []).find((item) => item.slot === slot) || { slot, media_type: 'image', media_url: heroDefaults[slot][0], alt_text: heroDefaults[slot][1] };
-          card.querySelector('[data-media-type]').value = row.media_type;
-          card.querySelector('[data-media-url]').value = /^https:\/\//i.test(row.media_url) ? row.media_url : '';
-          card.querySelector('[data-media-alt]').value = row.alt_text || '';
-          card.querySelector('[data-image-picker]').hidden = row.media_type !== 'image';
-          setHeroPreview(card, row.media_type, row.media_url);
-        }
-      }
-      async function saveHeroMedia() {
-        const button = $('#save-hero-media'); busy(button, true, 'جارٍ الحفظ…'); message(appMessage, '');
-        try {
-          const rows = [];
-          for (const slot of Object.keys(heroDefaults)) {
-            const card = document.querySelector(`[data-hero-card="${slot}"]`);
-            const type = card.querySelector('[data-media-type]').value;
-            const file = card.querySelector('[data-media-file]').files[0];
-            let url = card.querySelector('[data-media-url]').value.trim();
-            if (type === 'image' && file) {
-              if (!validImageFile(file)) throw new Error('نوع الصورة غير مدعوم أو حجمها أكبر من 8MB.');
-              const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' })[file.type];
-              const path = `hero/${slot}/${crypto.randomUUID()}.${extension}`;
-              const { error } = await client.storage.from('program-images').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false });
-              if (error) throw error;
-              url = client.storage.from('program-images').getPublicUrl(path).data.publicUrl;
-            }
-            if (type === 'video' && !/\.mp4(?:$|[?#])|\.webm(?:$|[?#])/i.test(url)) throw new Error('أدخل رابط HTTPS مباشر ينتهي بـ MP4 أو WebM للفيديو.');
-            if (url && !/^https:\/\//i.test(url)) throw new Error('الرابط يجب أن يبدأ بـ https://.');
-            if (type === 'image' && !url) url = heroDefaults[slot][0];
-            if (!url) throw new Error('أضف رابطًا للوسيط أو ارفع صورة لكل إطار.');
-            rows.push({ slot, media_type: type, media_url: url, alt_text: card.querySelector('[data-media-alt]').value.trim() || heroDefaults[slot][1], updated_at: new Date().toISOString() });
-          }
-          const { error } = await client.from('hero_media').upsert(rows, { onConflict: 'slot' });
-          if (error) throw error;
-          await loadHeroMedia();
-          document.querySelectorAll('[data-hero-card]').forEach((card) => { card.querySelector('[data-media-file]').value = ''; });
-          message(appMessage, 'تم حفظ وسائط واجهة البداية. ستظهر للزوار بعد تحديث الصفحة.', 'success');
-        } catch (error) { message(appMessage, `تعذر حفظ الوسائط: ${error.message || 'خطأ غير معروف'}`, 'error'); }
-        finally { busy(button, false); }
-      }
-
-      async function showAdmin(user) {
-        const { data, error } = await client.rpc('is_site_admin');
-        if (error || data !== true) {
-          loginPanel.hidden = false; appPanel.style.display = 'none'; $('#signout').hidden = false;
-          message(loginMessage, 'هذا الحساب غير مخوّل لإدارة الموقع. استخدم بريد المسؤول المسجل.', 'error');
-          return;
-        }
-        loginPanel.hidden = true; appPanel.style.display = 'block'; $('#signout').hidden = false;
-        $('#signed-in-as').textContent = `تم تسجيل الدخول: ${user.email || ''}`;
-        window.initAnalyticsDashboard?.(client);
-        try { await Promise.all([loadPrograms(), loadHeroMedia()]); resetForm(); }
-        catch (error) { message(appMessage, `تعذر تحميل بيانات الإدارة: ${error.message || 'خطأ غير معروف'}`, 'error'); }
-      }
-      function formData() {
-        const row = {};
-        for (const field of form.querySelectorAll('[data-field]')) {
-          const key = field.dataset.field;
-          if (key === 'is_published') row[key] = field.checked;
-          else if (key === 'sort_order') row[key] = Number(field.value || 0);
-          else row[key] = field.value.trim();
-        }
-        row.services = $('#services').value.split('\n').map((line) => line.trim()).filter(Boolean);
-        return row;
-      }
-      async function uploadImage(slug) {
-        const file = $('#image-file').files[0];
-        if (!file) return $('#image_url').value.trim();
-        if (!validImageFile(file)) throw new Error('نوع الصورة غير مدعوم أو حجمها أكبر من 8MB.');
-        const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' })[file.type];
-        const path = `${slug}/${crypto.randomUUID()}.${extension}`;
-        const { error } = await client.storage.from('program-images').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false });
-        if (error) throw error;
-        const { data } = client.storage.from('program-images').getPublicUrl(path);
-        return data.publicUrl;
-      }
-
-      if (!client) { message(loginMessage, 'تعذر تحميل مكتبة Supabase. حدّث الصفحة أو تحقق من اتصال الإنترنت.', 'error'); return; }
-      $('#login-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const button = $('#login-submit');
-        busy(button, true, 'جارٍ الإرسال…');
-        message(loginMessage, '');
-        const email = $('#login-email').value.trim().toLowerCase();
-        const emailRedirectTo = new URL('./', window.location.href).href;
-        const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo, shouldCreateUser: false } });
-        busy(button, false);
-        if (error) message(loginMessage, `تعذر إرسال رابط الدخول: ${error.message}`, 'error');
-        else message(loginMessage, 'أُرسل رابط دخول مؤقت إلى بريدك إذا كان مسجلًا كمستخدم مسؤول. افتحه من نفس المتصفح.', 'success');
-      });
-      $('#save-hero-media').addEventListener('click', saveHeroMedia);
-      document.querySelectorAll('[data-hero-card]').forEach((card) => {
-        card.querySelector('[data-media-type]').addEventListener('change', (event) => {
-          card.querySelector('[data-image-picker]').hidden = event.target.value !== 'image';
-          setHeroPreview(card, event.target.value, card.querySelector('[data-media-url]').value.trim());
-        });
-        card.querySelector('[data-media-url]').addEventListener('input', () => setHeroPreview(card, card.querySelector('[data-media-type]').value, card.querySelector('[data-media-url]').value.trim()));
-        card.querySelector('[data-media-file]').addEventListener('change', (event) => {
-          const file = event.target.files[0]; if (!file) return;
-          if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); event.target.value = ''; return; }
-          const image = card.querySelector('[data-preview-image]');
-          card.querySelector('[data-preview-video]').hidden = true; image.hidden = false; image.src = URL.createObjectURL(file);
-        });
-      });
-      $('#new-program').addEventListener('click', () => { resetForm(); renderList(); form.scrollIntoView({ behavior: 'smooth' }); });
-      $('#reset-form').addEventListener('click', () => { resetForm(); renderList(); message(appMessage, ''); });
-      $('#refresh-list').addEventListener('click', async () => { try { await loadPrograms(); message(appMessage, 'تم تحديث القائمة.', 'success'); } catch (error) { message(appMessage, `تعذر التحديث: ${error.message}`, 'error'); } });
-      $('#image-file').addEventListener('change', () => {
-        const file = $('#image-file').files[0];
-        if (!file) return;
-        if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); $('#image-file').value = ''; return; }
-        $('#image-preview').src = URL.createObjectURL(file);
-      });
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const button = $('#save-program');
-        busy(button, true, 'جارٍ الحفظ…'); message(appMessage, '');
-        try {
-          const row = formData();
-          row.image_url = await uploadImage(row.slug);
-          if (!row.image_url) throw new Error('أضف صورة للبرنامج أو اكتب رابط صورة في البيانات.');
-          if (originalSlug && originalSlug !== row.slug) {
-            const { error: updateError } = await client.from('programs').update(row).eq('slug', originalSlug);
-            if (updateError) throw updateError;
-          } else {
-            const { error: saveError } = await client.from('programs').upsert(row, { onConflict: 'slug' });
-            if (saveError) throw saveError;
-          }
-          await loadPrograms();
-          const saved = programs.find((item) => item.slug === row.slug);
-          if (saved) fillForm(saved); else resetForm();
-          message(appMessage, 'تم حفظ البرنامج بنجاح. قد يستغرق ظهور التغيير على الموقع لحظات.', 'success');
-        } catch (error) { message(appMessage, `لم يتم الحفظ: ${error.message || 'خطأ غير معروف'}`, 'error'); }
-        finally { busy(button, false); }
-      });
-      $('#delete-program').addEventListener('click', async () => {
-        const row = programs.find((item) => item.slug === originalSlug);
-        if (!row || !window.confirm(`هل أنت متأكد من حذف «${row.title}» نهائيًا؟`)) return;
-        const button = $('#delete-program'); busy(button, true, 'جارٍ الحذف…');
-        try {
-          const { error } = await client.from('programs').delete().eq('slug', row.slug);
-          if (error) throw error;
-          await loadPrograms(); resetForm(); message(appMessage, 'تم حذف البرنامج.', 'success');
-        } catch (error) { message(appMessage, `تعذر الحذف: ${error.message || 'خطأ غير معروف'}`, 'error'); }
-        finally { busy(button, false); }
-      });
-      $('#signout').addEventListener('click', async () => { await client.auth.signOut(); window.location.reload(); });
-      client.auth.getSession().then(({ data, error }) => {
-        if (error) { message(loginMessage, error.message, 'error'); return; }
-        if (data.session?.user) showAdmin(data.session.user);
-      });
-      client.auth.onAuthStateChange((_event, session) => { if (session?.user) showAdmin(session.user); });
-    })();
-  </script>
-</body>
-</html>:#6b7280;--line:#e8e3d8;--green:#166534;--red:#b91c1c}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
-    .top{background:#111;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800}.brand-mark{display:grid;place-items:center;background:var(--gold);color:#111;width:42px;height:38px;border-radius:9px}.top-actions{display:flex;align-items:center;gap:12px}.top a{color:#f3c166;text-decoration:none;font-weight:700}
-    .wrap{max-width:1180px;margin:32px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 38px -32px #111}.login{max-width:480px;margin:10vh auto}.eyebrow{font-size:13px;font-weight:800;color:#b2730e}.title{font-size:30px;line-height:1.2;margin:7px 0 8px}.muted{color:var(--muted);line-height:1.7}.notice{padding:12px 15px;border-radius:12px;background:#fff8e8;border:1px solid #f5d69b;color:#6b4c12;margin:15px 0;line-height:1.6}.notice.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}.notice.success{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
-    .btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:#111;color:white;transition:.15s}.btn:hover{transform:translateY(-1px);background:#353535}.btn.gold{background:var(--gold);color:#171717}.btn.outline{background:white;color:#222;border:1px solid var(--line)}.btn.danger{background:#fff1f2;color:#a11;border:1px solid #fecaca}.btn:disabled{opacity:.55;cursor:wait;transform:none}
-    .field{display:grid;gap:6px}.field label{font-weight:800;font-size:14px}.field input,.field textarea{width:100%;border:1px solid #ddd8cf;border-radius:10px;padding:11px 12px;background:white;color:#171717;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5a6232b}.field textarea{min-height:82px;resize:vertical}.field small{font-size:12px;color:var(--muted)}.login-form{display:grid;gap:14px;margin-top:20px}
-    .app{display:none}.toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.toolbar h1{margin:0 0 5px;font-size:30px}.toolbar p{margin:0}.content{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.list{display:grid;gap:9px;max-height:70vh;overflow:auto}.program-item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:right;width:100%}.program-item:hover,.program-item.active{border-color:var(--gold);background:#fffaf0}.thumb{width:58px;height:52px;flex:0 0 58px;object-fit:cover;border-radius:9px;background:#eee}.item-title{font-weight:800}.item-meta{font-size:12px;color:var(--muted);margin-top:3px}.empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-    .form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.form-head h2{margin:0;font-size:24px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:9px;font-weight:800}.check input{width:18px;height:18px;accent-color:#c9850f}.file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preview{width:110px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eee}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}.hero-card{padding:17px}.hero-card h3{margin:0 0 10px;font-size:18px}.hero-preview{width:100%;height:210px;object-fit:cover;border-radius:12px;background:#111}.hero-card .field{margin-top:10px}.hero-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}@media(max-width:850px){.hero-grid{grid-template-columns:1fr}}.footnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}.spinner{display:inline-block;width:15px;height:15px;border:2px solid #aaa;border-top-color:#222;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:850px){.content{grid-template-columns:1fr}.list{max-height:260px}.toolbar{align-items:center}}@media(max-width:560px){.top{padding:14px 16px}.top-actions{gap:8px}.wrap{margin:18px auto;padding:0 12px}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.title,.toolbar h1{font-size:25px}.toolbar{align-items:flex-start;flex-direction:column}}
-   .brand-logo{width:56px;height:38px;object-fit:contain;border-radius:8px;background:#fcfaf6;}
-    .analytics-panel{background:#101419;color:#fff;border-color:#242b34}.analytics-panel .muted,.analytics-panel .analytics-status{color:#aab4c3}.analytics-panel .analytics-head h2{font-size:30px}.analytics-panel .analytics-actions select{background:#1b222b;color:#fff;border-color:#37414d}.analytics-panel .analytics-kpi,.analytics-panel .analytics-card{background:#181e25;color:#fff;border-color:#2b3541;box-shadow:none}.analytics-panel .analytics-kpi small{color:#aab4c3}.analytics-panel .analytics-kpi strong{color:#fff}.analytics-panel .analytics-note{background:#171d24;color:#b9c2ce;border-color:#29333f}.analytics-panel .analytics-card h3{color:#fff}.ops-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}.ops-heading h3{margin:0}.ops-controls{display:flex;gap:8px;flex-wrap:wrap}.ops-controls input,.ops-controls select{border:1px solid #37414d;border-radius:9px;padding:9px 11px;background:#11161b;color:#fff;min-width:150px;outline:none}.ops-controls input:focus,.ops-controls select:focus{border-color:#f0b84b}.session-log{overflow:auto;border:1px solid #2b3541;border-radius:13px}.session-log table{width:100%;border-collapse:collapse;min-width:900px}.session-log th{background:#202832;color:#aab4c3;font-size:12px;text-align:right;padding:12px 13px;font-weight:800;white-space:nowrap}.session-log td{padding:13px;border-top:1px solid #29333f;font-size:13px;vertical-align:middle}.session-log tbody tr{cursor:pointer;transition:.15s}.session-log tbody tr:hover,.session-log tbody tr:focus{background:#222c36;outline:none}.session-log td strong,.session-log td small{display:block}.session-log td small{color:#8995a3;margin-top:4px;font-size:11px;direction:ltr;text-align:right}.status-pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;background:#26303a;color:#cbd4df;font-size:11px;white-space:nowrap}.status-pill.hot{background:#4b3215;color:#f6c66b}.inspect-session{border:0;background:transparent;color:#f0b84b;font-weight:800;white-space:nowrap}.inspect-session i{font-size:10px}.table-empty{text-align:center;color:#9aa6b4;padding:35px!important}.session-detail{display:none;margin-top:16px;border:1px solid #2b3541;border-radius:15px;background:#11171d;padding:18px}.session-detail.has-session{display:block}.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:16px}.detail-head h3{margin:0 0 5px}.detail-id{font-size:11px;color:#8e9aa8;direction:ltr;display:block}.detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}.detail-item{border:1px solid #29333f;border-radius:10px;padding:10px;background:#181e25}.detail-item small{display:block;color:#8e9aa8;font-size:11px;margin-bottom:5px}.detail-item strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.timeline{list-style:none;margin:0;padding:4px 12px;border-right:2px solid #f0b84b;display:grid;gap:8px;max-height:280px;overflow:auto}.timeline li{display:grid;grid-template-columns:72px 1fr;gap:10px;position:relative}.timeline li:before{content:'';position:absolute;right:-20px;top:5px;width:8px;height:8px;border-radius:50%;background:#f0b84b;box-shadow:0 0 0 4px #11171d}.timeline time{font-size:11px;color:#8e9aa8}.timeline strong,.timeline span{display:block}.timeline strong{font-size:13px}.timeline span{font-size:11px;color:#8e9aa8;margin-top:2px}.ops-caption{color:#8e9aa8;font-size:12px;margin:0 0 12px}@media(max-width:750px){.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-heading{align-items:stretch;flex-direction:column}}@media(max-width:480px){.detail-grid{grid-template-columns:1fr 1fr}.ops-controls input,.ops-controls select{min-width:0;flex:1}}
-
-    .admin-shell{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}.admin-sidebar{position:sticky;top:20px;background:#151515;color:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 42px -30px #111}.sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 20px;border-bottom:1px solid #ffffff1c}.sidebar-brand img{width:42px;height:32px;object-fit:contain;background:#fcfaf6;border-radius:7px}.sidebar-brand strong{font-size:14px}.sidebar-kicker{font-size:11px;color:#c9a25a;font-weight:800;letter-spacing:.4px;margin:22px 8px 9px}.sidebar-nav{display:grid;gap:6px}.sidebar-nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;border-radius:12px;background:transparent;color:#d5d5d5;padding:12px 12px;text-align:right;font-weight:800;transition:.18s}.sidebar-nav button i{width:18px;text-align:center;color:#c9a25a}.sidebar-nav button:hover,.sidebar-nav button.active{background:#f5a623;color:#171717}.sidebar-nav button:hover i,.sidebar-nav button.active i{color:#171717}.sidebar-foot{margin-top:28px;padding:13px;border-radius:14px;background:#ffffff0d;color:#bcbcbc;font-size:12px;line-height:1.7}.sidebar-foot strong{display:block;color:#fff;margin-bottom:3px}.admin-main{min-width:0}.admin-view{display:none}.admin-view.is-active{display:block}.content.admin-view.is-active{display:grid}.page-kicker{color:#b2730e;font-size:12px;font-weight:800}.toolbar{padding:4px 3px 18px}.toolbar h1{font-size:34px;letter-spacing:-.5px}.toolbar .muted{font-size:14px}.analytics-panel,.admin-main>.panel{box-shadow:0 18px 45px -32px #111}@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static}.sidebar-brand{padding-bottom:14px}.sidebar-nav{grid-template-columns:repeat(3,1fr)}.sidebar-nav button{justify-content:center;flex-direction:column;gap:5px;padding:10px 6px;font-size:12px}.sidebar-foot{display:none}}@media(max-width:560px){.sidebar-nav{grid-template-columns:1fr 1fr 1fr}.toolbar h1{font-size:28px}}
-
-</style>
-  <style id="alahd-admin-refresh">
-    :root{color-scheme:dark;--gold:#f5a623;--ink:#f3f0e9;--paper:#10100f;--muted:#a19c92;--line:#30302d;--green:#71c893;--red:#e59595}
-    html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 76% -14%,#f5a62312,transparent 38%),#10100f;color:var(--ink);font-family:Tajawal,system-ui,sans-serif;min-height:100vh}
-    .top{position:sticky;top:0;z-index:10;background:#121211ed;border-bottom:1px solid #30302d;padding:13px max(22px,calc((100vw - 1680px)/2));backdrop-filter:blur(14px)}
-    .brand{font-size:17px}.brand-mark{background:#30220d;color:#f5a623;border:1px solid #60471f;width:42px;height:42px;border-radius:12px}.brand-logo{width:58px;height:42px;object-fit:contain;background:#fcfaf6;border:1px solid #e7dcc8;padding:2px;border-radius:8px}
-    .top a{color:#f5b84e}.top-actions{gap:14px}.wrap{max-width:1680px;margin:26px auto;padding:0 28px}.panel{background:#191918;border:1px solid #343430;border-radius:15px;padding:20px;box-shadow:0 12px 34px #0003}.login{max-width:510px;margin:8vh auto;padding:28px;background:linear-gradient(145deg,#1c1c1a,#161615)}
-    .eyebrow,.page-kicker{color:#f5b84e}.title,.toolbar h1{color:#f5f1e9;font-weight:800}.title{font-size:29px}.toolbar h1{font-size:31px}.muted,.toolbar p{color:#aaa399}.notice{background:#241d12;border-color:#60471f;color:#d2c5ad;border-radius:9px}.notice.error{background:#321d1d;border-color:#603131;color:#e89a9a}.notice.success{background:#17291e;border-color:#28533a;color:#79c99a}
-    .btn{border-radius:9px;padding:10px 15px;transition:background .16s,border-color .16s}.btn:hover{transform:none;background:#272622}.btn.gold{background:#f5a623;color:#17120a}.btn.gold:hover{background:#ffbd55}.btn.outline{background:#1d1d1b;color:#eee8de;border:1px solid #41413c}.btn.danger{background:#321d1d;color:#e89a9a;border-color:#603131}
-    .field input,.field textarea,.field select{background:#151514;border-color:#3b3b37;color:#f0ebe2;border-radius:9px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#f5a623;box-shadow:0 0 0 3px #f5a62320}.field label{color:#e8e2d8}.field small,.footnote{color:#99938a}
-    .admin-shell{grid-template-columns:246px minmax(0,1fr);gap:19px}.admin-sidebar{top:88px;background:#141413;border:1px solid #343430;border-radius:15px;padding:16px;box-shadow:0 12px 34px #0003}.sidebar-brand{border-bottom-color:#343430}.sidebar-brand img{width:48px;height:36px}.sidebar-brand strong{color:#f5f1e9;font-size:15px}.sidebar-kicker{color:#a19c92;margin:20px 8px 9px}.sidebar-nav button{border:1px solid transparent;border-radius:9px;color:#c9c3b9;padding:11px 12px}.sidebar-nav button i{color:#f5a623}.sidebar-nav button:hover,.sidebar-nav button.active{background:#30220d;border-color:#5a411b;color:#f5b84e}.sidebar-nav button:hover i,.sidebar-nav button.active i{color:#f5a623}.sidebar-foot{background:#1c1b18;border:1px solid #393126;border-radius:10px;color:#aaa399}.sidebar-foot strong{color:#f5c36f}.admin-main{min-width:0}.toolbar{align-items:center;padding:5px 2px 16px;margin-bottom:5px}.toolbar h1{margin-top:4px}.toolbar .muted{font-size:13px}.admin-view{scroll-margin-top:92px}
-    .analytics-panel{background:#191918;color:#f3f0e9;border-color:#343430;padding:20px}.analytics-panel .analytics-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #343430}.analytics-panel .analytics-head h2{font-size:22px;margin:4px 0 5px;color:#f5f1e9}.analytics-panel .analytics-head .muted{font-size:13px;max-width:720px}.analytics-panel .analytics-status{display:inline-flex;margin-top:8px;color:#b9b1a6;font-size:11px}.analytics-panel .analytics-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.analytics-panel .analytics-actions select{height:40px;border:1px solid #41413c;border-radius:9px;padding:0 12px;background:#1b1b19;color:#eee8de}.analytics-panel .analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 16px}.analytics-panel .analytics-kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-height:94px;padding:14px 15px;background:#20201e;color:#fff;border:1px solid #393935;border-radius:11px}.analytics-panel .analytics-kpi:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f5a623,transparent)}.analytics-panel .analytics-kpi small{color:#aaa399;font-size:12px}.analytics-panel .analytics-kpi strong{color:#f5f1e9;font-size:25px;line-height:1.15;font-weight:800}
-    .analytics-panel .analytics-card{background:#1d1d1b;color:#f3f0e9;border:1px solid #383834;border-radius:12px;box-shadow:none;padding:16px}.analytics-panel .analytics-card h3{margin:0 0 12px;color:#f5f1e9;font-size:15px}.analytics-panel .ops-card{margin-bottom:14px}.analytics-panel .ops-heading{align-items:center}.analytics-panel .ops-caption{color:#99938a}.analytics-panel .ops-controls input,.analytics-panel .ops-controls select{height:39px;background:#151514;border-color:#41413c;color:#eee8de;border-radius:8px}.analytics-panel .session-log{border-color:#383834;border-radius:9px}.analytics-panel .session-log th{background:#252523;color:#c1b9ae;border-bottom:1px solid #3b3b37}.analytics-panel .session-log td{border-color:#30302d;color:#e8e2d8}.analytics-panel .session-log tbody tr:hover,.analytics-panel .session-log tbody tr:focus{background:#28241d}.analytics-panel .session-log td small{color:#99938a}.analytics-panel .inspect-session{color:#f5b84e}.analytics-panel .status-pill{background:#292927;color:#d8d1c6}.analytics-panel .status-pill.hot{background:#30220d;color:#f5b84e}.analytics-panel .session-detail{background:#171716;border-color:#383834;border-radius:11px}.analytics-panel .detail-item{background:#20201e;border-color:#383834}.analytics-panel .detail-item small,.analytics-panel .timeline time,.analytics-panel .timeline span{color:#a19c92}.analytics-panel .detail-item strong,.analytics-panel .timeline strong{color:#eee8de}.analytics-panel .timeline{border-color:#f5a623}.analytics-panel .analytics-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:12px;margin:0 0 12px}.analytics-panel .chart-wrap{height:255px;position:relative}.analytics-panel .analytics-funnel{display:grid;gap:7px}.analytics-panel .funnel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;background:#222220;border:1px solid #363632;border-radius:8px;font-size:12px;color:#cbc5bb}.analytics-panel .funnel-row strong{color:#f5c36f}.analytics-panel .analytics-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.analytics-panel .analytics-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}.analytics-panel .analytics-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 9px;background:#222220;border-radius:7px;color:#c9c3b9;font-size:12px}.analytics-panel .analytics-list li strong{color:#f5c36f}.analytics-panel .analytics-list .analytics-empty{color:#99938a}.analytics-panel .analytics-note{background:#241d12;color:#d2c5ad;border:1px solid #60471f;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.75}.analytics-panel .analytics-note strong{color:#f5c36f}
-    .content.admin-view.is-active{gap:16px}.content.admin-view .panel{background:#191918;border-color:#343430}.list-head{color:#f3f0e9}.program-item{background:#20201e;border-color:#383834;color:#f3f0e9;border-radius:10px}.program-item:hover,.program-item.active{background:#30220d;border-color:#8b6425}.item-title{color:#f3f0e9}.item-meta{color:#aaa399}.empty{border-color:#48443b;color:#aaa399}.form-head h2{color:#f5f1e9}.hero-card{background:#20201e!important;border-color:#383834!important}.hero-card h3{color:#f5f1e9}.hero-preview{border:1px solid #383834}
-    :focus-visible{outline:2px solid #f5a623!important;outline-offset:2px}*{scrollbar-width:thin;scrollbar-color:#594725 #191919}*::-webkit-scrollbar{width:9px;height:9px}*::-webkit-scrollbar-track{background:#191919}*::-webkit-scrollbar-thumb{background:#594725;border-radius:9px;border:2px solid #191919}
-    @media(max-width:1100px){.wrap{padding:0 18px}.admin-shell{grid-template-columns:210px minmax(0,1fr);gap:14px}.analytics-panel .analytics-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.analytics-panel .analytics-lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:900px){.wrap{margin:18px auto;padding:0 14px}.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:static}.admin-sidebar .sidebar-brand{padding-bottom:12px}.sidebar-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.sidebar-nav button{flex-direction:column;gap:5px;padding:9px 5px}.analytics-panel .analytics-head{flex-direction:column}.analytics-panel .analytics-actions{width:100%}.analytics-panel .analytics-grid{grid-template-columns:1fr}.analytics-panel .analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.top{padding:12px 14px}.top-actions{gap:8px}.brand{font-size:14px;gap:8px}.brand-logo{width:46px;height:36px}.wrap{padding:0 10px}.panel{padding:14px}.toolbar h1{font-size:25px}.analytics-panel{padding:13px}.analytics-panel .analytics-head h2{font-size:19px}.analytics-panel .analytics-actions select{flex:1}.analytics-panel .analytics-kpis{gap:8px}.analytics-panel .analytics-kpi{padding:11px;min-height:84px}.analytics-panel .analytics-kpi strong{font-size:22px}.analytics-panel .analytics-lists{grid-template-columns:1fr}.analytics-panel .ops-heading{align-items:stretch}.analytics-panel .ops-controls input,.analytics-panel .ops-controls select{min-width:0;flex:1}.sidebar-nav button{font-size:11px}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
-  <style id="alahd-analytics-refinements">
-    .analytics-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 8% 0%,#d7952612,transparent 32%),#191918}
-    .analytics-panel .analytics-head{align-items:center}
-    .analytics-quality-summary{margin-top:7px;color:#d2c5ad;font-size:12px;line-height:1.6}
-    .analytics-panel .test-control{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #4a4030;border-radius:9px;background:#211e19;color:#e9dfce;font-size:12px;line-height:1.3;cursor:pointer}
-    .analytics-panel .test-control input{width:16px;height:16px;margin:0;accent-color:#f5a623}
-    .analytics-panel .country-card{margin:0 0 14px;padding:17px;background:linear-gradient(125deg,#211e18,#1c1c1a 55%,#1d211f);border-color:#4a4030}
-    .country-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-    .country-heading h3{margin:0 0 4px}
-    .country-heading .ops-caption{margin:0;line-height:1.6}
-    .country-coverage-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 11px;border-radius:999px;background:#30220d;border:1px solid #5d451f;color:#f4d39a;white-space:nowrap;font-size:12px}
-    .country-coverage-pill strong{font-size:15px;color:#ffd277}
-    .country-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-    .country-stats>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;background:#20201e;border:1px solid #393935}
-    .country-stats small{color:#aaa399}.country-stats strong{font-size:19px;color:#f5f1e9}
-    .country-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    .country-list li{margin:0!important}
-    @media(max-width:900px){.analytics-panel .test-control{flex:1;justify-content:center}.country-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.country-heading{flex-direction:column}.country-coverage-pill{align-self:flex-start}.country-stats{grid-template-columns:1fr}.country-list{grid-template-columns:1fr}.analytics-panel .test-control{width:100%;justify-content:flex-start}}
-  /* Readability pass: larger Arabic type, clearer hierarchy, and comfortable touch targets. */
-  <style id="alahd-readability-pass">
-    :root{--admin-base-size:16px}
-    body{font-size:var(--admin-base-size);line-height:1.65}
-    .top{min-height:72px}
-    .brand{font-size:19px}
-    .top a,.top .btn{font-size:15px}
-    .wrap{padding-left:32px;padding-right:32px}
-    .sidebar-nav button{font-size:15px;min-height:48px}
-    .sidebar-foot{font-size:13px}
-    .toolbar h1{font-size:36px;line-height:1.25}
-    .toolbar .muted,.analytics-panel .analytics-head .muted{font-size:15px}
-    .analytics-panel .analytics-status,.analytics-quality-summary{font-size:13px}
-    .analytics-panel .analytics-kpi{min-height:108px;padding:16px}
-    .analytics-panel .analytics-kpi small{font-size:14px}
-    .analytics-panel .analytics-kpi strong{font-size:29px}
-    .analytics-panel .analytics-card h3{font-size:17px}
-    .analytics-panel .ops-caption{font-size:13px}
-    .session-log th{font-size:13px;padding:14px}
-    .session-log td{font-size:14px;padding:15px 14px}
-    .session-log td small{font-size:12px}
-    .analytics-list li{font-size:14px;padding:10px}
-    .btn{font-size:15px;min-height:44px}
-    .field label{font-size:15px}
-    .field input,.field textarea,.field select{font-size:16px;min-height:46px}
-    .notice{font-size:15px}
-    @media(max-width:900px){.wrap{padding-left:18px;padding-right:18px}.toolbar h1{font-size:31px}}
-    @media(max-width:560px){body{font-size:15px}.wrap{padding-left:12px;padding-right:12px}.brand{font-size:16px}.toolbar h1{font-size:28px}.analytics-panel .analytics-kpi strong{font-size:25px}.session-log td{padding:13px 12px}}
-  </style>
-
-  
-</head>
-<body>
-  <header class="top">
-    <div class="brand"><img src="../assets/alahd-logo.webp" alt="شعار العهد للسياحة" class="brand-logo"><span>إدارة العهد للسياحة</span></div>
-    <div class="top-actions"><a href="../" target="_blank" rel="noopener">عرض الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button id="signout" class="btn outline" hidden>خروج</button></div>
-  </header>
-
-  <main class="wrap">
-    <section id="login-panel" class="panel login">
-      <span class="eyebrow">لوحة إدارة المحتوى</span>
-      <h1 class="title">إدارة برامج العمرة</h1>
-      <p class="muted">سجّل الدخول برابط آمن يُرسل إلى بريد المسؤول المسجل. لا نطلب كلمة مرور ولا نعرض محتوى الإدارة قبل التحقق من صلاحياتك.</p>
-      <div id="login-message" class="notice" hidden></div>
-      <form id="login-form" class="login-form">
-        <div class="field"><label for="login-email">بريد المسؤول</label><input id="login-email" type="email" required autocomplete="email" placeholder="name@example.com"></div>
-        <button id="login-submit" class="btn gold" type="submit">إرسال رابط الدخول</button>
-      </form>
-      <p class="footnote">الوصول للكتابة والرفع محمي بصلاحيات Supabase RLS؛ المفتاح الموجود بالموقع مفتاح نشر عام فقط وليس مفتاحًا إداريًا.</p>
-    </section>
-
-    <section id="app-panel" class="app">
-      <div class="admin-shell">
-        <aside class="admin-sidebar" aria-label="أقسام لوحة الإدارة">
-          <div class="sidebar-brand"><img src="../assets/alahd-logo.webp" alt=""><strong>غرفة المتابعة</strong></div>
-          <div class="sidebar-kicker">الرصد والتحكم</div>
-          <nav class="sidebar-nav">
-            <button type="button" class="active" data-view-link="analytics"><i class="fa-solid fa-chart-line"></i><span>المتابعة</span></button>
-            <button type="button" data-view-link="programs"><i class="fa-solid fa-kaaba"></i><span>برامج العمرة</span></button>
-            <button type="button" data-view-link="media"><i class="fa-solid fa-images"></i><span>الواجهة والوسائط</span></button>
-          </nav>
-          <div class="sidebar-foot"><strong>العهد للسياحة</strong>نظام متابعة داخلي</div>
-        </aside>
-        <div class="admin-main">
-      <div class="toolbar"><div><span id="page-kicker" class="eyebrow">الرصد</span><h1 id="page-title">غرفة المتابعة</h1><p id="signed-in-as" class="muted"></p></div><button id="new-program" class="btn gold" hidden><i class="fa-solid fa-plus"></i> إضافة برنامج</button></div>
-      <div id="app-message" class="notice" hidden></div>
-      <section id="analytics-dashboard" class="panel analytics-panel admin-view is-active" data-view-panel="analytics" aria-labelledby="analytics-title">
-        <div class="analytics-head">
-          <div><span class="eyebrow">المتابعة الحية</span><h2 id="analytics-title">سجل النشاط</h2><p class="muted">الزوار · مصادر الدخول · الأجهزة · التفاعل</p><div id="analytics-status" class="analytics-status">جاهز للتحميل</div><div id="analytics-quality-summary" class="analytics-quality-summary" aria-live="polite"></div></div>
-          <div class="analytics-actions"><select id="analytics-range" aria-label="الفترة الزمنية"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="all">كل الفترة</option></select><label class="test-control"><input id="include-test-traffic" type="checkbox"><span>عرض زيارات الاختبار الموسومة</span></label><button id="analytics-refresh" class="btn gold" type="button"><i class="fa-solid fa-rotate"></i> تحديث البيانات</button></div>
-        </div>
-        <div class="analytics-kpis">
-          <div class="analytics-kpi"><small>الجلسات</small><strong id="metric-sessions">—</strong></div><div class="analytics-kpi"><small>مشاهدات الصفحات</small><strong id="metric-pageviews">—</strong></div><div class="analytics-kpi"><small>ضغطات واتساب</small><strong id="metric-whatsapp">—</strong></div><div class="analytics-kpi"><small>تفاصيل البرامج</small><strong id="metric-details">—</strong></div><div class="analytics-kpi"><small>متوسط البقاء</small><strong id="metric-duration">—</strong></div><div class="analytics-kpi"><small>متوسط التمرير</small><strong id="metric-scroll">—</strong></div><div class="analytics-kpi"><small>تفاعل واتساب</small><strong id="metric-conversion">—</strong></div><div class="analytics-kpi"><small>البلدان</small><strong id="metric-countries">—</strong></div>
-        </div>
-        
-        
-        <div class="analytics-grid">
-          <article class="analytics-card"><h3>الجلسات المرصودة عبر الزمن <span id="analytics-record-count" class="analytics-status"></span></h3><div class="chart-wrap"><canvas id="analytics-trend-chart"></canvas></div></article>
-          <article class="analytics-card"><h3>مراحل التفاعل</h3><div class="analytics-funnel"><div class="funnel-row"><span>جلسات مرصودة</span><strong id="funnel-sessions">يظهر في البيانات</strong></div><div class="funnel-row"><span>سجلت مشاهدة باقة</span><strong id="funnel-package">يتوفر قريبًا</strong></div><div class="funnel-row"><span>سجلت تفاصيل برنامج</span><strong id="funnel-details">يتوفر قريبًا</strong></div><div class="funnel-row"><span>سجلت ضغط واتساب</span><strong id="funnel-whatsapp">يتوفر قريبًا</strong></div></div><p class="analytics-note">الأعداد والنسب تحسب الجلسات الفريدة ذات أحداث المرحلة ضمن الفترة، ولا تعني إثبات تسلسل زمني أو تحويل مكتمل.</p></article>
-        </div>
-        <div class="analytics-lists">
-          <article class="analytics-card"><h3>مصادر الزيارات</h3><ul id="analytics-sources" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأقسام الأكثر مشاهدة</h3><ul id="analytics-sections" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأجهزة</h3><ul id="analytics-devices" class="analytics-list"></ul></article><article class="analytics-card"><h3>الباقات</h3><ul id="analytics-packages" class="analytics-list"></ul></article><article class="analytics-card"><h3>الأسئلة المفتوحة</h3><ul id="analytics-faqs" class="analytics-list"></ul></article><article class="analytics-card"><h3>أحداث وعمق التمرير</h3><ul id="analytics-events" class="analytics-list"></ul><ul id="analytics-scroll" class="analytics-list" style="margin-top:10px"></ul></article>
-        </div>
-        <p class="analytics-note"><strong>منهجية وحدود القراءة:</strong> «جلسات بدأت» والقمع والتحويل تعدّ معرّفات الجلسات الفريدة ذات أحداثها المسجلة ضمن الفترة؛ مشاهدات الصفحات وضغطات واتساب وفتح التفاصيل أعداد أحداث مسجلة، وليست أشخاصًا أو حجوزات. نسب المراحل تعبّر عن وجود حدث لكل مرحلة ولا تثبت ترتيبها الزمني. متوسط الزمن هو متوسط مدة أحداث مغادرة الصفحة المسجلة، ومتوسط التمرير هو متوسط أعلى عمق مسجل للجلسات التي لديها حدث تمرير فقط. نطاق ٧/٣٠/٩٠ يومًا نافذة متحركة تنتهي وقت التحديث، بينما تُعرض الأوقات بتوقيت القاهرة. تُحمّل الأحداث على صفحات متتابعة مع التحقق من العدد الكلي؛ إذا تعذر اكتمال التحميل تظهر رسالة خطأ ولا تُعرض القراءة الجديدة كأنها كاملة. سجل الملفات يعرض أول ٨٠ ملفًا مطابقًا بحد أقصى ويبيّن العدد الإجمالي المطابق. تُستبعد زيارات الاختبار عند وسم المصدر أو الوسط أو الحملة بقيمة معروفة (مثل qa-check أو test)، ويمكن إظهارها من الخيار أعلاه. البلد تقريبي ويُسجّل عند بداية الجلسة فقط بإرسال عنوان IP إلى خدمة تحديد موقع خارجية؛ البلدان القديمة أو غير المتاحة لا تُستكمل بالتخمين. أحداث التحليلات لا تسجل الاسم أو البريد أو رقم الهاتف أو نص رسالة التواصل.</p>
-      </section>
-      <section class="panel admin-view" data-view-panel="media" style="margin-bottom:20px" aria-labelledby="hero-media-title">
-        <div class="form-head"><div><h2 id="hero-media-title">صور وفيديوهات واجهة البداية</h2><p class="muted">غيّر الوسائط الثلاث بجانب عنوان «عمرة تريح القلب وتنير الروح».</p></div><span class="eyebrow">الموقع يحدّثها للزوار</span></div>
-        <div class="hero-grid">
-          <article class="panel hero-card" data-hero-card="right"><h3>الإطار الأيمن</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/medina.webp" alt="معاينة الإطار الأيمن"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: المسجد النبوي"></div></article>
-          <article class="panel hero-card" data-hero-card="center"><h3>الإطار الأوسط</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/kaaba.webp" alt="معاينة الإطار الأوسط"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: الكعبة المشرفة"></div></article>
-          <article class="panel hero-card" data-hero-card="left"><h3>الإطار الأيسر</h3><video class="hero-preview" data-preview-video hidden muted playsinline loop></video><img class="hero-preview" data-preview-image src="../assets/pilgrims.webp" alt="معاينة الإطار الأيسر"><div class="field"><label>نوع الوسيط</label><select data-media-type><option value="image">صورة</option><option value="video">فيديو</option></select></div><div class="field" data-image-picker><label>رفع صورة</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-media-file><small>JPEG/PNG/WebP/AVIF حتى 8MB</small></div><div class="field"><label>رابط HTTPS للوسيط</label><input type="url" data-media-url placeholder="رابط صورة أو فيديو مباشر"></div><div class="field"><label>وصف بديل</label><input type="text" data-media-alt placeholder="مثال: معتمرون في الحرم"></div></article>
-        </div>
-        <div class="hero-actions"><p class="footnote" style="margin:0">الصور يمكن رفعها إلى Supabase أو استخدام رابط HTTPS. الفيديو حاليًا عبر رابط مباشر لملف MP4 أو WebM؛ رفع ملفات الفيديو غير متاح في مخزن الصور الحالي.</p><button id="save-hero-media" class="btn gold" type="button"><i class="fa-solid fa-floppy-disk"></i> حفظ وسائط الواجهة</button></div>
-      </section>
-      <div class="content admin-view" data-view-panel="programs">
-        <aside class="panel">
-          <div class="list-head"><strong>البرامج الموجودة</strong><button id="refresh-list" class="btn outline" title="تحديث القائمة" aria-label="تحديث القائمة"><i class="fa-solid fa-rotate"></i></button></div>
-          <div id="program-list" class="list"><div class="empty"><span class="spinner"></span> جارٍ التحميل…</div></div>
-        </aside>
-
-        <section class="panel">
-          <div class="form-head"><div><h2 id="editor-title">برنامج جديد</h2><p class="muted">عدّل بيانات البرنامج التي تظهر للزوار.</p></div><span class="eyebrow">تُحفظ التغييرات في قاعدة البيانات</span></div>
-          <form id="program-form">
-            <div class="form-grid">
-              <div class="field"><label for="slug">معرّف الرابط (slug)</label><input id="slug" data-field="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="مثال: ramadan-vip"><small>أحرف إنجليزية صغيرة وأرقام وشرطة فقط، لا تغيّره بعد نشر الرابط إلا عند الحاجة.</small></div>
-              <div class="field"><label for="category">التصنيف</label><input id="category" data-field="category" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="economy أو madinah أو vip"></div>
-              <div class="field"><label for="title">اسم البرنامج</label><input id="title" data-field="title" required></div>
-              <div class="field"><label for="badge">شارة البرنامج</label><input id="badge" data-field="badge"></div>
-              <div class="field"><label for="duration">المدة الظاهرة</label><input id="duration" data-field="duration" placeholder="10 ليالٍ"></div>
-              <div class="field"><label for="days">تفصيل المدة</label><input id="days" data-field="days"></div>
-              <div class="field"><label for="price">السعر كما تريد عرضه</label><input id="price" data-field="price" placeholder="21,000 ج.م"></div>
-              <div class="field"><label for="sort_order">ترتيب العرض</label><input id="sort_order" data-field="sort_order" type="number" min="0" step="1" value="0"></div>
-              <div class="field wide"><label for="summary">وصف مختصر</label><textarea id="summary" data-field="summary"></textarea></div>
-              <div class="field"><label for="route">المسار والتنقل</label><textarea id="route" data-field="route"></textarea></div>
-              <div class="field"><label for="airline">الطيران</label><textarea id="airline" data-field="airline"></textarea></div>
-              <div class="field"><label for="makkah_hotel">فندق مكة</label><textarea id="makkah_hotel" data-field="makkah_hotel"></textarea></div>
-              <div class="field"><label for="madinah_hotel">فندق المدينة</label><textarea id="madinah_hotel" data-field="madinah_hotel"></textarea></div>
-              <div class="field wide"><label for="overview">التفاصيل الكاملة</label><textarea id="overview" data-field="overview"></textarea></div>
-              <div class="field wide"><label for="services">الخدمات (خدمة في كل سطر)</label><textarea id="services" placeholder="الإقامة\nالتنقل\nالتأشيرة"></textarea></div>
-              <div class="field"><label for="whatsapp_message">نص رسالة واتساب</label><textarea id="whatsapp_message" data-field="whatsapp_message"></textarea></div>
-              <div class="field"><label for="price_note">ملاحظة السعر</label><textarea id="price_note" data-field="price_note"></textarea></div>
-              <div class="field wide"><label for="image_alt">وصف الصورة البديل</label><input id="image_alt" data-field="image_alt"></div>
-              <div class="field wide"><label>صورة البرنامج</label><div class="file-row"><img id="image-preview" class="preview" alt="معاينة صورة البرنامج"><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="muted">JPEG/PNG/WebP/AVIF — حتى 8MB</span></div><input id="image_url" data-field="image_url" type="hidden"></div>
-              <label class="check wide"><input id="is_published" data-field="is_published" type="checkbox" checked> منشور للزوار</label>
-            </div>
-            <div class="form-actions"><button id="save-program" class="btn gold" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ البرنامج</button><button id="delete-program" class="btn danger" type="button" hidden><i class="fa-regular fa-trash-can"></i> حذف</button><button id="reset-form" class="btn outline" type="button">إلغاء التعديل</button></div>
-          </form>
-          <p class="footnote">الصور ترفع إلى مخزن <b>program-images</b> في Supabase. إخفاء البرنامج يوقف ظهوره للزوار ولا يحذفه. حذف البرنامج نهائي من قاعدة البيانات، وسيظهر تأكيد قبل التنفيذ.</p>
-        </section>
-      </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../assets/supabase-client.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="../assets/admin-analytics.js?v=20261206-office-v6"></script>
+  <script src="../assets/admin-analytics.js?v=20261206-ops-v8"></script>
   <script>
     (() => {
       const client = window.umrahSupabase;
