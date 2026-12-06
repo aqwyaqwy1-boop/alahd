@@ -74,14 +74,17 @@
     const selectedRows = includeTests ? rows : rows.filter((row) => row.session_id ? !testSessionIds.has(row.session_id) : !isTestRow(row));
     const excludedUnlinkedTests = includeTests ? 0 : rows.filter((row) => !row.session_id && isTestRow(row)).length;
     const sessions = buildSessions(selectedRows);
-    const starts = selectedRows.filter((row) => row.event_name === 'session_start');
-    const startedIds = uniqueSessions(starts);
-    const firstStartBySession = new Map();
-    starts.filter((row) => row.session_id).forEach((row) => { const prior=firstStartBySession.get(row.session_id); if(!prior||new Date(row.occurred_at)<new Date(prior.occurred_at)) firstStartBySession.set(row.session_id,row); });
-    const uniqueStartRows = [...firstStartBySession.values()];
+    // A session is observable as soon as any event arrives. Older client sessions
+    // may lack session_start, so never hide them from the primary visit count.
+    const observedIds = uniqueSessions(selectedRows);
+    const firstEventBySession = new Map();
+    selectedRows.forEach((row) => {
+      if (row.session_id && !firstEventBySession.has(row.session_id)) firstEventBySession.set(row.session_id, row);
+    });
+    const observedSessionRows = [...firstEventBySession.values()];
     const eventCount = (name) => selectedRows.filter((row) => row.event_name === name).length;
-    const stageSessions = (name) => new Set(selectedRows.filter((row) => row.event_name === name && startedIds.has(row.session_id)).map((row) => row.session_id));
-    const stageText = (ids) => `${fmt.format(ids.size)} · ${startedIds.size ? pct(ids.size / startedIds.size * 100) : '—'}`;
+    const stageSessions = (name) => new Set(selectedRows.filter((row) => row.event_name === name && observedIds.has(row.session_id)).map((row) => row.session_id));
+    const stageText = (ids) => `${fmt.format(ids.size)} · ${observedIds.size ? pct(ids.size / observedIds.size * 100) : '—'}`;
     const exits = selectedRows.filter((row) => row.event_name === 'page_exit' && row.duration_seconds !== null && row.duration_seconds !== undefined && Number.isFinite(Number(row.duration_seconds)));
     const avgPageTime = exits.length ? exits.reduce((sum,row) => sum + Number(row.duration_seconds || 0),0) / exits.length : null;
     const sessionList = [...sessionIndex.values()];
@@ -89,15 +92,15 @@
     const avgScroll = scrollSessions.length ? scrollSessions.reduce((sum,session) => sum + session.maxScroll,0) / scrollSessions.length : null;
     const whatsappSessions = stageSessions('whatsapp_click');
 
-    setText('metric-sessions', fmt.format(startedIds.size));
+    setText('metric-sessions', fmt.format(observedIds.size));
     setText('metric-pageviews', fmt.format(eventCount('page_view')));
     setText('metric-whatsapp', fmt.format(eventCount('whatsapp_click')));
     setText('metric-details', fmt.format(eventCount('package_details_click')));
     setText('metric-duration', avgPageTime !== null ? `${Math.round(avgPageTime)}ث` : '—');
     setText('metric-scroll', avgScroll !== null ? pct(avgScroll) : '—');
-    setText('metric-conversion', startedIds.size ? pct(whatsappSessions.size / startedIds.size * 100) : '—');
+    setText('metric-conversion', observedIds.size ? pct(whatsappSessions.size / observedIds.size * 100) : '—');
     setText('analytics-record-count', `${fmt.format(selectedRows.length)} حدث محمّل بالكامل`);
-    setText('funnel-sessions', stageText(startedIds));
+    setText('funnel-sessions', stageText(observedIds));
     setText('funnel-package', stageText(stageSessions('package_view')));
     setText('funnel-details', stageText(stageSessions('package_details_click')));
     setText('funnel-whatsapp', stageText(whatsappSessions));
@@ -106,22 +109,25 @@
       : `استُبعدت ${fmt.format(testSessionIds.size)} جلسة موسومة للاختبار${excludedUnlinkedTests ? ` و${fmt.format(excludedUnlinkedTests)} حدثًا موسومًا بلا معرّف جلسة` : ''} من المؤشرات؛ يمكن إظهارها من الخيار أعلاه.`);
 
     const countryBySession = new Map();
-    starts.forEach((row) => { const country = String(row.country || '').trim(); if (country && row.session_id && !countryBySession.has(row.session_id)) countryBySession.set(row.session_id, country); });
+    sessionList.forEach((session) => {
+      const country = String(session.country || '').trim();
+      if (country) countryBySession.set(session.id, country);
+    });
     const countryCounts = new Map();
     countryBySession.forEach((country) => countryCounts.set(country, (countryCounts.get(country) || 0) + 1));
     const detected = countryBySession.size;
-    const missing = Math.max(0, startedIds.size - detected);
+    const missing = Math.max(0, observedIds.size - detected);
     setText('metric-countries', fmt.format(countryCounts.size));
     setText('country-known', fmt.format(detected));
     setText('country-missing', fmt.format(missing));
-    setText('country-coverage', startedIds.size ? pct(detected / startedIds.size * 100) : '—');
+    setText('country-coverage', observedIds.size ? pct(detected / observedIds.size * 100) : '—');
     renderList('analytics-countries', [...countryCounts.entries()].sort((a,b) => b[1] - a[1]), (country) => country, 12);
 
     renderChart(selectedRows);
     renderSessions(sessions);
-    renderList('analytics-sources',groupCount(uniqueStartRows,(row)=>sourceName(row.source)));
+    renderList('analytics-sources',groupCount(observedSessionRows,(row)=>sourceName(row.source)));
     renderList('analytics-sections',groupCount(selectedRows.filter((row)=>row.event_name==='section_view'),(row)=>row.section_name));
-    renderList('analytics-devices',groupCount(uniqueStartRows,(row)=>row.device_type));
+    renderList('analytics-devices',groupCount(observedSessionRows,(row)=>row.device_type));
     renderList('analytics-packages',groupCount(selectedRows.filter((row)=>['package_view','package_details_click','whatsapp_click'].includes(row.event_name)),(row)=>row.package_title||row.package_slug),8);
     renderList('analytics-faqs',groupCount(selectedRows.filter((row)=>row.event_name==='faq_open'),(row)=>eventParam(row,'question')));
     renderList('analytics-events',groupCount(selectedRows,(row)=>row.event_name),(key)=>eventNames[key]||key,12);
@@ -165,8 +171,10 @@
     if(chart){chart.destroy();chart=null;}
   }
 
+  let loading = false;
   async function load() {
-    if(!client)return;
+    if(!client || loading)return;
+    loading = true;
     const generation=++loadGeneration;
     const button=$('analytics-refresh'); if(button)button.disabled=true; clearDashboard(); setText('analytics-status','جارٍ تحميل البيانات…');
     const value=$('analytics-range')?.value||'30',to=new Date(),from=new Date(to.getTime()-Number(value)*24*60*60*1000);
@@ -179,7 +187,10 @@
     } catch(error) {
       if(generation===loadGeneration)setText('analytics-status',`تعذر تحميل قراءة مكتملة: ${error?.message||'خطأ غير معروف'}`);
     } finally {
-      if(generation===loadGeneration&&button)button.disabled=false;
+      if(generation===loadGeneration) {
+        loading = false;
+        if(button)button.disabled=false;
+      }
     }
   }
 
@@ -193,5 +204,12 @@
     $('session-filter')?.addEventListener('change',()=>renderSessions([...sessionIndex.values()]));
     $('include-test-traffic')?.addEventListener('change',load);
     load();
+    // Keep the admin view current without requiring a manual refresh.
+    window.setInterval(() => {
+      if (!document.hidden) load();
+    }, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) load();
+    });
   };
 })();
