@@ -19,7 +19,7 @@
     <meta name="twitter:title" content="العهد للسياحة في البحيرة | رحلات العمرة">
     <meta name="twitter:description" content="العهد للسياحة في محافظة البحيرة، شمال التحرير، قرية الرابعة. استفسر عبر واتساب عن برامج العمرة وخيارات الإقامة والخدمات المتاحة.">
     <meta name="twitter:image" content="https://aqwyaqwy1-boop.github.io/alahd/assets/social-preview.jpg">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#FCFAF6">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -277,7 +277,228 @@
         .faq-item.active .faq-icon { transform: rotate(180deg); color: #F5A623; }
         .faq-item.active { border-color: #F5A623; background-color: #fff; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
     </style>
-  <script>window.ALAHD_GA_MEASUREMENT_ID = '';</script>
+    <style id="dark-theme-styles" media="not all">
+    /* ==========================================================
+       ALAHD DARK THEME — original brand gold #F5A623
+       Applied as a visual layer; page content and links preserved.
+       ========================================================== */
+    :root {
+        color-scheme: dark;
+        --alahd-bg: #111111;
+        --alahd-surface: #191919;
+        --alahd-surface-2: #202020;
+        --alahd-surface-3: #262626;
+        --alahd-border: #353535;
+        --alahd-text: #F4F0E8;
+        --alahd-muted: #B9B4AA;
+        --alahd-gold: #F5A623;
+    }
+
+    html, body {
+        background: var(--alahd-bg) !important;
+        color: var(--alahd-text) !important;
+    }
+    body {
+        background-image:
+            radial-gradient(ellipse at 78% 8%, rgba(245,166,35,.075), transparent 30%),
+            linear-gradient(180deg, #111111 0%, #141414 52%, #101010 100%) !important;
+    }
+    body, body * { scrollbar-color: #555 #171717; }
+    body .text-brandDark { color: var(--alahd-text) !important; }
+    body .text-gray-800 { color: #F0ECE4 !important; }
+    body .text-gray-700 { color: #D6D0C5 !important; }
+    body .text-gray-600 { color: #C4BFB5 !important; }
+    body .text-gray-500 { color: #AAA59B !important; }
+    body .text-gray-400 { color: #969188 !important; }
+    body .text-gray-300 { color: #C9C4BA !important; }
+    body .text-red-700 { color: #F29A8D !important; }
+
+    body .bg-brandBg { background-color: #151515 !important; }
+    body .bg-white { background-color: var(--alahd-surface) !important; }
+    body .bg-brandDark { background-color: #090909 !important; }
+    body .border-gray-100,
+    body .border-gray-200,
+    body .border-gray-300,
+    body .border-gray-400 { border-color: var(--alahd-border) !important; }
+
+    /* Header and mobile navigation */
+    header {
+        background: rgba(17,17,17,.94) !important;
+        border-bottom: 1px solid rgba(245,166,35,.16);
+        box-shadow: 0 8px 28px rgba(0,0,0,.18);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
+    #mobile-menu { background: rgba(17,17,17,.98) !important; }
+    header img[alt="شعار العهد للسياحة"] { background: #FCFAF6; border-radius: 12px; padding: 2px 8px; }
+    #mobile-menu > div { border-color: var(--alahd-border) !important; color: var(--alahd-text) !important; }
+    #mobile-menu a { color: #E8E2D8 !important; }
+    #mobile-menu a:hover { background: #242424 !important; color: var(--alahd-gold) !important; }
+    header button[aria-label="فتح القائمة"] { background: #202020 !important; color: #F4F0E8 !important; border-color: #444 !important; }
+    header nav a { color: #D1CCC2 !important; }
+    header nav a:hover { color: var(--alahd-gold) !important; }
+
+    /* Hero */
+    #home { position: relative; }
+    #home .inline-flex.border { background: rgba(255,255,255,.045) !important; border-color: #3B3832 !important; }
+    #home .inline-flex.border span:last-child { color: #D8D1C5 !important; }
+    #home p { color: #C4BFB5 !important; }
+    #home a.bg-white {
+        background: #202020 !important;
+        color: #F4F0E8 !important;
+        border-color: #45413A !important;
+    }
+    #home a.bg-white:hover { background: #292929 !important; border-color: var(--alahd-gold) !important; }
+    .phone-mockup {
+        background: #171717 !important;
+        border-color: #292929 !important;
+        box-shadow: 0 25px 55px rgba(0,0,0,.48) !important;
+    }
+
+    /* Feature section and cards */
+    #features { background: #171717 !important; }
+    #features .grid > div {
+        background: #202020 !important;
+        border-color: #343434 !important;
+        box-shadow: 0 12px 32px rgba(0,0,0,.22);
+    }
+    #features .grid > div:hover { border-color: var(--alahd-gold) !important; }
+    #features .grid > div h3 { color: #F4F0E8 !important; }
+    #features .grid > div p { color: #B9B4AA !important; }
+
+    /* Umrah packages */
+    #packages { background: #111111 !important; }
+    #packages .inline-flex.gap-2.rounded-full {
+        background: #1B1B1B !important;
+        border-color: #363636 !important;
+        box-shadow: 0 12px 28px rgba(0,0,0,.24) !important;
+    }
+    .package-filter {
+        background: #242424 !important;
+        color: #DDD7CC !important;
+        border-color: #414141 !important;
+    }
+    .package-filter:hover { background: #2D2D2D !important; color: var(--alahd-gold) !important; }
+    .package-filter[aria-pressed="true"] {
+        background: var(--alahd-gold) !important;
+        border-color: var(--alahd-gold) !important;
+        color: #111111 !important;
+        box-shadow: 0 7px 22px rgba(245,166,35,.16) !important;
+    }
+    .pricing-card {
+        background: #1B1B1B !important;
+        color: var(--alahd-text) !important;
+        border-color: #353535 !important;
+        box-shadow: 0 14px 38px rgba(0,0,0,.28) !important;
+    }
+    .pricing-card:hover {
+        border-color: rgba(245,166,35,.75) !important;
+        box-shadow: 0 20px 44px rgba(0,0,0,.4) !important;
+    }
+    .pricing-card h3 { color: #F4F0E8 !important; }
+    .pricing-card p, .pricing-card .package-meta { color: #BEB8AE !important; }
+    .package-meta, .card-divider { border-color: #373737 !important; background-color: transparent; }
+    .pricing-card .text-3xl { color: var(--alahd-gold) !important; }
+    .package-details-link {
+        background: var(--alahd-gold) !important;
+        color: #111111 !important;
+    }
+    .package-details-link:hover { background: #FFD078 !important; color: #111111 !important; }
+    .pricing-card a.border {
+        background: #242424 !important;
+        border-color: #414141 !important;
+        color: #F2EDE3 !important;
+    }
+    .pricing-card a.border:hover { border-color: var(--alahd-gold) !important; }
+    .package-badge { background: var(--alahd-gold) !important; color: #111111 !important; }
+    #packages > div > p.text-center { color: #F0A197 !important; }
+
+    /* About section */
+    .about-section {
+        background: linear-gradient(180deg, #171717 0%, #111111 100%) !important;
+        color: var(--alahd-text) !important;
+    }
+    .about-photo-shell { background: #202020 !important; box-shadow: 0 24px 60px rgba(0,0,0,.42) !important; }
+    .about-photo-badge { background: #202020 !important; border-color: #464036 !important; box-shadow: 0 10px 28px rgba(0,0,0,.35) !important; }
+    .about-photo-badge .badge-text strong { color: #F4F0E8 !important; }
+    .about-photo-badge .badge-text span { color: #B9B4AA !important; }
+    .about-photo-badge .badge-icon { background: #332719 !important; }
+    .about-section .text-gray-700 { color: #D2CCC2 !important; }
+    .about-section .text-gray-500 { color: #AAA59B !important; }
+    .founder-card + .founder-card,
+    .about-section .border-y { border-color: #393631 !important; }
+    .founder-copy h4 { color: #F4F0E8 !important; }
+    .founder-copy p { color: #B9B4AA !important; }
+
+    /* FAQ */
+    #faq { background: #171717 !important; }
+    .faq-item {
+        background: #202020 !important;
+        border-color: #363636 !important;
+        color: #F4F0E8 !important;
+    }
+    .faq-item h3 { color: #F4F0E8 !important; }
+    .faq-answer { color: #C4BFB5 !important; }
+    .faq-item.active {
+        background: #25231F !important;
+        border-color: var(--alahd-gold) !important;
+        box-shadow: 0 12px 30px rgba(0,0,0,.28) !important;
+    }
+    .faq-icon { color: #AAA59B !important; }
+    .faq-item.active .faq-icon { color: var(--alahd-gold) !important; }
+
+    /* CTA and footer */
+    section.bg-brandDark { background: #090909 !important; }
+    footer {
+        background: #141414 !important;
+        border-color: #333333 !important;
+    }
+    footer h4 { color: #F4F0E8 !important; }
+    footer a { color: #C7C1B7; }
+    footer a:hover { color: var(--alahd-gold) !important; }
+    footer .bg-white {
+        background: #222222 !important;
+        border-color: #414141 !important;
+    }
+    footer .bg-white i { color: #F4F0E8 !important; }
+    footer .text-gray-500 { color: #AFA99F !important; }
+    footer .text-gray-400 { color: #858078 !important; }
+
+    /* Gold actions retain dark text for contrast */
+    a.bg-brandYellow, button.bg-brandYellow,
+    .bg-brandYellow.text-brandDark { color: #111111 !important; }
+    .bg-brandYellow { background-color: var(--alahd-gold) !important; }
+    .bg-brandYellow:hover { background-color: #FFC15A !important; }
+    .highlight-yellow::after { opacity: .96; }
+    .whatsapp-float { color: #FFFFFF !important; }
+
+    /* Accessible focus and reduced motion */
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+        outline: 2px solid var(--alahd-gold) !important;
+        outline-offset: 4px;
+    }
+    @media (max-width: 640px) {
+        header { background: rgba(17,17,17,.97) !important; }
+        .about-photo-badge { background: #202020 !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+
+    </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('alahd-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.getElementById('dark-theme-styles').media = 'all';
+          document.querySelector('meta[name="theme-color"]').content = '#111111';
+        }
+      } catch (error) { /* Keep the default light theme if storage is unavailable. */ }
+    })();
+    window.ALAHD_GA_MEASUREMENT_ID = '';
+  </script>
 </head>
 <body class="text-brandDark antialiased">
 
@@ -303,6 +524,9 @@
             <a href="https://wa.me/201095403624?text=أريد%20حجز%20عمرة" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-lg hover:shadow-yellow-500/50">
                 <i class="fa-solid fa-plane-departure text-sm"></i> <span class="hidden sm:inline">احجز الآن</span><span class="sm:hidden">احجز</span>
             </a>
+            <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="تفعيل الوضع الداكن" class="w-11 h-11 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center hover:border-brandYellow transition" style="flex: 0 0 auto">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
             <button type="button" class="lg:hidden w-11 h-11 rounded-full border border-gray-300 bg-white flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
                 <i class="fa-solid fa-bars"></i>
             </button>
@@ -646,6 +870,30 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ once: true, offset: 55, duration: 700, easing: 'ease-out-cubic', disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+
+        function toggleTheme() {
+            const isDark = document.documentElement.dataset.theme !== 'dark';
+            const theme = isDark ? 'dark' : 'light';
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            document.getElementById('dark-theme-styles').media = isDark ? 'all' : 'not all';
+            const button = document.getElementById('theme-toggle');
+            const label = isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
+            button.setAttribute('aria-pressed', String(isDark));
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            button.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
+            document.querySelector('meta[name="theme-color"]').content = isDark ? '#111111' : '#FCFAF6';
+            try { localStorage.setItem('alahd-theme', theme); } catch (error) { /* Preference remains active for this visit. */ }
+        }
+        (function syncThemeToggle() {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            const button = document.getElementById('theme-toggle');
+            const label = isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
+            button.setAttribute('aria-pressed', String(isDark));
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            button.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
+        })();
 
         function toggleMobileMenu(button) {
             const menu = document.getElementById('mobile-menu');
