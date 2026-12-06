@@ -335,7 +335,6 @@
         border: 0 !important;
         border-radius: 0 !important;
         padding: 0 !important;
-        filter: brightness(0) invert(1);
     }
     #mobile-menu > div { border-color: var(--alahd-border) !important; color: var(--alahd-text) !important; }
     #mobile-menu a { color: #E8E2D8 !important; }
@@ -516,7 +515,7 @@
     <!-- القائمة العلوية -->
     <header class="container mx-auto px-6 py-6 flex justify-between items-center sticky top-0 z-50 bg-brandBg/90 backdrop-blur-md" data-aos="fade-down" data-aos-duration="1000">
         <div class="flex items-center gap-3">
-            <img src="assets/alahd-logo.png?v=3" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+            <img src="assets/alahd-logo.png?v=3" data-site-logo data-logo-light="assets/alahd-logo.png?v=3" data-logo-dark="assets/alahd-logo-dark.png?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
         </div>
         <nav class="hidden lg:flex gap-4 xl:gap-7 text-sm font-bold text-gray-600">
             <a href="#home" class="hover:text-brandDark transition">الرئيسية</a>
@@ -835,7 +834,7 @@
                 <!-- الشعار والنبذة -->
                 <div class="text-center md:text-right">
                     <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-                        <img src="assets/alahd-logo.png?v=3" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+                        <img src="assets/alahd-logo.png?v=3" data-site-logo data-logo-light="assets/alahd-logo.png?v=3" data-logo-dark="assets/alahd-logo-dark.png?v=1" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
                     </div>
                     <p class="text-gray-500 text-sm font-medium leading-relaxed">
                         نرافقك في رحلتك الروحانية لتؤدي مناسك العمرة بكل يسر وسهولة وطمأنينة.
@@ -877,11 +876,19 @@
     <script>
         AOS.init({ once: true, offset: 55, duration: 700, easing: 'ease-out-cubic', disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 
+        function syncLogoTheme(isDark) {
+            document.querySelectorAll('[data-site-logo]').forEach(logo => {
+                const source = isDark ? logo.dataset.logoDark : logo.dataset.logoLight;
+                if (source) logo.src = source;
+            });
+        }
+
         function toggleTheme() {
             const isDark = document.documentElement.dataset.theme !== 'dark';
             const theme = isDark ? 'dark' : 'light';
             document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
             document.getElementById('dark-theme-styles').media = isDark ? 'all' : 'not all';
+            syncLogoTheme(isDark);
             const button = document.getElementById('theme-toggle');
             const label = isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
             button.setAttribute('aria-pressed', String(isDark));
@@ -893,6 +900,7 @@
         }
         (function syncThemeToggle() {
             const isDark = document.documentElement.dataset.theme === 'dark';
+            syncLogoTheme(isDark);
             const button = document.getElementById('theme-toggle');
             const label = isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
             button.setAttribute('aria-pressed', String(isDark));
