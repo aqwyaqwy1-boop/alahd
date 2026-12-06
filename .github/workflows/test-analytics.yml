@@ -1,0 +1,34 @@
+name: Test analytics Edge Function
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "supabase/functions/track-analytics/**"
+      - ".github/workflows/test-analytics.yml"
+  pull_request:
+    paths:
+      - "supabase/functions/track-analytics/**"
+      - ".github/workflows/test-analytics.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: lts
+      - name: Format check
+        run: deno fmt --check supabase/functions/track-analytics
+      - name: Type check
+        run: deno check supabase/functions/track-analytics/index.ts
+      - name: Run regression tests
+        run: deno test supabase/functions/track-analytics/analytics-utils_test.ts
