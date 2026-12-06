@@ -42,7 +42,7 @@
     sessionIndex = map; return [...map.values()].sort((a,b) => new Date(b.last) - new Date(a.last));
   }
 
-  function renderList(id, entries, label = (key) => key, limit = 6) { const labelFn = typeof label === 'function' ? label : (key) => key; const node = $(id); if (!node) return; node.replaceChildren(); if (!entries.length) { node.innerHTML = '<li class="analytics-empty">لا توجد بيانات كافية بعد</li>'; return; } entries.slice(0,limit).forEach(([key,value]) => { const li=document.createElement('li'); li.innerHTML=`<span>${html(labelFn(key))}</span><strong>${fmt.format(value)}</strong>`; node.appendChild(li); }); }
+  function renderList(id, entries, label = (key) => key, limit = 6) { const labelFn = typeof label === 'function' ? label : (key) => key; const node = $(id); if (!node) return; node.replaceChildren(); if (!entries.length) { node.innerHTML = '<li class="analytics-empty">لا توجد سجلات</li>'; return; } entries.slice(0,limit).forEach(([key,value]) => { const li=document.createElement('li'); li.innerHTML=`<span>${html(labelFn(key))}</span><strong>${fmt.format(value)}</strong>`; node.appendChild(li); }); }
 
   function renderChart(rows) {
     const canvas = $('analytics-trend-chart'); if (!canvas || !window.Chart) return;
@@ -99,14 +99,14 @@
     setText('metric-duration', avgPageTime !== null ? `${Math.round(avgPageTime)}ث` : '—');
     setText('metric-scroll', avgScroll !== null ? pct(avgScroll) : '—');
     setText('metric-conversion', observedIds.size ? pct(whatsappSessions.size / observedIds.size * 100) : '—');
-    setText('analytics-record-count', `${fmt.format(selectedRows.length)} حدث محمّل بالكامل`);
+    setText('analytics-record-count', `${fmt.format(selectedRows.length)} حدث`);
     setText('funnel-sessions', stageText(observedIds));
     setText('funnel-package', stageText(stageSessions('package_view')));
     setText('funnel-details', stageText(stageSessions('package_details_click')));
     setText('funnel-whatsapp', stageText(whatsappSessions));
-    setText('analytics-quality-summary', includeTests
-      ? `يشمل ${fmt.format(testSessionIds.size)} جلسة اختبار.`
-      : `جلسات الاختبار المستبعدة: ${fmt.format(testSessionIds.size)}.`);
+    setText('analytics-quality-summary', testSessionIds.size
+      ? (includeTests ? `يشمل ${fmt.format(testSessionIds.size)} اختبار` : `استُبعد ${fmt.format(testSessionIds.size)} اختبار`)
+      : '');
 
     const countryBySession = new Map();
     sessionList.forEach((session) => {
