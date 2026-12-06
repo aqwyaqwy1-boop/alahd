@@ -181,15 +181,22 @@
             pointer-events: none; overflow: visible;
         }
         .about-photo-ring path {
-            fill: none; stroke: #FFB300; stroke-width: 7; stroke-linecap: round;
+            fill: none;
+            stroke: #F5A623;
+            stroke-width: 2.5;
+            stroke-linecap: round;
             stroke-linejoin: round;
-            opacity: 1;
-            filter: drop-shadow(0 0 3px #F5A623) drop-shadow(0 0 10px rgba(245, 166, 35, .72));
-            animation: pulse-about-ring 3.2s ease-in-out infinite;
+            animation: pulse-about-ring 4s ease-in-out infinite;
         }
         @keyframes pulse-about-ring {
-            0%, 100% { opacity: .82; filter: drop-shadow(0 0 2px #F5A623) drop-shadow(0 0 6px rgba(245, 166, 35, .48)); }
-            50% { opacity: 1; filter: drop-shadow(0 0 4px #F5A623) drop-shadow(0 0 13px rgba(245, 166, 35, .8)); }
+            0%, 100% {
+                opacity: 0.5;
+                filter: drop-shadow(0 0 3px #F5A623) drop-shadow(0 0 8px rgba(245,166,35,0.3));
+            }
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 6px #F5A623) drop-shadow(0 0 16px rgba(245,166,35,0.65));
+            }
         }
         .about-photo-shell img {
             display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; border-radius: 30px;
@@ -453,7 +460,7 @@
                     <figure class="about-photo-shell">
                         <img src="assets/about-founders.jpg" alt="محمود أشرف وإيهاب علي في رحاب المسجد الحرام" loading="lazy" decoding="async" width="1536" height="2048">
                         <svg class="about-photo-ring" viewBox="0 0 640 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                            <path d="M 24 458 C 20 350, 22 175, 82 88 C 138 7, 267 13, 355 20 C 468 5, 580 35, 614 126 C 637 188, 626 326, 614 458" />
+                            <path pathLength="1120" d="M 36 10 H 604 Q 630 10 630 36 V 484 Q 630 510 604 510 H 36 Q 10 510 10 484 V 36 Q 10 10 36 10 Z" />
                         </svg>
                         <figcaption class="about-photo-caption">من رحاب المسجد الحرام — بداية حكاية العهد للسياحة</figcaption>
                     </figure>
