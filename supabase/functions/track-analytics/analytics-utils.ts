@@ -5,7 +5,7 @@ export type Country = {
 
 export type IpResult = {
   ip: string | null;
-  source: "cf-connecting-ip" | "x-forwarded-for" | "x-real-ip" | null;
+  source: "cf-connecting-ip" | null;
 };
 
 export function resolvePublishableKeys(
@@ -97,21 +97,11 @@ export function isPublicIp(ip: string): boolean {
 }
 
 export function clientIp(headers: Headers): IpResult {
+  // Supabase's hosted gateway is behind Cloudflare. Trust only the gateway-overwritten
+  // cf-connecting-ip header; X-Forwarded-For may contain client-supplied spoofed entries.
   const cloudflareIp = normalizeIp(headers.get("cf-connecting-ip") ?? "");
   if (cloudflareIp && isPublicIp(cloudflareIp)) {
     return { ip: cloudflareIp, source: "cf-connecting-ip" };
-  }
-
-  const forwarded = headers.get("x-forwarded-for") ?? "";
-  const firstForwarded = forwarded.split(",", 1)[0] ?? "";
-  const forwardedIp = normalizeIp(firstForwarded);
-  if (forwardedIp && isPublicIp(forwardedIp)) {
-    return { ip: forwardedIp, source: "x-forwarded-for" };
-  }
-
-  const realIp = normalizeIp(headers.get("x-real-ip") ?? "");
-  if (realIp && isPublicIp(realIp)) {
-    return { ip: realIp, source: "x-real-ip" };
   }
   return { ip: null, source: null };
 }
