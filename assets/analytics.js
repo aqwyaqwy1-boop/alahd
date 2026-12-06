@@ -7,7 +7,7 @@
 (() => {
   const client = window.umrahSupabase;
   const GA_ID = String(window.ALAHD_GA_MEASUREMENT_ID || '').trim();
-  const SESSION_KEY = 'alahd_analytics_session_v1';
+  const SESSION_KEY = 'alahd_analytics_session_v2';
   const SESSION_TIMEOUT = 30 * 60 * 1000;
   const startedAt = Date.now();
   let maxScroll = 0;
