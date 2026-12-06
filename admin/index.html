@@ -63,6 +63,34 @@
     .country-list li{margin:0!important}
     @media(max-width:900px){.analytics-panel .test-control{flex:1;justify-content:center}.country-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.country-heading{flex-direction:column}.country-coverage-pill{align-self:flex-start}.country-stats{grid-template-columns:1fr}.country-list{grid-template-columns:1fr}.analytics-panel .test-control{width:100%;justify-content:flex-start}}
+  /* Readability pass: larger Arabic type, clearer hierarchy, and comfortable touch targets. */
+  <style id="alahd-readability-pass">
+    :root{--admin-base-size:16px}
+    body{font-size:var(--admin-base-size);line-height:1.65}
+    .top{min-height:72px}
+    .brand{font-size:19px}
+    .top a,.top .btn{font-size:15px}
+    .wrap{padding-left:32px;padding-right:32px}
+    .sidebar-nav button{font-size:15px;min-height:48px}
+    .sidebar-foot{font-size:13px}
+    .toolbar h1{font-size:36px;line-height:1.25}
+    .toolbar .muted,.analytics-panel .analytics-head .muted{font-size:15px}
+    .analytics-panel .analytics-status,.analytics-quality-summary{font-size:13px}
+    .analytics-panel .analytics-kpi{min-height:108px;padding:16px}
+    .analytics-panel .analytics-kpi small{font-size:14px}
+    .analytics-panel .analytics-kpi strong{font-size:29px}
+    .analytics-panel .analytics-card h3{font-size:17px}
+    .analytics-panel .ops-caption{font-size:13px}
+    .session-log th{font-size:13px;padding:14px}
+    .session-log td{font-size:14px;padding:15px 14px}
+    .session-log td small{font-size:12px}
+    .analytics-list li{font-size:14px;padding:10px}
+    .btn{font-size:15px;min-height:44px}
+    .field label{font-size:15px}
+    .field input,.field textarea,.field select{font-size:16px;min-height:46px}
+    .notice{font-size:15px}
+    @media(max-width:900px){.wrap{padding-left:18px;padding-right:18px}.toolbar h1{font-size:31px}}
+    @media(max-width:560px){body{font-size:15px}.wrap{padding-left:12px;padding-right:12px}.brand{font-size:16px}.toolbar h1{font-size:28px}.analytics-panel .analytics-kpi strong{font-size:25px}.session-log td{padding:13px 12px}}
   </style>
 </head>
 <body>
@@ -180,7 +208,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../assets/supabase-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="../assets/admin-analytics.js?v=863a733"></script>
+  <script src="../assets/admin-analytics.js?v=864a734"></script>
   <script>
     (() => {
       const client = window.umrahSupabase;
