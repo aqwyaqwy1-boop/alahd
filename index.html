@@ -179,6 +179,20 @@
             background: linear-gradient(180deg, rgba(10, 10, 10, 0) 54%, rgba(10, 10, 10, .74) 100%);
             pointer-events: none;
         }
+        .about-photo-ring {
+            position: absolute; inset: 8px; z-index: 4; width: calc(100% - 16px); height: calc(100% - 16px);
+            pointer-events: none; overflow: visible;
+        }
+        .about-photo-ring path {
+            fill: none; stroke: #F5A623; stroke-width: 4.5; stroke-linecap: round;
+            stroke-linejoin: round; stroke-dasharray: 1240; stroke-dashoffset: 1240;
+            opacity: .95; filter: drop-shadow(0 4px 5px rgba(245, 166, 35, .18));
+            animation: draw-about-ring 7s ease-in-out infinite alternate;
+        }
+        @keyframes draw-about-ring {
+            0% { stroke-dashoffset: 1240; transform: rotate(-1deg) scale(.985); transform-origin: 50% 50%; }
+            55%, 100% { stroke-dashoffset: 0; transform: rotate(1deg) scale(1); transform-origin: 50% 50%; }
+        }
         .about-photo-shell img {
             display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
             transition: transform .75s cubic-bezier(.2,.7,.2,1);
@@ -211,9 +225,12 @@
             .about-photo-shell::before { inset: 9px; border-radius: 17px; }
             .about-photo-caption { gap: 9px; padding: 18px 18px 17px; }
             .about-photo-caption::before { flex-basis: 20px; }
+            .about-photo-ring { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+            .about-photo-ring path { stroke-width: 3.5; }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-media-stage .phone-mockup [data-hero-media], .about-photo-shell img { transition: none; }
+            .about-photo-ring path { animation: none; stroke-dashoffset: 0; }
         }
 
         /* تنسيق الأسئلة الشائعة */
@@ -437,6 +454,9 @@
                 <div data-aos="fade-left" data-aos-duration="750">
                     <figure class="about-photo-shell">
                         <img src="assets/about-founders.jpg" alt="محمود أشرف وإيهاب علي في رحاب المسجد الحرام" loading="lazy" decoding="async" width="1536" height="2048">
+                        <svg class="about-photo-ring" viewBox="0 0 640 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <path d="M 42 456 C 28 240, 125 55, 315 42 C 505 28, 615 214, 597 454 C 616 682, 512 856, 324 866 C 132 882, 27 684, 42 456 Z" />
+                        </svg>
                         <figcaption class="about-photo-caption">من رحاب المسجد الحرام — بداية حكاية العهد للسياحة</figcaption>
                     </figure>
                 </div>
