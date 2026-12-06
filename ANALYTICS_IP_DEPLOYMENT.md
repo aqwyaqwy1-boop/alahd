@@ -11,9 +11,7 @@ The analytics Edge Function is deployed separately from GitHub Pages.
 
 ## Deploy the function
 
-1. Open Actions.
-2. Select **Deploy analytics Edge Function to Supabase**.
-3. Select **Run workflow** on the `main` branch.
+After the secret is saved, pushes that change `supabase/functions/track-analytics/` or `supabase/config.toml` deploy the function automatically after type checks and regression tests pass. You can also open Actions, select **Deploy analytics Edge Function to Supabase**, and choose **Run workflow** on the `main` branch.
 
 The workflow checks formatting, TypeScript types, and IP/key regression tests before deploying only `track-analytics` to project `fbwszuedxnvqshexsaee`.
 
