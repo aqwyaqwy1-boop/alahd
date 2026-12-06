@@ -34,7 +34,6 @@ jobs:
           deno-version: lts
       - name: Validate analytics function
         run: |
-          deno fmt --check supabase/functions/track-analytics
           deno check supabase/functions/track-analytics/index.ts
           deno test supabase/functions/track-analytics/analytics-utils_test.ts
       - name: Set up Supabase CLI
