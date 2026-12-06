@@ -330,7 +330,13 @@
         backdrop-filter: blur(16px);
     }
     #mobile-menu { background: rgba(17,17,17,.98) !important; }
-    header img[alt="شعار العهد للسياحة"] { background: #FCFAF6; border-radius: 12px; padding: 2px 8px; }
+    img[alt="شعار العهد للسياحة"] {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        filter: brightness(0) invert(1);
+    }
     #mobile-menu > div { border-color: var(--alahd-border) !important; color: var(--alahd-text) !important; }
     #mobile-menu a { color: #E8E2D8 !important; }
     #mobile-menu a:hover { background: #242424 !important; color: var(--alahd-gold) !important; }
