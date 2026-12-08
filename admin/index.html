@@ -92,6 +92,28 @@
     @media(max-width:900px){.wrap{padding-left:18px;padding-right:18px}.toolbar h1{font-size:31px}}
     @media(max-width:560px){body{font-size:15px}.wrap{padding-left:12px;padding-right:12px}.brand{font-size:16px}.toolbar h1{font-size:28px}.analytics-panel .analytics-kpi strong{font-size:25px}.session-log td{padding:13px 12px}}
   </style>
+
+  <style id="alahd-leads-admin-style">
+    .leads-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    .leads-summary>div{padding:15px;border:1px solid #3b3b37;border-radius:11px;background:#20201e}
+    .leads-summary small{display:block;color:#aaa399;margin-bottom:5px;font-size:13px}
+    .leads-summary strong{font-size:26px;color:#f5c36f}
+    .leads-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+    .leads-controls input{flex:1;min-width:220px;min-height:44px;padding:10px 13px;border:1px solid #41413c;border-radius:9px;background:#151514;color:#f0ebe2;font:inherit}
+    .leads-controls input:focus{outline:2px solid #f5a623;outline-offset:1px}
+    .leads-table-wrap{overflow:auto;border:1px solid #383834;border-radius:10px}
+    .leads-table{width:100%;min-width:720px;border-collapse:collapse}
+    .leads-table th{padding:13px;text-align:right;background:#252523;color:#c1b9ae;font-size:13px;white-space:nowrap}
+    .leads-table td{padding:13px;border-top:1px solid #30302d;color:#eee8de;font-size:14px;vertical-align:middle}
+    .leads-table a{color:#f5c36f;text-decoration:none;font-weight:800}
+    .leads-table a:hover{text-decoration:underline}
+    .leads-table .leads-empty{text-align:center;color:#aaa399;padding:28px}
+    .lead-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .lead-campaign{color:#aaa399;font-size:12px}
+    @media(max-width:900px){.sidebar-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:560px){.sidebar-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.sidebar-nav button{font-size:10px}.leads-controls input{min-width:100%}.leads-controls button{flex:1}}
+  </style>
+
 </head>
 <body>
   <header class="top">
@@ -121,6 +143,7 @@
             <button type="button" class="active" data-view-link="analytics"><i class="fa-solid fa-chart-line"></i><span>المتابعة</span></button>
             <button type="button" data-view-link="programs"><i class="fa-solid fa-kaaba"></i><span>برامج العمرة</span></button>
             <button type="button" data-view-link="media"><i class="fa-solid fa-images"></i><span>الواجهة والوسائط</span></button>
+            <button type="button" data-view-link="leads"><i class="fa-solid fa-address-book"></i><span>طلبات العملاء</span></button>
           </nav>
           <div class="sidebar-foot"><strong>العهد للسياحة</strong>نظام متابعة داخلي</div>
         </aside>
@@ -225,6 +248,29 @@
   </div>
   <p class="analytics-note">الدولة تقديرية. لا تُعرض بيانات IP غير المحفوظة وقت الزيارة.</p>
 </section>
+
+      <section class="panel admin-view" data-view-panel="leads" aria-labelledby="leads-title">
+        <div class="form-head">
+          <div><h2 id="leads-title">طلبات العملاء</h2><p class="muted">الأسماء وأرقام الهواتف التي وصلت من صفحة استفسار العمرة</p></div>
+          <span class="eyebrow">بيانات خاصة بالمسؤول</span>
+        </div>
+        <div class="leads-summary">
+          <div><small>إجمالي الطلبات</small><strong id="leads-total">—</strong></div>
+          <div><small>المعروض هنا</small><strong id="leads-shown">—</strong></div>
+        </div>
+        <div class="leads-controls">
+          <input id="leads-search" type="search" placeholder="ابحث بالاسم أو رقم الهاتف أو الحملة" aria-label="البحث في طلبات العملاء">
+          <button id="refresh-leads" class="btn outline" type="button"><i class="fa-solid fa-rotate"></i> تحديث</button>
+          <button id="export-leads" class="btn gold" type="button"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button>
+        </div>
+        <div class="leads-table-wrap">
+          <table class="leads-table">
+            <thead><tr><th>الاسم</th><th>رقم الهاتف</th><th>تاريخ الطلب</th><th>الحملة</th><th>التواصل</th></tr></thead>
+            <tbody id="leads-list"><tr><td colspan="5" class="leads-empty">اضغط «تحديث» لعرض الطلبات</td></tr></tbody>
+          </table>
+        </div>
+        <p id="leads-status" class="footnote" role="status" aria-live="polite">تظهر أحدث الطلبات أولًا، بحد أقصى 500 طلب في كل تحميل.</p>
+      </section>
       <section class="panel admin-view" data-view-panel="media" style="margin-bottom:20px" aria-labelledby="hero-media-title">
         <div class="form-head"><div><h2 id="hero-media-title">صور وفيديوهات واجهة البداية</h2><p class="muted">غيّر الوسائط الثلاث بجانب عنوان «عمرة تريح القلب وتنير الروح».</p></div><span class="eyebrow">الموقع يحدّثها للزوار</span></div>
         <div class="hero-grid">
@@ -291,7 +337,9 @@
       let originalSlug = null;
       let programs = [];
       const heroDefaults = { right: ['assets/medina.webp', 'المدينة المنورة'], center: ['assets/kaaba.webp', 'الكعبة المشرفة'], left: ['assets/pilgrims.webp', 'معتمرون في الحرم'] };
-      const viewMeta = { analytics: ['نظرة عامة', 'تحليلات الموقع', false], programs: ['إدارة البرامج', 'إدارة برامج العمرة', true], media: ['الواجهة والوسائط', 'محتوى الواجهة', false] };
+      let leadRows = [];
+      let leadTotalCount = 0;
+      const viewMeta = { analytics: ['نظرة عامة', 'تحليلات الموقع', false], programs: ['إدارة البرامج', 'إدارة برامج العمرة', true], media: ['الواجهة والوسائط', 'محتوى الواجهة', false], leads: ['طلبات العملاء', 'طلبات الاستفسار عن العمرة', false] };
       function setAdminView(view) {
         if (!viewMeta[view]) view = 'analytics';
         document.querySelectorAll('[data-view-panel]').forEach((panel) => panel.classList.toggle('is-active', panel.dataset.viewPanel === view));
@@ -299,6 +347,9 @@
         const meta = viewMeta[view];
         $('#page-kicker').textContent = meta[0]; $('#page-title').textContent = meta[1]; $('#new-program').hidden = !meta[2];
         try { localStorage.setItem('alahd_admin_view', view); } catch (_) {}
+        if (view === 'leads' && client && appPanel.style.display === 'block') {
+          loadLeads().catch((error) => { $('#leads-status').textContent = 'تعذر تحميل الطلبات: ' + (error.message || 'خطأ غير معروف'); });
+        }
       }
       document.querySelectorAll('[data-view-link]').forEach((button) => button.addEventListener('click', () => setAdminView(button.dataset.viewLink)));
       try { setAdminView(localStorage.getItem('alahd_admin_view') || 'analytics'); } catch (_) { setAdminView('analytics'); }
@@ -429,6 +480,71 @@
         finally { busy(button, false); }
       }
 
+
+      function filteredLeads() {
+        const query = ($('#leads-search').value || '').trim().toLocaleLowerCase();
+        if (!query) return leadRows;
+        return leadRows.filter((row) => [row.name, row.phone, row.utm_source, row.utm_medium, row.utm_campaign, row.utm_content]
+          .some((value) => String(value || '').toLocaleLowerCase().includes(query)));
+      }
+      function renderLeads() {
+        const tbody = $('#leads-list');
+        const rows = filteredLeads();
+        tbody.replaceChildren();
+        $('#leads-total').textContent = new Intl.NumberFormat('ar-EG').format(leadTotalCount);
+        $('#leads-shown').textContent = new Intl.NumberFormat('ar-EG').format(rows.length);
+        if (!rows.length) {
+          const tr = document.createElement('tr'), td = document.createElement('td');
+          td.colSpan = 5; td.className = 'leads-empty';
+          td.textContent = leadRows.length ? 'لا توجد نتائج مطابقة للبحث.' : 'لا توجد طلبات محفوظة حتى الآن.';
+          tr.append(td); tbody.append(tr); return;
+        }
+        for (const row of rows) {
+          const tr = document.createElement('tr');
+          const name = document.createElement('td'); name.textContent = row.name || '—';
+          const phone = document.createElement('td');
+          const phoneLink = document.createElement('a'); phoneLink.href = 'tel:' + row.phone; phoneLink.textContent = row.phone || '—';
+          phone.append(phoneLink);
+          const date = document.createElement('td');
+          const parsedDate = row.created_at ? new Date(row.created_at) : null;
+          date.textContent = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toLocaleString('ar-EG') : '—';
+          const campaign = document.createElement('td'); campaign.className = 'lead-campaign';
+          campaign.textContent = [row.utm_source, row.utm_medium, row.utm_campaign, row.utm_content].filter(Boolean).join(' / ') || row.source || 'زيارة مباشرة';
+          const actions = document.createElement('td'); actions.className = 'lead-actions';
+          const call = document.createElement('a'); call.href = 'tel:' + row.phone; call.textContent = 'اتصال';
+          const whatsapp = document.createElement('a'); whatsapp.href = 'https://wa.me/' + String(row.phone || '').replace(/\D/g, '');
+          whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer'; whatsapp.textContent = 'واتساب';
+          actions.append(call, whatsapp); tr.append(name, phone, date, campaign, actions); tbody.append(tr);
+        }
+      }
+      async function loadLeads() {
+        $('#leads-status').textContent = 'جارٍ تحميل الطلبات…';
+        const { data, error, count } = await client.from('umrah_leads')
+          .select('id,name,phone,source,utm_source,utm_medium,utm_campaign,utm_content,created_at', { count: 'exact' })
+          .order('created_at', { ascending: false }).limit(500);
+        if (error) throw error;
+        leadRows = data || []; leadTotalCount = Number.isFinite(count) ? count : leadRows.length;
+        renderLeads();
+        $('#leads-status').textContent = leadTotalCount > 500
+          ? 'تم تحميل أحدث 500 طلب من أصل ' + leadTotalCount + ' طلب.'
+          : 'تم تحديث قائمة الطلبات بنجاح.';
+      }
+      function exportLeadsCsv() {
+        const rows = filteredLeads();
+        const columns = [
+          ['الاسم', 'name'], ['رقم الهاتف', 'phone'], ['تاريخ الطلب', 'created_at'],
+          ['المصدر', 'source'], ['مصدر الحملة', 'utm_source'], ['نوع الحملة', 'utm_medium'],
+          ['اسم الحملة', 'utm_campaign'], ['محتوى الحملة', 'utm_content']
+        ];
+        const escape = (value) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+        const csv = '\uFEFF' + [columns.map(([label]) => escape(label)).join(','),
+          ...rows.map((row) => columns.map(([, key]) => escape(row[key])).join(','))].join('\r\n');
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        const link = document.createElement('a'); link.href = url;
+        link.download = 'alahd-umrah-leads.csv'; document.body.append(link); link.click(); link.remove();
+        URL.revokeObjectURL(url);
+      }
+
       async function showAdmin(user) {
         const { data, error } = await client.rpc('is_site_admin');
         if (error || data !== true) {
@@ -439,8 +555,13 @@
         loginPanel.hidden = true; appPanel.style.display = 'block'; $('#signout').hidden = false;
         $('#signed-in-as').textContent = `تم تسجيل الدخول: ${user.email || ''}`;
         window.initAnalyticsDashboard?.(client);
-        try { await Promise.all([loadPrograms(), loadHeroMedia()]); resetForm(); }
-        catch (error) { message(appMessage, `تعذر تحميل بيانات الإدارة: ${error.message || 'خطأ غير معروف'}`, 'error'); }
+        try {
+          await Promise.all([loadPrograms(), loadHeroMedia()]);
+          resetForm();
+          let rememberedView = 'analytics';
+          try { rememberedView = localStorage.getItem('alahd_admin_view') || 'analytics'; } catch (_) {}
+          if (rememberedView === 'leads') await loadLeads();
+        } catch (error) { message(appMessage, `تعذر تحميل بيانات الإدارة: ${error.message || 'خطأ غير معروف'}`, 'error'); }
       }
       function formData() {
         const row = {};
@@ -479,6 +600,13 @@
         else message(loginMessage, 'أُرسل رابط دخول مؤقت إلى بريدك إذا كان مسجلًا كمستخدم مسؤول. افتحه من نفس المتصفح.', 'success');
       });
       $('#save-hero-media').addEventListener('click', saveHeroMedia);
+      $('#leads-search').addEventListener('input', renderLeads);
+      $('#refresh-leads').addEventListener('click', async () => {
+        const button = $('#refresh-leads'); busy(button, true, 'جارٍ التحديث…');
+        try { await loadLeads(); } catch (error) { $('#leads-status').textContent = 'تعذر تحميل الطلبات: ' + (error.message || 'خطأ غير معروف'); }
+        finally { busy(button, false); }
+      });
+      $('#export-leads').addEventListener('click', exportLeadsCsv);
       document.querySelectorAll('[data-hero-card]').forEach((card) => {
         card.querySelector('[data-media-type]').addEventListener('change', (event) => {
           card.querySelector('[data-image-picker]').hidden = event.target.value !== 'image';
