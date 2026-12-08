@@ -2,3 +2,6 @@ project_id = "fbwszuedxnvqshexsaee"
 
 [functions.track-analytics]
 verify_jwt = false
+
+[functions.submit-umrah-lead]
+verify_jwt = false
