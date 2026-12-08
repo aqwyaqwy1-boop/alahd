@@ -1,59 +1,473 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171a18">
-<meta name="description" content="اطلب تفاصيل برامج العمرة من العهد للسياحة. اترك اسمك ورقم هاتفك وسنتواصل معك.">
-<title>اطلب تفاصيل العمرة | العهد للسياحة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--gold:#e7b84f;--ink:#171a18;--muted:#a8aaa5}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#fff;font-family:Cairo,Arial,sans-serif;min-height:100vh;overflow-x:hidden}.page{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;max-width:1180px;margin:auto;padding:26px;gap:42px;align-items:center}.visual{position:relative;min-height:640px;border-radius:30px;overflow:hidden;background:#262b27 url('assets/kaaba.webp') center/cover no-repeat;box-shadow:0 25px 80px #0007}.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101310 2%,#101310a8 44%,#10131012 100%)}.visual-copy{position:absolute;z-index:1;bottom:42px;right:38px;left:38px}.visual-copy span{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.4px}.visual-copy h1{font-size:clamp(28px,4vw,46px);line-height:1.5;margin:12px 0}.visual-copy p{color:#e1e2dd;line-height:2;margin:0;max-width:520px}.content{max-width:470px;width:100%;margin:auto}.brand{display:flex;align-items:center;gap:14px;margin-bottom:44px}.brand img{width:132px;height:56px;object-fit:contain}.brand small{color:#b9b8ae;font-size:12px}.eyebrow{color:var(--gold);font-weight:800;font-size:13px}.content h2{font-size:32px;line-height:1.5;margin:10px 0}.intro{color:var(--muted);font-size:14px;line-height:2;margin:0 0 28px}.form-card{background:#ffffff0b;border:1px solid #ffffff19;border-radius:24px;padding:26px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0003}.field{margin-bottom:17px}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 8px;color:#e8e8e2}.field input{width:100%;height:54px;border-radius:13px;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;padding:0 15px;font:inherit;outline:none;transition:.2s}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7b84f20}.field input::placeholder{color:#888e87}.submit{border:0;width:100%;height:56px;border-radius:14px;background:var(--gold);color:#191a17;font:800 15px Cairo;cursor:pointer;transition:transform .2s,filter .2s}.submit:hover{filter:brightness(1.06);transform:translateY(-2px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}.status{min-height:26px;margin:12px 0 0;text-align:center;font-size:13px;color:#ffb7a9}.status.success{color:#9fe0b5}.privacy{color:#888f88;font-size:11px;text-align:center;line-height:1.9;margin:14px 0 0}.foot{color:#727970;font-size:11px;text-align:center;margin-top:25px}.anti{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media(max-width:800px){.page{display:flex;flex-direction:column;padding:14px;gap:22px;align-items:stretch}.visual{min-height:260px;border-radius:22px;background-position:center 42%}.visual-copy{right:22px;left:22px;bottom:20px}.visual-copy h1{font-size:25px;margin:6px 0}.visual-copy p{font-size:12px}.content{max-width:520px;padding:12px 5px 20px}.brand{margin-bottom:24px}.content h2{font-size:27px}.form-card{padding:21px}.foot{margin-top:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FCFAF6">
+  <meta name="description" content="استفسر عن برامج العمرة المتاحة من العهد للسياحة في البحيرة.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="استفسر عن العمرة | العهد للسياحة">
+  <meta property="og:description" content="اكتب اسمك ورقم موبايلك، وفريق العهد يوضح لك تفاصيل برامج العمرة المتاحة.">
+  <title>العهد للسياحة | استفسار العمرة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      /* ألوان الهوية الأصلية لموقع العهد */
+      --brand-paper: #FCFAF6;
+      --brand-dark: #111111;
+      --brand-gold: #F5A623;
+      --brand-muted: #68645d;
+      --brand-line: #e9e2d7;
+      --brand-white: #ffffff;
+      --font: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--brand-paper);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      padding: max(22px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      position: relative;
+      isolation: isolate;
+      background: var(--brand-paper);
+      color: var(--brand-dark);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* خط ذهبي رفيع من لغة الهوية، دون زخارف أو صور إضافية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--brand-gold);
+      transform: scaleX(0);
+      transform-origin: right center;
+      animation: brand-line-in 650ms cubic-bezier(.2,.75,.25,1) 120ms forwards;
+      z-index: 2;
+    }
+
+    .page {
+      width: min(100%, 420px);
+      margin: auto;
+      text-align: center;
+      animation: page-in 520ms cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(178px, 48vw);
+      height: auto;
+      max-height: 96px;
+      object-fit: contain;
+      margin: 0 auto 27px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      /* يزيل أي مساحة بيضاء مصمتة حول الشعار إن كانت موجودة في ملف الصورة */
+      mix-blend-mode: multiply;
+      animation: logo-in 650ms cubic-bezier(.2,.7,.2,1) 80ms both;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #716b60;
+      font-size: 12px;
+      line-height: 1.7;
+      font-weight: 700;
+      letter-spacing: .1px;
+      opacity: 0;
+      animation: text-in 450ms ease-out 180ms forwards;
+    }
+
+    h1 {
+      max-width: 400px;
+      margin: 0 auto;
+      color: var(--brand-dark);
+      font-size: clamp(27px, 7.2vw, 36px);
+      line-height: 1.48;
+      letter-spacing: -.55px;
+      font-weight: 800;
+      opacity: 0;
+      animation: text-in 480ms ease-out 240ms forwards;
+    }
+
+    .highlight {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+      white-space: nowrap;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -2%;
+      bottom: 8%;
+      width: 104%;
+      height: 27%;
+      border-radius: 3px;
+      background: var(--brand-gold);
+      opacity: .82;
+      transform: scaleX(0) rotate(-1deg);
+      transform-origin: right center;
+      animation: underline-in 560ms cubic-bezier(.2,.7,.2,1) 580ms forwards;
+    }
+
+    .intro {
+      max-width: 350px;
+      margin: 13px auto 25px;
+      color: var(--brand-muted);
+      font-size: 15px;
+      line-height: 1.95;
+      font-weight: 500;
+      opacity: 0;
+      animation: text-in 480ms ease-out 330ms forwards;
+    }
+
+    form {
+      width: 100%;
+      text-align: right;
+      opacity: 0;
+      animation: text-in 500ms ease-out 390ms forwards;
+    }
+
+    .field { margin-top: 14px; }
+
+    label {
+      display: block;
+      margin: 0 3px 7px;
+      color: #35332f;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      height: 58px;
+      padding: 0 16px;
+      border: 1px solid var(--brand-line);
+      border-radius: 10px;
+      outline: none;
+      background: var(--brand-white);
+      color: var(--brand-dark);
+      font: 500 16px var(--font);
+      text-align: right;
+      box-shadow: 0 2px 8px rgba(17,17,17,.025);
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder { color: #a29b90; font-weight: 400; }
+
+    input:hover { border-color: #d9c9ad; }
+
+    input:focus {
+      border-color: var(--brand-gold);
+      background: #fffefa;
+      box-shadow: 0 0 0 3px rgba(245,166,35,.16), 0 3px 12px rgba(17,17,17,.035);
+    }
+
+    #customer-phone {
+      direction: ltr;
+      text-align: right;
+      letter-spacing: .25px;
+    }
+
+    button {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-height: 59px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 21px;
+      padding: 12px 18px;
+      overflow: hidden;
+      border: 1px solid var(--brand-dark);
+      border-radius: 10px;
+      background: var(--brand-dark);
+      color: #fff;
+      font: 700 16px var(--font);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.11) 50%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 550ms ease;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:hover:not(:disabled) {
+        background: var(--brand-gold);
+        border-color: var(--brand-gold);
+        color: var(--brand-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(245,166,35,.2);
+      }
+      button:hover:not(:disabled)::after { transform: translateX(120%); }
+    }
+
+    button:active:not(:disabled) { transform: translateY(0) scale(.99); }
+    button:focus-visible { outline: 3px solid rgba(245,166,35,.45); outline-offset: 3px; }
+    button:disabled { opacity: .72; cursor: wait; }
+
+    .button-arrow {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      transition: transform 180ms ease;
+    }
+    button:hover .button-arrow { transform: translateX(-3px); }
+
+    .status {
+      min-height: 25px;
+      margin: 10px 3px 0;
+      color: #a13d31;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+    .status.success { color: #287348; }
+
+    .button-spinner {
+      display: none;
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+    }
+    button.is-loading .button-spinner { display: inline-block; }
+    button.is-loading .button-arrow { display: none; }
+
+    .location {
+      margin: 15px 0 0;
+      color: #938b7e;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 500;
+      opacity: 0;
+      animation: text-in 450ms ease-out 520ms forwards;
+    }
+
+    @keyframes page-in {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes logo-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes text-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes brand-line-in { to { transform: scaleX(1); } }
+    @keyframes underline-in { to { transform: scaleX(1) rotate(-1deg); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-height: 720px) {
+      body { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+      .brand-logo { width: 150px; margin-bottom: 17px; }
+      .intro { margin-top: 9px; margin-bottom: 17px; }
+      .field { margin-top: 11px; }
+      input { height: 54px; }
+      button { min-height: 55px; margin-top: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      body { padding-inline: 16px; }
+      .brand-logo { width: 150px; margin-bottom: 20px; }
+      h1 { font-size: 27px; }
+      .intro { font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      body::before, .highlight::after { transform: none; }
+      .page, .brand-logo, .eyebrow, h1, .intro, form, .location { opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-<main class="page">
-<section class="visual" aria-label="رحلة العمرة">
-<div class="visual-copy"><span>العهد للسياحة</span><h1>رحلتك للعمرة تبدأ بخطوة بسيطة</h1><p>سيب بياناتك، وفريق العهد هيتواصل معاك ليوضح لك تفاصيل البرامج والإجابة عن استفساراتك قبل ما تقرر.</p></div>
-</section>
-<section class="content">
-<div class="brand"><img src="assets/alahd-logo.webp?v=3" alt="شعار العهد للسياحة"><small>رحلة واضحة تبدأ بالثقة</small></div>
-<span class="eyebrow">خلّينا نتواصل</span>
-<h2>اطلب تفاصيل العمرة</h2>
-<p class="intro">اكتب اسمك ورقم موبايلك فقط، وهنرجع نتواصل معاك في أقرب وقت.</p>
-<form class="form-card" id="lead-form" novalidate>
-<div class="field"><label for="customer-name">الاسم</label><input id="customer-name" name="name" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" maxlength="70" required></div>
-<div class="field"><label for="customer-phone">رقم الموبايل</label><input id="customer-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" maxlength="24" required></div>
-<div class="anti" aria-hidden="true"><label for="company-website">اترك هذا الحقل فارغًا</label><input id="company-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<button class="submit" id="submit-button" type="submit">إرسال الطلب</button>
-<p class="status" id="form-status" role="status" aria-live="polite"></p>
-<p class="privacy">بياناتك هتُستخدم للتواصل معاك بخصوص استفسارك فقط، ومش هتظهر للزوار.</p>
-</form>
-<p class="foot">العهد للسياحة · البحيرة</p>
-</section>
-</main>
-<script>
-(()=>{'use strict';
-const API='https://fbwszuedxnvqshexsaee.supabase.co/functions/v1/submit-umrah-lead';
-const KEY='sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_';
-const form=document.getElementById('lead-form'),nameEl=document.getElementById('customer-name'),phoneEl=document.getElementById('customer-phone'),status=document.getElementById('form-status'),button=document.getElementById('submit-button'),original=button.textContent;
-const english=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-const phone=s=>{let d=english(s).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^01[0125]\d{8}$/.test(d))d='20'+d.slice(1);return /^\d{10,15}$/.test(d)&&!d.startsWith('0')?'+'+d:''};
-const campaign=()=>{const p=new URLSearchParams(location.search),v=k=>p.get(k)?.trim().slice(0,160)||null;return{source:'umrah_inquiry_page',utm_source:v('utm_source'),utm_medium:v('utm_medium'),utm_campaign:v('utm_campaign'),utm_content:v('utm_content')}};
-form.addEventListener('submit',async e=>{e.preventDefault();status.className='status';status.textContent='';
-const name=nameEl.value.trim().replace(/\s+/g,' '),normalized=phone(phoneEl.value);
-if(name.length<2){status.textContent='اكتب اسمك بشكل صحيح.';nameEl.focus();return}
-if(!normalized){status.textContent='راجع رقم الموبايل من فضلك.';phoneEl.focus();return}
-button.disabled=true;button.textContent='جاري إرسال الطلب…';
-try{const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','apikey':KEY},body:JSON.stringify({name,phone:normalized,website:document.getElementById('company-website').value,...campaign()})});
-const result=await response.json().catch(()=>null);if(!response.ok||!result?.ok)throw Error('submit_failed');
-status.className='status success';status.textContent='وصل طلبك بنجاح. هنتواصل معاك قريبًا.';form.reset();
-}catch{status.textContent='ماقدرناش نبعت طلبك دلوقتي. حاول مرة تانية بعد قليل.'}
-finally{button.disabled=false;button.textContent=original}
-});
-})();
-</script>
+  <main class="page">
+    <img
+      class="brand-logo"
+      src="https://aqwyaqwy1-boop.github.io/alahd/assets/alahd-logo.webp?v=3"
+      alt="شعار العهد للسياحة"
+      width="760"
+      height="405"
+      fetchpriority="high"
+      decoding="async"
+    >
+
+    <h1>بتفكر في العمرة؟<br><span class="highlight">اعرف التفاصيل قبل ما تقرر.</span></h1>
+    <p class="intro">اكتب اسمك ورقمك، وفريق العهد يوضح لك برامج العمرة المتاحة وتفاصيلها.</p>
+
+    <form id="lead-form" novalidate>
+      <div class="field">
+        <label for="customer-name">الاسم</label>
+        <input
+          id="customer-name"
+          name="name"
+          type="text"
+          placeholder="اسم الكريم"
+          autocomplete="name"
+          minlength="2"
+          maxlength="70"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="customer-phone">رقم الموبايل</label>
+        <input
+          id="customer-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="01xxxxxxxxx"
+          maxlength="22"
+          required
+        >
+      </div>
+
+      <button id="submit-button" type="submit">
+        <span class="button-label">اطلب تفاصيل برامج العمرة</span>
+        <svg class="button-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="button-spinner" aria-hidden="true"></span>
+      </button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="location">شمال التحرير · قرية الرابعة · البحيرة</p>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // أضف رابط API الفعلي هنا بعد تجهيز السيرفر.
+      const API_ENDPOINT = 'https://fbwszuedxnvqshexsaee.supabase.co/functions/v1/submit-umrah-lead';
+      const PUBLIC_API_KEY = 'sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_';
+
+      const form = document.getElementById('lead-form');
+      const nameInput = document.getElementById('customer-name');
+      const phoneInput = document.getElementById('customer-phone');
+      const status = document.getElementById('form-status');
+      const submitButton = document.getElementById('submit-button');
+      const buttonLabel = submitButton.querySelector('.button-label');
+      const originalButtonText = buttonLabel.textContent;
+
+      const toEnglishDigits = value => value
+        .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+        .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)));
+
+      const getCampaignData = () => {
+        const params = new URLSearchParams(window.location.search);
+        return {
+          source: 'facebook_landing_page',
+          page_url: window.location.href,
+          referrer: document.referrer || null,
+          utm_source: params.get('utm_source'),
+          utm_medium: params.get('utm_medium'),
+          utm_campaign: params.get('utm_campaign'),
+          utm_content: params.get('utm_content')
+        };
+      };
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        status.className = 'status';
+        status.textContent = '';
+
+        const name = nameInput.value.trim().replace(/\s+/g, ' ');
+        const phone = toEnglishDigits(phoneInput.value.trim());
+        const digits = phone.replace(/\D/g, '');
+
+        if (name.length < 2) {
+          status.textContent = 'اكتب اسمك بشكل صحيح.';
+          nameInput.focus();
+          return;
+        }
+
+        if (digits.length < 10 || digits.length > 15) {
+          status.textContent = 'راجع رقم الموبايل من فضلك.';
+          phoneInput.focus();
+          return;
+        }
+
+        if (API_ENDPOINT.includes('YOUR-SERVER-DOMAIN')) {
+          status.textContent = 'النموذج جاهز، لكن استقبال الطلبات يحتاج إضافة رابط السيرفر.';
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.classList.add('is-loading');
+        buttonLabel.textContent = 'جاري إرسال البيانات…';
+
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'apikey': PUBLIC_API_KEY
+            },
+            body: JSON.stringify({ name, phone, ...getCampaignData() })
+          });
+
+          if (!response.ok) throw new Error(`HTTP_${response.status}`);
+
+          status.className = 'status success';
+          status.textContent = 'وصل طلبك بنجاح. هنتواصل معاك قريبًا.';
+          form.reset();
+        } catch (error) {
+          status.textContent = 'ماقدرناش نبعت طلبك دلوقتي. حاول مرة تانية بعد قليل.';
+        } finally {
+          submitButton.disabled = false;
+          submitButton.classList.remove('is-loading');
+          buttonLabel.textContent = originalButtonText;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
