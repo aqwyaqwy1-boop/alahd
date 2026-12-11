@@ -80,9 +80,6 @@
     
     <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- مكتبة AOS للتأثيرات المتقدمة -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="(min-width: 769px)">
-    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -143,7 +140,7 @@
 
         /* زر الواتساب العائم */
         .whatsapp-float {
-            position: fixed; width: 65px; height: 65px; bottom: 30px; left: 30px;
+            position: fixed; width: 65px; height: 65px; bottom: 30px; inset-inline-end: 30px;
             background-color: #25d366; color: #FFF; border-radius: 50px;
             text-align: center; font-size: 35px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
             z-index: 100; display: flex; align-items: center; justify-content: center;
@@ -554,7 +551,7 @@
 <body class="text-brandDark antialiased">
 
     <!-- زر واتساب عائم -->
-    <a href="https://wa.me/201095403624?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20باقات%20العمرة" target="_blank" class="whatsapp-float" rel="noopener noreferrer">
+    <a href="https://wa.me/201095403624?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20باقات%20العمرة" target="_blank" class="whatsapp-float" rel="noopener noreferrer" aria-label="تواصل مع العهد للسياحة عبر واتساب">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -572,7 +569,7 @@
             <a href="contact.html" class="hover:text-brandDark transition">تواصل معنا</a>
         </nav>
         <div class="flex items-center gap-3">
-            <a href="https://wa.me/201095403624?text=أريد%20حجز%20عمرة" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-lg hover:shadow-yellow-500/50">
+            <a href="https://wa.me/201095403624?text=أريد%20حجز%20عمرة" target="_blank" rel="noopener noreferrer" class="bg-brandYellow text-brandDark font-bold px-4 md:px-6 py-2.5 rounded-full flex items-center gap-2 hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-lg hover:shadow-yellow-500/50">
                 <i class="fa-solid fa-plane-departure text-sm"></i> <span class="hidden sm:inline">احجز الآن</span><span class="sm:hidden">احجز</span>
             </a>
             <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="تفعيل الوضع الداكن" class="w-11 h-11 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center hover:border-brandYellow transition" style="flex: 0 0 auto">
@@ -700,7 +697,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <a href="programs/?id=basic" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
-                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
+                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
@@ -724,7 +721,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <a href="programs/?id=madinah" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
-                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
+                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
@@ -747,7 +744,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <a href="programs/?id=vip" class="package-details-link block w-full py-3 rounded-xl font-bold text-sm">تفاصيل البرنامج</a>
-                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
+                            <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition"><i class="fa-brands fa-whatsapp text-lg text-green-600"></i> استفسار</a>
                         </div>
                     </div>
                 </article>
@@ -817,7 +814,7 @@
             </div>
 
             <div class="space-y-4">
-                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="100" onclick="toggleFaq(this)" role="button" tabindex="0">
+            <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="100" onclick="toggleFaq(this)" onkeydown="handleFaqKeydown(event, this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="flex justify-between items-center p-6">
                         <h3 class="text-lg font-bold text-brandDark">ما هي المستندات المطلوبة لحجز العمرة؟</h3>
                         <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
@@ -827,7 +824,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="200" onclick="toggleFaq(this)" role="button" tabindex="0">
+            <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="200" onclick="toggleFaq(this)" onkeydown="handleFaqKeydown(event, this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="flex justify-between items-center p-6">
                         <h3 class="text-lg font-bold text-brandDark">هل الأسعار وتفاصيل البرامج معتمدة؟</h3>
                         <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
@@ -837,7 +834,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="toggleFaq(this)" role="button" tabindex="0">
+            <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="toggleFaq(this)" onkeydown="handleFaqKeydown(event, this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="flex justify-between items-center p-6">
                         <h3 class="text-lg font-bold text-brandDark">كيف أضمن أن الفندق قريب فعلاً من الحرم؟</h3>
                         <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
@@ -847,7 +844,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="400" onclick="toggleFaq(this)" role="button" tabindex="0">
+            <div class="faq-item bg-brandBg rounded-2xl border-2 border-transparent overflow-hidden cursor-pointer" data-aos="fade-up" data-aos-delay="400" onclick="toggleFaq(this)" onkeydown="handleFaqKeydown(event, this)" role="button" tabindex="0" aria-expanded="false">
                     <div class="flex justify-between items-center p-6">
                         <h3 class="text-lg font-bold text-brandDark">هل يمكنني الدفع عند الوصول؟</h3>
                         <i class="fa-solid fa-chevron-down faq-icon transition-transform duration-300 text-gray-400"></i>
@@ -907,9 +904,9 @@
                 <div class="text-center md:text-left">
                     <h4 class="font-bold text-brandDark mb-4">تابعنا</h4>
                     <div class="flex justify-center md:justify-start gap-3 mb-4">
-                        <a href="https://wa.me/201095403624" target="_blank" rel="noopener" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-whatsapp text-brandDark"></i></a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="إنستغرام" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-instagram text-brandDark"></i></a>
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="فيسبوك" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-facebook text-brandDark"></i></a>
+                        <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-whatsapp text-brandDark"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-instagram text-brandDark"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-facebook text-brandDark"></i></a>
                     </div>
                     <p class="text-gray-400 text-xs font-medium">جميع الحقوق محفوظة &copy; 2026.</p>
                 </div>
@@ -921,6 +918,10 @@
     <script>
         const canUseAOS = window.matchMedia('(min-width: 769px) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (canUseAOS) {
+            const aosStyles = document.createElement('link');
+            aosStyles.rel = 'stylesheet';
+            aosStyles.href = 'https://unpkg.com/aos@2.3.1/dist/aos.css';
+            document.head.appendChild(aosStyles);
             const aosScript = document.createElement('script');
             aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
             aosScript.onload = () => AOS.init({ once: true, offset: 55, duration: 700, easing: 'ease-out-cubic' });
@@ -975,12 +976,28 @@
                 button.querySelector('i').className = 'fa-solid fa-bars';
             }
         }
+        document.addEventListener('click', (event) => {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.querySelector('button[aria-controls="mobile-menu"]');
+            if (menu?.classList.contains('open') && !menu.contains(event.target) && !button?.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
         function toggleFaq(element) {
             const allItems = document.querySelectorAll('.faq-item');
             allItems.forEach(item => {
-                if (item !== element) item.classList.remove('active');
+                if (item !== element) {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-expanded', 'false');
+                }
             });
-            element.classList.toggle('active');
+            const isOpen = element.classList.toggle('active');
+            element.setAttribute('aria-expanded', String(isOpen));
+        }
+        function handleFaqKeydown(event, element) {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            toggleFaq(element);
         }
 
         function filterPackages(category, button) {
@@ -1004,9 +1021,11 @@
         });
         const start = () => load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')
           .then(() => load('assets/supabase-client.js'))
-          .then(() => load('assets/hero-media.js?v=10'))
-          .then(() => load('assets/public-programs.js'))
-          .then(() => load('assets/analytics.js?v=20261206-session-v5'));
+          .then(() => Promise.allSettled([
+            load('assets/hero-media.js?v=10'),
+            load('assets/public-programs.js'),
+            load('assets/analytics.js?v=20261206-session-v5')
+          ]));
         if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
         else window.setTimeout(start, 1200);
       })();

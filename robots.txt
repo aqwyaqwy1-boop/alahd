@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /assets/index.html
 
 Sitemap: https://aqwyaqwy1-boop.github.io/alahd/sitemap.xml
 

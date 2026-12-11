@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="تواصل مع العهد للسياحة في البحيرة">
     <meta name="twitter:description" content="اتصل بالعهد للسياحة أو أرسل استفسارك عن برامج العمرة عبر واتساب.">
     <meta name="twitter:image" content="https://aqwyaqwy1-boop.github.io/alahd/assets/social-preview.jpg">
-    <meta name="theme-color" content="#111111">
+    <meta name="theme-color" content="#FCFAF6">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="ard" href=".well-known/ard.json" type="application/json">
     <script type="application/ld+json">
@@ -39,7 +39,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="(min-width: 769px)">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -60,7 +59,7 @@
         section, main { scroll-margin-top: 96px; }
         .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; }
         .mobile-menu.open { max-height: 360px; padding-bottom: 1rem; }
-        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 22px; left: 22px; background: #25d366; color: #fff; border-radius: 50%; font-size: 32px; box-shadow: 0 4px 15px rgba(37,211,102,.35); z-index: 100; display: flex; align-items: center; justify-content: center; transition: transform .25s ease; }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 22px; inset-inline-end: 22px; background: #25d366; color: #fff; border-radius: 50%; font-size: 32px; box-shadow: 0 4px 15px rgba(37,211,102,.35); z-index: 100; display: flex; align-items: center; justify-content: center; transition: transform .25s ease; }
         .whatsapp-float:hover { transform: scale(1.08); }
         .info-card { background: #fff; border: 2px solid transparent; border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.07); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
         .info-card:hover { border-color: #F5A623; transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(245,166,35,.14); }
@@ -225,9 +224,9 @@
                 <div class="text-center md:text-left">
                     <h2 class="font-bold mb-4">تابعنا</h2>
                     <div class="flex justify-center md:justify-start gap-3 mb-4">
-                        <a href="https://wa.me/201095403624" target="_blank" rel="noopener" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-whatsapp text-brandDark" aria-hidden="true"></i></a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="إنستغرام" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-instagram text-brandDark" aria-hidden="true"></i></a>
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="فيسبوك" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-facebook text-brandDark" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/201095403624" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-whatsapp text-brandDark" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-instagram text-brandDark" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-brandYellow transition"><i class="fa-brands fa-facebook text-brandDark" aria-hidden="true"></i></a>
                     </div>
                     <p class="text-gray-400 text-xs font-medium">جميع الحقوق محفوظة &copy; 2026.</p>
                 </div>
@@ -238,6 +237,10 @@
     <script>
         const canUseAOS = window.matchMedia('(min-width: 769px) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (canUseAOS) {
+            const aosStyles = document.createElement('link');
+            aosStyles.rel = 'stylesheet';
+            aosStyles.href = 'https://unpkg.com/aos@2.3.1/dist/aos.css';
+            document.head.appendChild(aosStyles);
             const aosScript = document.createElement('script');
             aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
             aosScript.onload = () => AOS.init({ once: true, offset: 50 });
@@ -278,6 +281,13 @@
                 button.querySelector('i').className = 'fa-solid fa-bars';
             }
         }
+        document.addEventListener('click', (event) => {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.querySelector('button[aria-controls="mobile-menu"]');
+            if (menu?.classList.contains('open') && !menu.contains(event.target) && !button?.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
 
         document.getElementById('contactForm').addEventListener('submit', function (event) {
             event.preventDefault();
@@ -293,9 +303,20 @@
             notice.focus();
         });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/supabase-client.js"></script>
-    <script>window.ALAHD_GA_MEASUREMENT_ID = "";</script>
-    <script src="assets/analytics.js?v=20261206-session-v5"></script>
+    <script>
+        window.ALAHD_GA_MEASUREMENT_ID = "";
+        (() => {
+            const load = (src) => new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = src; script.onload = resolve; script.onerror = resolve;
+                document.body.appendChild(script);
+            });
+            const start = () => load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')
+                .then(() => load('assets/supabase-client.js'))
+                .then(() => load('assets/analytics.js?v=20261206-session-v5'));
+            if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 3000 });
+            else window.setTimeout(start, 1500);
+        })();
+    </script>
 </body>
 </html>

@@ -118,7 +118,7 @@
 <body>
   <header class="top">
     <div class="brand"><img src="../assets/alahd-logo.webp" alt="شعار العهد للسياحة" class="brand-logo"><span>إدارة العهد للسياحة</span></div>
-    <div class="top-actions"><a href="../" target="_blank" rel="noopener">عرض الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button id="signout" class="btn outline" hidden>خروج</button></div>
+    <div class="top-actions"><a href="../" target="_blank" rel="noopener noreferrer">عرض الموقع <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button id="signout" class="btn outline" hidden>خروج</button></div>
   </header>
 
   <main class="wrap">
@@ -339,6 +339,7 @@
       const heroDefaults = { right: ['assets/medina.webp', 'المدينة المنورة'], center: ['assets/kaaba.webp', 'الكعبة المشرفة'], left: ['assets/pilgrims.webp', 'معتمرون في الحرم'] };
       let leadRows = [];
       let leadTotalCount = 0;
+      const previewObjectUrls = new WeakMap();
       const viewMeta = { analytics: ['نظرة عامة', 'تحليلات الموقع', false], programs: ['إدارة البرامج', 'إدارة برامج العمرة', true], media: ['الواجهة والوسائط', 'محتوى الواجهة', false], leads: ['طلبات العملاء', 'طلبات الاستفسار عن العمرة', false] };
       function setAdminView(view) {
         if (!viewMeta[view]) view = 'analytics';
@@ -368,8 +369,22 @@
         const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
         return file && allowed.includes(file.type) && file.size <= 8 * 1024 * 1024;
       }
+      function revokePreview(image) {
+        const previousUrl = previewObjectUrls.get(image);
+        if (previousUrl) {
+          URL.revokeObjectURL(previousUrl);
+          previewObjectUrls.delete(image);
+        }
+      }
+      function setFilePreview(image, file) {
+        revokePreview(image);
+        const previewUrl = URL.createObjectURL(file);
+        previewObjectUrls.set(image, previewUrl);
+        image.src = previewUrl;
+      }
       function syncImagePreview(value) {
         const preview = $('#image-preview');
+        revokePreview(preview);
         const url = window.umrahAssetUrl(value);
         preview.src = url || '../assets/kaaba.webp';
         preview.onerror = () => { preview.src = '../assets/kaaba.webp'; };
@@ -617,7 +632,7 @@
           const file = event.target.files[0]; if (!file) return;
           if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); event.target.value = ''; return; }
           const image = card.querySelector('[data-preview-image]');
-          card.querySelector('[data-preview-video]').hidden = true; image.hidden = false; image.src = URL.createObjectURL(file);
+          card.querySelector('[data-preview-video]').hidden = true; image.hidden = false; setFilePreview(image, file);
         });
       });
       $('#new-program').addEventListener('click', () => { resetForm(); renderList(); form.scrollIntoView({ behavior: 'smooth' }); });
@@ -627,7 +642,7 @@
         const file = $('#image-file').files[0];
         if (!file) return;
         if (!validImageFile(file)) { message(appMessage, 'اختر صورة JPEG أو PNG أو WebP أو AVIF بحجم لا يتجاوز 8MB.', 'error'); $('#image-file').value = ''; return; }
-        $('#image-preview').src = URL.createObjectURL(file);
+        setFilePreview($('#image-preview'), file);
       });
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
