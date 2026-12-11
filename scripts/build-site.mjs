@@ -23,7 +23,7 @@ const publicAssetFiles = [
   'analytics.js',
   'favicon.svg',
   'hero-media.js',
-  'kaaba-video-lite.mp4',
+  'kaaba-video-final.mp4',
   'kaaba.webp',
   'makkah-landmark.webp',
   'medina.webp',
