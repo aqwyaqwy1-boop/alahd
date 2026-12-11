@@ -639,7 +639,7 @@
                     <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
                 </div>
                 <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
-                    <video data-hero-media="center" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="فيديو الكعبة المشرفة">
+                    <video data-hero-media="center" class="w-full h-full object-cover" autoplay muted loop playsinline preload="auto" poster="assets/kaaba-video-poster.jpg" aria-label="فيديو عمرة تريح القلب وتنير الروح">
                         <source src="assets/kaaba-video.mp4" type="video/mp4">
                     </video>
                     <div class="absolute -top-4 -left-6 bg-gray-800 text-white text-xs font-bold px-4 py-1.5 rounded-full -rotate-6">24/7</div>
@@ -1048,9 +1048,18 @@
         video.muted = true;
         video.defaultMuted = true;
         video.setAttribute('muted', '');
-        const startVideo = () => video.play().catch(() => {});
+        const startVideo = () => {
+          // أول إطار في الفيديو الأصلي شبه أبيض؛ ابدأ من أول لقطة ظاهرة حتى لا يبدو الهاتف متوقفًا.
+          if (video.readyState >= 1 && video.currentTime < 0.8) video.currentTime = 0.8;
+          video.play().catch(() => {
+            // بعض إعدادات المتصفح تمنع التشغيل التلقائي؛ أظهر أدوات التشغيل بدل ترك الإطار ثابتًا.
+            video.controls = true;
+          });
+        };
+        video.addEventListener('loadedmetadata', startVideo, { once: true });
+        video.addEventListener('canplay', startVideo, { once: true });
+        video.addEventListener('click', startVideo);
         if (video.readyState >= 2) startVideo();
-        else video.addEventListener('loadeddata', startVideo, { once: true });
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden) startVideo();
         });

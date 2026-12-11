@@ -26,6 +26,7 @@ const publicAssetFiles = [
   'hero-reel.mp4',
   'hero-reel-2.mp4',
   'kaaba-video.mp4',
+  'kaaba-video-poster.jpg',
   'kaaba.webp',
   'makkah-landmark.webp',
   'medina.webp',
