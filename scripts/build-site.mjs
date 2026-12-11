@@ -34,6 +34,7 @@ const publicAssetFiles = [
   'public-programs.js',
   'social-preview.jpg',
   'supabase-client.js',
+  'admin-analytics.js',
   'transport.webp',
 ];
 
@@ -54,6 +55,8 @@ for (const file of publicAssetFiles) {
   await cp(path.join(root, 'assets', file), path.join(dist, 'assets', file));
 }
 await cp(path.join(root, 'programs/index.html'), path.join(dist, 'programs/index.html'));
+await mkdir(path.join(dist, 'admin'), { recursive: true });
+await cp(path.join(root, 'admin/index.html'), path.join(dist, 'admin/index.html'));
 
 const template = await readFile(path.join(root, 'templates/program.html'), 'utf8');
 const siteBase = 'https://aqwyaqwy1-boop.github.io/alahd';

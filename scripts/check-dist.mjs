@@ -8,11 +8,12 @@ const mustExist = [
   'index.html', 'contact.html', 'umrah-inquiry.html', 'robots.txt', 'sitemap.xml',
   '.well-known/ard.json', 'assets/site.css', 'assets/alahd-logo.webp', 'assets/kaaba.webp',
   'assets/program-basic.png', 'assets/program-vip.png',
+  'assets/admin-analytics.js', 'admin/index.html',
   'programs/basic/index.html', 'programs/madinah/index.html', 'programs/vip/index.html',
 ];
 for (const file of mustExist) await access(path.join(dist, file));
 
-const forbiddenPaths = ['admin', 'supabase', 'diagnostics', 'node_modules', '.git'];
+const forbiddenPaths = ['supabase', 'diagnostics', 'node_modules', '.git'];
 const allPaths = [];
 async function list(dir, prefix = '') {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -34,7 +35,20 @@ for (const file of htmlFiles) {
   if (html.includes('https://cdn.tailwindcss.com')) throw new Error(`Tailwind CDN remains in ${file}`);
 }
 
+const adminPaths = allPaths.filter((file) => file === 'admin' || file.startsWith('admin/')).sort();
+if (adminPaths.join(',') !== 'admin,admin/index.html') {
+  throw new Error(`Only admin/index.html may be deployed under admin/: ${adminPaths.join(', ')}`);
+}
+const adminHtml = await readFile(path.join(dist, 'admin/index.html'), 'utf8');
+if (!/<meta name="robots" content="noindex,nofollow">/i.test(adminHtml)) {
+  throw new Error('Admin page must remain noindex,nofollow.');
+}
+if (/service_role|SUPABASE_SECRET_KEY|sb_secret_/i.test(adminHtml)) {
+  throw new Error('A service-role or secret key marker was found in the public admin page.');
+}
+
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
+if (/\/admin\//i.test(sitemap)) throw new Error('Admin route must not be listed in sitemap.xml.');
 for (const slug of ['basic', 'madinah', 'vip']) {
   const file = path.join(dist, 'programs', slug, 'index.html');
   const html = await readFile(file, 'utf8');
