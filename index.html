@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>العهد للسياحة في البحيرة | رحلات العمرة</title>
     <meta name="description" content="العهد للسياحة في محافظة البحيرة، شمال التحرير، قرية الرابعة. استفسر عبر واتساب عن برامج العمرة وخيارات الإقامة والخدمات المتاحة.">
     <meta name="keywords" content="العهد للسياحة، برامج العمرة، رحلات العمرة، خدمات العمرة">
@@ -62,6 +62,34 @@
           "isPartOf": { "@id": "https://aqwyaqwy1-boop.github.io/alahd/#website" },
           "about": { "@id": "https://aqwyaqwy1-boop.github.io/alahd/#business" },
           "inLanguage": "ar-EG"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هي المستندات المطلوبة لحجز العمرة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "كل ما تحتاجه هو صورة جواز السفر (صلاحيته لا تقل عن 6 أشهر)، صورة شخصية بخلفية بيضاء، وشهادة التطعيمات (حسب الشروط الحالية للمملكة العربية السعودية)." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل الأسعار وتفاصيل البرامج معتمدة؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "بيانات البرامج والأسعار الظاهرة تجريبية وغير معتمدة، ولا تمثل عروضًا مؤكدة أو سعرًا صالحًا للحجز أو الدفع. يجب اعتماد التفاصيل والأسعار قبل أي حجز أو دفع." }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أضمن أن الفندق قريب فعلاً من الحرم؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "نحن نتعامل مع فنادق معتمدة وموثقة. سنرسل لك اسم الفندق والموقع الدقيق على خرائط جوجل قبل تأكيد الحجز النهائي لتتمكن من التحقق بنفسك من المسافة." }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني الدفع عند الوصول؟",
+          "acceptedAnswer": { "@type": "Answer", "text": "لتأكيد الحجز، يُطلب دفع مقدم (عربون) بنسبة 30% من إجمالي الباقة، ويتم دفع المتبقي قبل السفر بأسبوع أو عند الوصول حسب اتفاقك مع خدمة العملاء." }
         }
       ]
     }
@@ -133,9 +161,11 @@
             100% { transform: translateY(0px) rotate(var(--rot)); }
         }
         .floating-phone { animation: float 6s ease-in-out infinite; }
-        .phone-mockup:hover {
-            transform: scale(1.05) translateY(-10px) !important;
-            box-shadow: 0 30px 60px -12px rgba(245, 166, 35, 0.4); z-index: 50;
+        @media (hover: hover) and (pointer: fine) {
+            .phone-mockup:hover {
+                transform: scale(1.05) translateY(-10px) !important;
+                box-shadow: 0 30px 60px -12px rgba(245, 166, 35, 0.4); z-index: 50;
+            }
         }
 
         /* زر الواتساب العائم */
@@ -146,7 +176,9 @@
             z-index: 100; display: flex; align-items: center; justify-content: center;
             transition: all 0.3s ease;
         }
-        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); background-color: #128C7E; }
+        @media (hover: hover) and (pointer: fine) {
+            .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); background-color: #128C7E; }
+        }
 
         /* تصميم كروت الباقات */
         .pricing-card {
@@ -300,14 +332,14 @@
             .about-photo-ring path { animation: none; stroke-dashoffset: 0; }
         }
         /* Keep touch scrolling compositor-friendly: no continuous GPU animation or backdrop blur on phones. */
-        @media (pointer: coarse) and (max-width: 768px) {
+        @media (pointer: coarse) {
             .floating-phone, .about-photo-badge { animation: none; }
             header { -webkit-backdrop-filter: none; backdrop-filter: none; }
             .package-filter { min-height: 44px; }
         }
 
         /* تنسيق الأسئلة الشائعة */
-        .faq-item { transition: all 0.3s ease; }
+        .faq-item { min-height: 44px; transition: all 0.3s ease; }
         .faq-answer {
             max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
             padding-top: 0; padding-bottom: 0;
@@ -599,7 +631,7 @@
                     <div class="w-2 h-2 rounded-full bg-brandYellow animate-pulse"></div>
                     <span class="text-sm font-bold text-gray-600">العهد للسياحة / رحلات عمرة ميسرة</span>
                 </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight mb-6">
                     عمرة تريح <br> <span class="highlight-yellow">القلب</span> وتنير الروح
                 </h1>
                 <p class="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-lg font-medium">
@@ -622,7 +654,7 @@
                     <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
                 </div>
                 <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
-                    <video data-hero-media="center" class="w-full h-full object-cover" poster="assets/kaaba.webp" autoplay muted loop playsinline preload="none" aria-label="فيديو الكعبة المشرفة">
+                    <video data-hero-media="center" class="w-full h-full object-cover" poster="assets/kaaba.webp" autoplay muted loop playsinline preload="metadata" aria-label="فيديو الكعبة المشرفة">
                         <source src="assets/kaaba-video-lite.mp4" type="video/mp4">
                     </video>
                     <div class="absolute -top-4 -left-6 bg-gray-800 text-white text-xs font-bold px-4 py-1.5 rounded-full -rotate-6">24/7</div>
@@ -892,11 +924,11 @@
                 <div class="text-center">
                     <h4 class="font-bold text-brandDark mb-4">روابط سريعة</h4>
                     <ul class="space-y-2 text-sm font-medium text-gray-600">
-                        <li><a href="#home" class="hover:text-brandYellow transition">الرئيسية</a></li>
-                        <li><a href="#about" class="hover:text-brandYellow transition">من نحن</a></li>
-                        <li><a href="#packages" class="hover:text-brandYellow transition">باقات العمرة</a></li>
-                        <li><a href="#faq" class="hover:text-brandYellow transition">الأسئلة الشائعة</a></li>
-                        <li><a href="contact.html" class="hover:text-brandYellow transition">تواصل معنا</a></li>
+                        <li><a href="#home" class="inline-block py-1 hover:text-brandYellow transition">الرئيسية</a></li>
+                        <li><a href="#about" class="inline-block py-1 hover:text-brandYellow transition">من نحن</a></li>
+                        <li><a href="#packages" class="inline-block py-1 hover:text-brandYellow transition">باقات العمرة</a></li>
+                        <li><a href="#faq" class="inline-block py-1 hover:text-brandYellow transition">الأسئلة الشائعة</a></li>
+                        <li><a href="contact.html" class="inline-block py-1 hover:text-brandYellow transition">تواصل معنا</a></li>
                     </ul>
                 </div>
 

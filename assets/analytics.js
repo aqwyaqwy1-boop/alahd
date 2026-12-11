@@ -167,7 +167,9 @@
     });
   }
   window.alahdTrack = track;
-  flushTimer = window.setInterval(flush, 4000);
+  // Pending events already schedule a flush; do not wake the main thread
+  // every few seconds when the queue is empty.
+  flushTimer = null;
 
   if (session.isNew) track('session_start', { event_params: { landing_page: safeText(location.pathname, 300) } });
   track('page_view');
@@ -215,13 +217,13 @@
     if (/wa\.me\//i.test(href)) track('whatsapp_click', { element: link, ...packageContext(link), event_params: { label: safeText(link.textContent, 180) } });
     else if (/programs\/\?id=/i.test(href) || link.classList.contains('package-details-link')) track('package_details_click', { element: link, ...packageContext(link), event_params: { href: safeText(href, 300) } });
     else if (link.classList.contains('bg-brandYellow') || link.dataset.cta === 'true') track('cta_click', { element: link, event_params: { label: safeText(link.textContent, 180), href: safeText(href, 300) } });
-  }, true);
+  }, false);
 
   function sendExit() {
     if (exitSent) return; exitSent = true;
     track('page_exit', { duration_seconds: Math.round((Date.now() - startedAt) / 1000), scroll_percent: [25,50,75,100].includes(maxScroll) ? maxScroll : (maxScroll >= 75 ? 75 : maxScroll >= 50 ? 50 : maxScroll >= 25 ? 25 : null), event_params: { last_section: safeText([...sectionSeen].pop() || '', 120) } });
     flush();
-    clearInterval(flushTimer);
+    if (flushTimer) window.clearTimeout(flushTimer);
     if (retryTimer) window.clearTimeout(retryTimer);
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendExit(); });

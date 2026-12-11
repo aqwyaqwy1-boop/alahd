@@ -30,7 +30,7 @@
       element.muted = true;
       element.loop = true;
       element.playsInline = true;
-      element.preload = 'none';
+      element.preload = 'metadata';
       element.setAttribute('aria-label', media.alt);
       element.addEventListener('error', () => {
         element.poster = window.umrahAssetUrl(media.poster);
@@ -61,7 +61,7 @@
       element.muted = true;
       element.loop = true;
       element.playsInline = true;
-      element.preload = 'none';
+      element.preload = 'metadata';
       element.setAttribute('aria-label', row.alt_text || fallback[slot].alt);
       element.addEventListener('error', () => restore(slot), { once: true });
       current.replaceWith(element);
