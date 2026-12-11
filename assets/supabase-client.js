@@ -3,22 +3,11 @@
   const SUPABASE_URL = 'https://fbwszuedxnvqshexsaee.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9Ia9agky8gf_qSh_tq0_XA_V-ujzZu_';
 
-  if (!window.supabase?.createClient) {
-    window.umrahSupabase = null;
-    return;
-  }
-
-  window.umrahSupabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-      },
-    },
-  );
+  window.umrahSupabase = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      })
+    : null;
 
   window.umrahAssetUrl = (value) => {
     const source = String(value || '').trim();

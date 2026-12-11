@@ -14,6 +14,17 @@
     stage.setAttribute('aria-busy', 'false');
   }
 
+  function resolveAsset(value) {
+    if (typeof window.umrahAssetUrl === 'function') return window.umrahAssetUrl(value);
+    const source = String(value || '').trim();
+    if (/^https:\/\//i.test(source)) return source;
+    if (!/^assets\/[A-Za-z0-9._/-]+$/.test(source) || source.includes('..')) return '';
+    const basePath = /\/programs\/[^/]+\/?$/.test(window.location.pathname)
+      ? '../../'
+      : /\/programs\/?$|\/admin\/?$/.test(window.location.pathname) ? '../' : './';
+    return new URL(source, new URL(basePath, window.location.href)).href;
+  }
+
   function restore(slot) {
     const current = document.querySelector(`[data-hero-media="${slot}"]`);
     const media = fallback[slot];
@@ -24,8 +35,8 @@
     element.dataset.heroMedia = slot;
     element.className = current.className;
     if (isVideo) {
-      element.poster = window.umrahAssetUrl(media.poster);
-      element.src = window.umrahAssetUrl(media.url);
+      element.poster = resolveAsset(media.poster);
+      element.src = resolveAsset(media.url);
       element.autoplay = true;
       element.muted = true;
       element.loop = true;
@@ -33,11 +44,11 @@
       element.preload = 'metadata';
       element.setAttribute('aria-label', media.alt);
       element.addEventListener('error', () => {
-        element.poster = window.umrahAssetUrl(media.poster);
+        element.poster = resolveAsset(media.poster);
       }, { once: true });
       element.play().catch(() => {});
     } else {
-      element.src = window.umrahAssetUrl(media.url);
+      element.src = resolveAsset(media.url);
       element.alt = media.alt;
     }
     current.replaceWith(element);
@@ -48,14 +59,14 @@
     if (!current) return;
 
     const isVideo = row.media_type === 'video';
-    const safeUrl = window.umrahAssetUrl(row.media_url);
+    const safeUrl = resolveAsset(row.media_url);
     if (!safeUrl) return;
 
     const element = document.createElement(isVideo ? 'video' : 'img');
     element.dataset.heroMedia = slot;
     element.className = current.className;
     if (isVideo) {
-      element.poster = window.umrahAssetUrl(fallback[slot].poster || fallback[slot].url);
+      element.poster = resolveAsset(fallback[slot].poster || fallback[slot].url);
       element.src = safeUrl;
       element.autoplay = true;
       element.muted = true;
@@ -63,13 +74,25 @@
       element.playsInline = true;
       element.preload = 'metadata';
       element.setAttribute('aria-label', row.alt_text || fallback[slot].alt);
-      element.addEventListener('error', () => restore(slot), { once: true });
-      current.replaceWith(element);
-      element.play().catch(() => {});
+      let settled = false;
+      const fail = () => {
+        if (settled) return;
+        settled = true;
+        restore(slot);
+      };
+      element.addEventListener('error', fail, { once: true });
+      element.addEventListener('canplay', () => {
+        if (settled) return;
+        settled = true;
+        current.replaceWith(element);
+        element.play().catch(() => {});
+      }, { once: true });
+      window.setTimeout(fail, 5000);
       return;
     }
 
     element.alt = row.alt_text || fallback[slot].alt;
+    element.addEventListener('error', () => restore(slot), { once: true });
     element.addEventListener('load', () => current.replaceWith(element), { once: true });
     element.src = safeUrl;
     if (element.complete && element.naturalWidth > 0) current.replaceWith(element);

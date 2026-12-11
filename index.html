@@ -305,6 +305,14 @@
             .about-photo-shell:hover img { transform: scale(1.035); }
         }
         @media (max-width: 640px) {
+            header { padding: 0.75rem 1rem !important; }
+            header img[data-site-logo] { width: 7rem; height: 3rem; }
+            #home { padding-top: 2rem; }
+            .hero-media-stage { height: 24rem !important; margin-top: 0.5rem; }
+            .hero-media-stage .phone-mockup { border-width: 6px; border-radius: 1.75rem; }
+            .hero-media-stage .phone-mockup:nth-child(1),
+            .hero-media-stage .phone-mockup:nth-child(3) { width: 7.75rem; height: 16rem; }
+            .hero-media-stage .phone-mockup:nth-child(2) { width: 9rem; height: 19rem; }
             .about-photo-shell { border-radius: 24px; }
             .about-photo-shell::before { border-radius: 28px; transform: translate(10px, 10px); }
             .about-photo-shell::after, .about-photo-shell img { border-radius: 24px; }
@@ -1037,9 +1045,9 @@
           document.body.appendChild(script);
         });
         const start = () => load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')
-          .then(() => load('assets/supabase-client.js'))
+          .then(() => load('assets/supabase-client.js?v=2'))
           .then(() => Promise.allSettled([
-            load('assets/hero-media.js?v=10'),
+            load('assets/hero-media.js?v=11'),
             load('assets/public-programs.js'),
             load('assets/analytics.js?v=20261206-session-v5')
           ]));
