@@ -504,6 +504,111 @@
     })();
     window.ALAHD_GA_MEASUREMENT_ID = '';
   </script>
+
+    <!-- ALAHD HERO GRID: layered grid + pointer/touch spotlight (hero only) -->
+    <style id="alahd-hero-grid-styles">
+        #home {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            --alahd-grid-x: 70%;
+            --alahd-grid-y: 40%;
+            touch-action: pan-y;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #home > .alahd-grid-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #home > .alahd-grid-base,
+        #home > .alahd-grid-spot {
+            background-image:
+                linear-gradient(rgba(245,166,35,var(--grid-opacity)) 1px, transparent 1px),
+                linear-gradient(90deg,rgba(245,166,35,var(--grid-opacity)) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        #home > .alahd-grid-base {
+            --grid-opacity: .075;
+            z-index: 0;
+            -webkit-mask-image: radial-gradient(ellipse 76% 70% at 70% 38%, #000 12%, transparent 88%);
+            mask-image: radial-gradient(ellipse 76% 70% at 70% 38%, #000 12%, transparent 88%);
+        }
+        #home > .alahd-grid-spot {
+            --grid-opacity: .42;
+            z-index: 0;
+            -webkit-mask-image: radial-gradient(205px circle at var(--alahd-grid-x) var(--alahd-grid-y), #000 0, transparent 72%);
+            mask-image: radial-gradient(205px circle at var(--alahd-grid-x) var(--alahd-grid-y), #000 0, transparent 72%);
+            opacity: .86;
+        }
+        #home > .alahd-grid-floor {
+            left: -28%;
+            right: -28%;
+            top: auto;
+            bottom: -18%;
+            height: 58%;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(245,166,35,.22) 1px, transparent 1px),
+                linear-gradient(90deg,rgba(245,166,35,.22) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(520px) rotateX(65deg);
+            transform-origin: bottom center;
+            -webkit-mask-image: linear-gradient(to top,#000 4%,transparent 86%);
+            mask-image: linear-gradient(to top,#000 4%,transparent 86%);
+            animation: alahd-grid-floor-drift 7s linear infinite;
+        }
+        #home > .alahd-grid-glow {
+            inset: auto;
+            width: min(560px, 90vw);
+            aspect-ratio: 1;
+            top: -170px;
+            right: -110px;
+            z-index: 0;
+            background: radial-gradient(circle,rgba(245,166,35,.19),transparent 65%);
+            filter: blur(4px);
+        }
+        #home > .alahd-grid-grain {
+            z-index: 0;
+            opacity: .035;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+        }
+        #home > .flex {
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes alahd-grid-floor-drift {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 0 60px, 0 60px; }
+        }
+        @media (max-width: 600px) {
+            #home > .alahd-grid-base,
+            #home > .alahd-grid-spot { background-size: 42px 42px; }
+            #home > .alahd-grid-floor {
+                height: 43%;
+                bottom: -17%;
+                background-size: 52px 52px;
+            }
+            #home > .alahd-grid-glow {
+                width: 125vw;
+                top: -23%;
+                right: -27%;
+            }
+            #home > .alahd-grid-spot {
+                -webkit-mask-image: radial-gradient(155px circle at var(--alahd-grid-x) var(--alahd-grid-y), #000 0, transparent 74%);
+                mask-image: radial-gradient(155px circle at var(--alahd-grid-x) var(--alahd-grid-y), #000 0, transparent 74%);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #home > .alahd-grid-floor { animation: none; }
+        }
+        @media print {
+            #home > .alahd-grid-layer { display: none !important; }
+        }
+    </style>
+
 </head>
 <body class="text-brandDark antialiased">
 
@@ -550,6 +655,11 @@
 
     <!-- القسم الرئيسي (Hero) -->
     <main id="home" class="container mx-auto px-6 pt-12 pb-12 sm:pb-14 lg:pt-20 lg:pb-16">
+        <div class="alahd-grid-layer alahd-grid-base" aria-hidden="true"></div>
+        <div class="alahd-grid-layer alahd-grid-floor" aria-hidden="true"></div>
+        <div class="alahd-grid-layer alahd-grid-glow" aria-hidden="true"></div>
+        <div class="alahd-grid-layer alahd-grid-spot" aria-hidden="true"></div>
+        <div class="alahd-grid-layer alahd-grid-grain" aria-hidden="true"></div>
         <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
             <div class="w-full lg:w-1/2 text-right z-10" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
                 <div class="inline-flex items-center gap-2 border border-gray-300 rounded-full px-4 py-1.5 mb-8 bg-white/50">
@@ -946,5 +1056,46 @@
     <script src="assets/hero-media.js?v=10"></script>
     <script src="assets/public-programs.js"></script>
     <script src="assets/analytics.js?v=20261206-session-v5"></script>
+
+    <!-- تفاعل الشبكة داخل الواجهة الرئيسية فقط؛ يدعم الماوس واللمس -->
+    <script id="alahd-hero-grid-script">
+    (() => {
+        'use strict';
+        const hero = document.getElementById('home');
+        if (!hero || hero.dataset.gridReady === 'true') return;
+        hero.dataset.gridReady = 'true';
+
+        const setSpotlight = (clientX, clientY) => {
+            const rect = hero.getBoundingClientRect();
+            const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+            const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+            hero.style.setProperty('--alahd-grid-x', `${x}px`);
+            hero.style.setProperty('--alahd-grid-y', `${y}px`);
+        };
+        const resetSpotlight = () => {
+            hero.style.setProperty('--alahd-grid-x', '70%');
+            hero.style.setProperty('--alahd-grid-y', '40%');
+        };
+
+        hero.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'touch') setSpotlight(event.clientX, event.clientY);
+        }, { passive: true });
+        hero.addEventListener('pointerdown', event => {
+            setSpotlight(event.clientX, event.clientY);
+        }, { passive: true });
+        hero.addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'touch') resetSpotlight();
+        }, { passive: true });
+        hero.addEventListener('touchstart', event => {
+            const touch = event.touches && event.touches[0];
+            if (touch) setSpotlight(touch.clientX, touch.clientY);
+        }, { passive: true });
+        hero.addEventListener('touchmove', event => {
+            const touch = event.touches && event.touches[0];
+            if (touch) setSpotlight(touch.clientX, touch.clientY);
+        }, { passive: true });
+    })();
+    </script>
+
 </body>
 </html>
