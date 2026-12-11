@@ -635,7 +635,7 @@
 
             <div class="hero-media-stage w-full lg:w-1/2 relative flex justify-center items-center h-[500px] lg:h-[600px]" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="400" aria-busy="true">
                 <div class="phone-mockup absolute right-0 lg:right-10 w-40 lg:w-52 h-80 lg:h-[420px] -rotate-6 z-10 floating-phone" style="--rot: -6deg; animation-delay: 0s;">
-                    <video data-hero-media="right" src="assets/hero-reel.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="فيديو مميزات رحلة العمرة"></video>
+                    <img data-hero-media="right" src="assets/medina.webp" alt="المدينة المنورة" class="w-full h-full object-cover" fetchpriority="high" decoding="async" width="1067" height="1600">
                     <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
                 </div>
                 <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
@@ -645,7 +645,7 @@
                     <div class="absolute -top-4 -left-6 bg-gray-800 text-white text-xs font-bold px-4 py-1.5 rounded-full -rotate-6">24/7</div>
                 </div>
                 <div class="phone-mockup absolute left-0 lg:left-10 w-40 lg:w-52 h-80 lg:h-[420px] rotate-6 z-10 floating-phone" style="--rot: 6deg; animation-delay: 2s;">
-                    <video data-hero-media="left" src="assets/hero-reel-2.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="فيديو رحلة العمرة"></video>
+                    <img data-hero-media="left" src="assets/pilgrims.webp" alt="معتمرون في الحرم" class="w-full h-full object-cover" fetchpriority="high" decoding="async" width="1067" height="1600">
                 </div>
             </div>
         </div>
@@ -1039,6 +1039,21 @@
         const start = () => load('assets/analytics.js?v=20261206-session-v5');
         if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
         else window.setTimeout(start, 1200);
+      })();
+    </script>
+    <script>
+      (() => {
+        const video = document.querySelector('[data-hero-media="center"]');
+        if (!video) return;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.setAttribute('muted', '');
+        const startVideo = () => video.play().catch(() => {});
+        if (video.readyState >= 2) startVideo();
+        else video.addEventListener('loadeddata', startVideo, { once: true });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) startVideo();
+        });
       })();
     </script>
 
