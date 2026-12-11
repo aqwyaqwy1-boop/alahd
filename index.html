@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" as="image" href="assets/medina.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/kaaba.webp" fetchpriority="high">
     <link rel="preload" as="image" href="assets/alahd-logo.webp?v=3" fetchpriority="high">
     
     <!-- رجعنا خط تجوال (Tajawal) -->
@@ -81,7 +81,7 @@
     <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- مكتبة AOS للتأثيرات المتقدمة -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="(min-width: 769px)">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -306,6 +306,7 @@
         @media (pointer: coarse) and (max-width: 768px) {
             .floating-phone, .about-photo-badge { animation: none; }
             header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+            .package-filter { min-height: 44px; }
         }
 
         /* تنسيق الأسئلة الشائعة */
@@ -620,7 +621,7 @@
 
             <div class="hero-media-stage w-full lg:w-1/2 relative flex justify-center items-center h-[500px] lg:h-[600px]" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="400" aria-busy="true">
                 <div class="phone-mockup absolute right-0 lg:right-10 w-40 lg:w-52 h-80 lg:h-[420px] -rotate-6 z-10 floating-phone" style="--rot: -6deg; animation-delay: 0s;">
-                    <img data-hero-media="right" src="assets/medina.webp" alt="المدينة" class="w-full h-full object-cover" fetchpriority="high" decoding="async" width="1067" height="1600">
+                    <img data-hero-media="right" src="assets/medina.webp" alt="المدينة" class="w-full h-full object-cover" fetchpriority="low" decoding="async" width="1067" height="1600">
                     <div class="absolute top-16 -right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1.5 rounded-full rotate-12">VIP</div>
                 </div>
                 <div class="phone-mockup absolute w-48 lg:w-64 h-[380px] lg:h-[500px] z-20 floating-phone" style="--rot: 0deg; animation-delay: 1s;">
@@ -916,10 +917,15 @@
         </div>
     </footer>
 
-    <!-- مكتبة AOS والسكريبت -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- تأثيرات AOS اختيارية لسطح المكتب فقط؛ لا تُحمّل على أجهزة اللمس -->
     <script>
-        AOS.init({ once: true, offset: 55, duration: 700, easing: 'ease-out-cubic', disable: () => window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches });
+        const canUseAOS = window.matchMedia('(min-width: 769px) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (canUseAOS) {
+            const aosScript = document.createElement('script');
+            aosScript.src = 'https://unpkg.com/aos@2.3.1/dist/aos.js';
+            aosScript.onload = () => AOS.init({ once: true, offset: 55, duration: 700, easing: 'ease-out-cubic' });
+            document.body.appendChild(aosScript);
+        }
 
         function syncLogoTheme(isDark) {
             document.querySelectorAll('[data-site-logo]').forEach(logo => {
