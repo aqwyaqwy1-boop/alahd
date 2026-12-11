@@ -88,11 +88,10 @@
       if (error || !Array.isArray(data)) return;
 
       data.forEach((row) => {
-        // Ignore the original database seed so the approved Kaaba video stays the default.
-        const staleKaabaImage = row.slot === 'center'
-          && row.media_type === 'image'
-          && ['assets/kaaba.jpg', 'assets/kaaba.webp'].includes(row.media_url);
-        if (staleKaabaImage || !Object.hasOwn(fallback, row.slot)) return;
+        // The center phone is intentionally video-only. An old/admin image row
+        // must not replace the requested video; the other two slots stay editable.
+        const centerImage = row.slot === 'center' && row.media_type !== 'video';
+        if (centerImage || !Object.hasOwn(fallback, row.slot)) return;
         render(row.slot, row);
       });
     })

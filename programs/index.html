@@ -33,23 +33,67 @@
         .crumb a:hover { color:#c47e08; }
         .suggestion-card { border:1px solid #e9e5dc; transition:.25s ease; }
         .suggestion-card:hover { transform:translateY(-4px); border-color:#F5A623; box-shadow:0 12px 24px -16px rgba(0,0,0,.2); }
+        .mobile-menu { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+        .mobile-menu.open { max-height:360px; }
+        html[data-theme="dark"] body { background:#111 !important; color:#f4f0e8 !important; }
+        html[data-theme="dark"] header { background:rgba(17,17,17,.97) !important; border-color:#343434 !important; }
+        html[data-theme="dark"] header nav a, html[data-theme="dark"] .mobile-menu a { color:#d1ccc2 !important; }
+        html[data-theme="dark"] .mobile-menu { background:#111 !important; border-color:#343434 !important; }
+        html[data-theme="dark"] .detail-card,
+        html[data-theme="dark"] .suggestion-card { background:#1b1b1b !important; border-color:#373737 !important; color:#f4f0e8 !important; }
+        html[data-theme="dark"] main .text-gray-700 { color:#d2ccc2 !important; }
+        html[data-theme="dark"] main .text-gray-600 { color:#c4bfb5 !important; }
+        html[data-theme="dark"] main .text-gray-500,
+        html[data-theme="dark"] .crumb { color:#aaa59b !important; }
+        html[data-theme="dark"] main h1, html[data-theme="dark"] main h2,
+        html[data-theme="dark"] #breadcrumb-title,
+        html[data-theme="dark"] .suggestion-card .font-extrabold { color:#f4f0e8 !important; }
+        html[data-theme="dark"] .bg-brandBg { background:#202020 !important; }
+        html[data-theme="dark"] .bg-gray-200 { background:#272727 !important; }
+        html[data-theme="dark"] footer { background:#141414 !important; border-top:1px solid #333 !important; }
+        html[data-theme="dark"] footer a { color:#c7c1b7 !important; }
+        html[data-theme="dark"] #theme-toggle,
+        html[data-theme="dark"] #mobile-menu-toggle { background:#202020 !important; color:#f4f0e8 !important; border-color:#414141 !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-menu, .suggestion-card { transition:none !important; }
+        }
     </style>
+    <script>
+        try {
+            if (localStorage.getItem('alahd-theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+                document.querySelector('meta[name="theme-color"]').content = '#111111';
+            }
+        } catch (error) { /* Keep the default appearance if storage is unavailable. */ }
+    </script>
 </head>
 <body class="antialiased">
     <header class="sticky top-0 z-40 bg-brandBg/95 backdrop-blur border-b border-gray-200">
-        <div class="container mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-5">
-            <a href="../#home" class="flex items-center gap-3" aria-label="العهد للسياحة - الرئيسية">
-                <img src="../assets/alahd-logo.webp" alt="شعار العهد للسياحة" class="h-14 w-36 object-contain">
+        <div class="container mx-auto px-4 sm:px-5 md:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="../#home" class="flex items-center gap-3 shrink-0" aria-label="العهد للسياحة - الرئيسية">
+                <img src="../assets/alahd-logo.webp" data-site-logo data-logo-light="../assets/alahd-logo.webp" data-logo-dark="../assets/alahd-logo-dark.webp" alt="شعار العهد للسياحة" class="h-12 sm:h-14 w-24 sm:w-36 object-contain">
             </a>
-            <nav class="hidden sm:flex items-center gap-6 text-sm font-bold text-gray-600" aria-label="القائمة الرئيسية">
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-bold text-gray-600" aria-label="القائمة الرئيسية">
                 <a href="../#home" class="hover:text-brandDark">الرئيسية</a>
                 <a href="../#features" class="hover:text-brandDark">مميزاتنا</a>
                 <a href="../#packages" class="hover:text-brandDark">باقاتنا</a>
                 <a href="../#faq" class="hover:text-brandDark">أسئلة شائعة</a>
             </nav>
-            <a href="https://wa.me/201095403624?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-extrabold px-4 md:px-5 py-2.5 rounded-full text-sm hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp ml-1"></i> استفسر</a>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://wa.me/201095403624?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener" class="bg-brandYellow text-brandDark font-extrabold px-3 sm:px-4 py-2.5 rounded-full text-sm hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp ml-1"></i> استفسر</a>
+                <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="تفعيل الوضع الداكن" class="w-10 h-10 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center hover:border-brandYellow transition" style="flex:0 0 auto"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+                <button type="button" id="mobile-menu-toggle" class="lg:hidden w-10 h-10 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            </div>
         </div>
     </header>
+    <nav id="mobile-menu" class="mobile-menu lg:hidden border-b border-gray-200 bg-brandBg/95" aria-label="القائمة الرئيسية للجوال" aria-hidden="true" inert>
+        <div class="container mx-auto px-5 md:px-8 flex flex-col gap-1 py-3 text-right font-bold text-gray-700">
+            <a href="../#home" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">الرئيسية</a>
+            <a href="../#features" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">مميزاتنا</a>
+            <a href="../#packages" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">باقاتنا</a>
+            <a href="../#faq" onclick="closeMobileMenu()" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">أسئلة شائعة</a>
+        </div>
+    </nav>
 
     <main class="container mx-auto px-5 md:px-8 py-8 md:py-12">
         <nav class="crumb flex flex-wrap items-center gap-2 text-sm text-gray-500 font-bold mb-8" aria-label="مسار التنقل">
@@ -121,11 +165,16 @@
         </div>
     </main>
 
-    <footer class="bg-brandDark text-gray-300 mt-14">
-        <div class="container mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+    <footer class="bg-brandDark text-gray-300 mt-14 border-t border-gray-800">
+        <div class="container mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5 text-sm">
             <span>جميع الحقوق محفوظة © 2026.</span>
+            <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold" aria-label="روابط الموقع">
+                <a href="../#home" class="hover:text-brandYellow transition">الرئيسية</a>
+                <a href="../#features" class="hover:text-brandYellow transition">مميزاتنا</a>
+                <a href="../#packages" class="hover:text-brandYellow transition">باقاتنا</a>
+                <a href="../#faq" class="hover:text-brandYellow transition">أسئلة شائعة</a>
+            </nav>
         </div>
-        <p class="container mx-auto px-5 md:px-8 pb-7 text-center text-xs leading-relaxed">لتحسين الموقع، نسجل عنوان IP والبلد التقريبي ونوع الجهاز والمتصفح لأغراض إحصائية؛ وقد يُرسل IP إلى خدمة خارجية لتقدير البلد. لا نطلب أو نجمع بريدك الإلكتروني أو اسمك أو نص رسالة التواصل.</p>
     </footer>
 
     <script>
@@ -216,5 +265,54 @@
     <script src="../assets/program-details.js"></script>
     <script>window.ALAHD_GA_MEASUREMENT_ID = "";</script>
     <script src="../assets/analytics.js?v=20261206-session-v5"></script>
+    <script>
+        function toggleMobileMenu(button) {
+            const menu = document.getElementById('mobile-menu');
+            const open = menu.classList.toggle('open');
+            button.setAttribute('aria-expanded', String(open));
+            button.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+            menu.setAttribute('aria-hidden', String(!open));
+            menu.inert = !open;
+            button.innerHTML = `<i class="fa-solid ${open ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-toggle');
+            menu.classList.remove('open');
+            menu.setAttribute('aria-hidden', 'true');
+            menu.inert = true;
+            button.setAttribute('aria-expanded', 'false');
+            button.setAttribute('aria-label', 'فتح القائمة');
+            button.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        }
+        function syncLogoTheme(isDark) {
+            document.querySelectorAll('[data-site-logo]').forEach((logo) => {
+                const source = isDark ? logo.dataset.logoDark : logo.dataset.logoLight;
+                if (source) logo.src = source;
+            });
+        }
+        function toggleTheme() {
+            const isDark = document.documentElement.dataset.theme !== 'dark';
+            const theme = isDark ? 'dark' : 'light';
+            document.documentElement.dataset.theme = theme;
+            const button = document.getElementById('theme-toggle');
+            const label = isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
+            button.setAttribute('aria-pressed', String(isDark));
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            button.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
+            syncLogoTheme(isDark);
+            document.querySelector('meta[name="theme-color"]').content = isDark ? '#111111' : '#FCFAF6';
+            try { localStorage.setItem('alahd-theme', theme); } catch (error) { /* Preference remains active for this visit. */ }
+        }
+        if (document.documentElement.dataset.theme === 'dark') {
+            syncLogoTheme(true);
+            const button = document.getElementById('theme-toggle');
+            button.setAttribute('aria-pressed', 'true');
+            button.setAttribute('aria-label', 'تفعيل الوضع الفاتح');
+            button.title = 'تفعيل الوضع الفاتح';
+            button.innerHTML = '<i class="fa-solid fa-sun" aria-hidden="true"></i>';
+        }
+    </script>
 </body>
 </html>
