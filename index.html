@@ -506,100 +506,7 @@
   </script>
 
     <!-- ALAHD MOBILE TOUCH FEEDBACK: subtle finger-follow glow, mobile only -->
-    <style id="alahd-mobile-touch-styles">
-        /* The overlay covers the viewport. A full-size parent prevents the touch glow
-           from being clipped by the old 1px paint-contained element. */
-        #alahd-touch-feedback { display: none; }
-        @media screen and (max-width: 900px) {
-            .alahd-touch-device #alahd-touch-feedback {
-                display: block;
-                position: fixed;
-                inset: 0;
-                z-index: 9999;
-                pointer-events: none;
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity 180ms ease, visibility 180ms ease;
-                -webkit-tap-highlight-color: transparent;
-            }
-            .alahd-touch-device #alahd-touch-feedback.is-visible {
-                opacity: 1;
-                visibility: visible;
-            }
-            .alahd-touch-device .alahd-touch-cursor {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 1px;
-                height: 1px;
-                transform: translate3d(-100px, -100px, 0);
-                transition: transform 55ms linear;
-                will-change: transform;
-            }
-            .alahd-touch-device .alahd-touch-halo {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 86px;
-                height: 86px;
-                border-radius: 50%;
-                transform: translate(-50%, -50%);
-                background: radial-gradient(circle,
-                    rgba(245, 166, 35, .20) 0%,
-                    rgba(245, 166, 35, .12) 28%,
-                    rgba(245, 166, 35, .045) 52%,
-                    rgba(245, 166, 35, 0) 74%);
-                filter: blur(1.5px);
-                opacity: .95;
-            }
-            .alahd-touch-device .alahd-touch-ring {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 25px;
-                height: 25px;
-                border: 1px solid rgba(245, 166, 35, .58);
-                border-radius: 50%;
-                transform: translate(-50%, -50%);
-                box-shadow: 0 0 10px rgba(245, 166, 35, .12);
-            }
-            .alahd-touch-device .alahd-touch-ring::after {
-                content: "";
-                position: absolute;
-                inset: -5px;
-                border: 1px solid rgba(245, 166, 35, .22);
-                border-radius: 50%;
-            }
-            .alahd-touch-device .alahd-touch-dot {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 5px;
-                height: 5px;
-                border-radius: 50%;
-                transform: translate(-50%, -50%);
-                background: #fff6df;
-                box-shadow: 0 0 7px rgba(245, 166, 35, .65),
-                            0 0 16px rgba(245, 166, 35, .32);
-            }
-            .alahd-touch-device #alahd-touch-feedback.is-pressing .alahd-touch-ring {
-                animation: alahd-touch-ripple 580ms cubic-bezier(.16, .7, .25, 1) both;
-            }
-            .alahd-touch-device #alahd-touch-feedback.is-pressing .alahd-touch-ring::after {
-                animation: alahd-touch-ripple 680ms 70ms cubic-bezier(.16, .7, .25, 1) both;
-            }
-            @keyframes alahd-touch-ripple {
-                0% { opacity: .65; transform: translate(-50%, -50%) scale(.72); }
-                100% { opacity: 0; transform: translate(-50%, -50%) scale(2.7); }
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #alahd-touch-feedback,
-            .alahd-touch-cursor { transition: none !important; }
-            .alahd-touch-ring,
-            .alahd-touch-ring::after { animation: none !important; }
-        }
-    </style>
+    
 
 </head>
 <body class="text-brandDark antialiased">
@@ -1044,94 +951,11 @@
     <script src="assets/public-programs.js"></script>
     <script src="assets/analytics.js?v=20261206-session-v5"></script>
 
-    <div id="alahd-touch-feedback" aria-hidden="true">
-        <div class="alahd-touch-cursor">
-            <span class="alahd-touch-halo"></span>
-            <span class="alahd-touch-ring"></span>
-            <span class="alahd-touch-dot"></span>
-        </div>
+    
     </div>
 
 
-    <!-- Mobile touch feedback: gentle amber glow follows the finger without blocking native gestures. -->
-    <script>
-        (function initAlahdMobileTouchFeedback() {
-            const indicator = document.getElementById('alahd-touch-feedback');
-            const cursor = indicator && indicator.querySelector('.alahd-touch-cursor');
-            if (!indicator || !cursor) return;
-
-            const isSmallScreen = window.matchMedia
-                ? window.matchMedia('(max-width: 900px)').matches
-                : window.innerWidth <= 900;
-            const hasTouch = ('ontouchstart' in window) ||
-                (navigator && navigator.maxTouchPoints > 0);
-
-            if (!isSmallScreen || !hasTouch) return;
-            document.documentElement.classList.add('alahd-touch-device');
-
-            let activeTouchId = null;
-            let hideTimer = null;
-
-            function findTouch(list, identifier) {
-                for (let i = 0; i < list.length; i++) {
-                    if (list[i].identifier === identifier) return list[i];
-                }
-                return null;
-            }
-
-            function showAt(touch, pressed) {
-                cursor.style.transform = 'translate3d(' + touch.clientX + 'px, ' + touch.clientY + 'px, 0)';
-                indicator.classList.add('is-visible');
-
-                if (hideTimer !== null) {
-                    window.clearTimeout(hideTimer);
-                    hideTimer = null;
-                }
-
-                if (pressed) {
-                    indicator.classList.remove('is-pressing');
-                    void indicator.offsetWidth;
-                    indicator.classList.add('is-pressing');
-                }
-            }
-
-            function hideAfterTouch(event) {
-                if (activeTouchId === null) return;
-                const endedTouch = findTouch(event.changedTouches, activeTouchId);
-                if (!endedTouch) return;
-
-                activeTouchId = null;
-                indicator.classList.remove('is-pressing');
-
-                if (hideTimer !== null) window.clearTimeout(hideTimer);
-                hideTimer = window.setTimeout(function () {
-                    indicator.classList.remove('is-visible');
-                    hideTimer = null;
-                }, 220);
-            }
-
-            document.addEventListener('touchstart', function (event) {
-                if (event.touches.length !== 1) {
-                    activeTouchId = null;
-                    indicator.classList.remove('is-visible', 'is-pressing');
-                    return;
-                }
-
-                const touch = event.changedTouches[0] || event.touches[0];
-                activeTouchId = touch.identifier;
-                showAt(touch, true);
-            }, { passive: true, capture: true });
-
-            document.addEventListener('touchmove', function (event) {
-                if (activeTouchId === null) return;
-                const touch = findTouch(event.touches, activeTouchId);
-                if (touch) showAt(touch, false);
-            }, { passive: true, capture: true });
-
-            document.addEventListener('touchend', hideAfterTouch, { passive: true, capture: true });
-            document.addEventListener('touchcancel', hideAfterTouch, { passive: true, capture: true });
-        })();
-    </script>
+    
 
 </body>
 </html>
