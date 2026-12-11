@@ -1,0 +1,5 @@
+Contact: https://aqwyaqwy1-boop.github.io/alahd/contact.html
+Policy: https://aqwyaqwy1-boop.github.io/alahd/contact.html
+Preferred-Languages: ar, en
+Canonical: https://aqwyaqwy1-boop.github.io/alahd/.well-known/security.txt
+Expires: 2027-12-11T00:00:00Z
