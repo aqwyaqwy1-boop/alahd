@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:aqwyaqwy1-boop.github.io:alahd-umrah-inquiry",
+      "displayName": "نموذج طلب تفاصيل برامج العمرة",
+      "type": "text/html",
+      "url": "https://aqwyaqwy1-boop.github.io/alahd/umrah-inquiry.html",
+      "description": "نموذج واضح يتيح للمستخدم طلب تفاصيل برامج العمرة عبر الاسم ورقم الهاتف. لا يرسل النموذج تلقائيًا دون تأكيد المستخدم.",
+      "capabilities": ["WebMCP", "UmrahInquiry"],
+      "representativeQueries": [
+        "أريد طلب تفاصيل برامج العمرة",
+        "تواصل معي لمعرفة برامج العمرة المتاحة"
+      ]
+    },
+    {
+      "identifier": "urn:air:aqwyaqwy1-boop.github.io:alahd-contact",
+      "displayName": "نموذج التواصل عبر واتساب",
+      "type": "text/html",
+      "url": "https://aqwyaqwy1-boop.github.io/alahd/contact.html",
+      "description": "نموذج يجهز رسالة استفسار لواتساب لكي يراجعها المستخدم ويفتحها بنفسه.",
+      "capabilities": ["WebMCP", "WhatsAppInquiry"],
+      "representativeQueries": [
+        "أريد إرسال استفسار عن العمرة",
+        "كيف أتواصل مع العهد للسياحة؟"
+      ]
+    }
+  ]
+}
