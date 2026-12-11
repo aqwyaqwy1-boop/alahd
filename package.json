@@ -1,0 +1,17 @@
+{
+  "name": "alahd-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "build:css": "tailwindcss -i src/css/input.css -o dist/assets/site.css --minify",
+    "check:dist": "node scripts/check-dist.mjs",
+    "build": "npm run build:site && npm run build:css && npm run check:dist",
+    "test": "npm run build"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
+  }
+}

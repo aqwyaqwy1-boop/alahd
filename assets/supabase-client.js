@@ -36,8 +36,19 @@
       'assets/transport.jpg': 'assets/transport.webp',
     };
     const resolvedSource = optimizedAssets[source] || source;
-    const onNestedPage = /\/programs\/?$/.test(window.location.pathname) || /\/admin\/?$/.test(window.location.pathname);
-    const base = new URL(onNestedPage ? '../' : './', window.location.href);
+    const currentPath = window.location.pathname;
+    const basePath = /\/programs\/[^/]+\/?$/.test(currentPath)
+      ? '../../'
+      : /\/programs\/?$|\/admin\/?$/.test(currentPath) ? '../' : './';
+    const base = new URL(basePath, window.location.href);
     return new URL(resolvedSource, base).href;
+  };
+
+  window.umrahProgramImageAlt = (slug, fallback) => {
+    const knownDescriptions = {
+      basic: 'معتمرون داخل مساحة ذات نوافذ معمارية مزخرفة',
+      vip: 'أبراج ومبانٍ شاهقة تظهر من خلال أقواس معمارية مزخرفة',
+    };
+    return knownDescriptions[slug] || String(fallback || 'برنامج العمرة');
   };
 })();

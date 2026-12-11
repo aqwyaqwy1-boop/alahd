@@ -25,10 +25,7 @@
     <link rel="ard" href="../.well-known/ard.json" type="application/json">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Tajawal', 'sans-serif'] }, colors: { brandYellow: '#F5A623', brandDark: '#111111', brandBg: '#FCFAF6' } } } };
-    </script>
+    <link rel="stylesheet" href="../assets/site.css">
     <style>
         body { background:#FCFAF6; color:#111; font-family:'Tajawal',sans-serif; }
         .detail-card { background:#fff; border:1px solid #e9e5dc; border-radius:18px; box-shadow:0 10px 30px -16px rgba(0,0,0,.14); }
@@ -227,7 +224,7 @@
             const title = program.title + ' | تفاصيل برنامج العمرة | العهد للسياحة';
             const description = 'تعرّف على تفاصيل برنامج ' + program.title + ' من العهد للسياحة، بما يشمل مدة الرحلة وخيارات الإقامة والخدمات المتاحة.';
             document.title = title;
-            setMetaContent('meta[name="robots"]', 'index,follow');
+            setMetaContent('meta[name="robots"]', 'noindex,follow');
             setMetaContent('meta[name="description"]', description);
             setMetaContent('meta[property="og:title"]', title);
             setMetaContent('meta[property="og:description"]', description);

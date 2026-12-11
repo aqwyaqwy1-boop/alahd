@@ -2,6 +2,7 @@
   const client = window.umrahSupabase;
   const grid = document.getElementById('package-grid');
   if (!client || !grid) return;
+  const staticProgramSlugs = new Set(['basic', 'madinah', 'vip']);
 
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -20,7 +21,7 @@
     const badge = make('span', 'absolute top-4 right-4 z-10 rounded-full package-badge text-xs font-bold px-3 py-1', row.badge || 'برنامج عمرة');
     const image = make('img', 'w-full h-full object-cover');
     image.src = window.umrahAssetUrl(row.image_url) || 'assets/kaaba.webp';
-    image.alt = row.image_alt || row.title || 'برنامج عمرة';
+    image.alt = window.umrahProgramImageAlt(row.slug, row.image_alt || row.title || 'برنامج عمرة');
     image.loading = 'lazy';
     imageWrap.append(badge, image);
 
@@ -44,7 +45,9 @@
 
     const actions = make('div', 'grid grid-cols-2 gap-2');
     const details = make('a', 'package-details-link block w-full py-3 rounded-xl font-bold text-sm', 'تفاصيل البرنامج');
-    details.href = `programs/?id=${encodeURIComponent(row.slug)}`;
+    details.href = staticProgramSlugs.has(row.slug)
+      ? `programs/${encodeURIComponent(row.slug)}/`
+      : `programs/?id=${encodeURIComponent(row.slug)}`;
     const enquiry = make('a', 'flex items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-brandDark hover:border-brandYellow transition', 'استفسار');
     enquiry.href = `https://wa.me/201095403624?text=${encodeURIComponent(row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`)}`;
     enquiry.target = '_blank';

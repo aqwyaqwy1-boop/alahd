@@ -1,7 +1,8 @@
 (() => {
   const client = window.umrahSupabase;
   if (!client) return;
-  const slug = new URLSearchParams(window.location.search).get('id');
+  const pathSlug = window.location.pathname.match(/\/programs\/([^/]+)\/?$/)?.[1];
+  const slug = new URLSearchParams(window.location.search).get('id') || pathSlug;
   if (!slug) return;
 
   const text = (id, value) => {
@@ -52,13 +53,14 @@
 
     const image = document.getElementById('program-image');
     let shareImageUrl = new URL('../assets/social-preview.jpg', document.baseURI).href;
+    const imageAlt = window.umrahProgramImageAlt(slug, row.image_alt || row.title || 'برنامج العمرة');
     if (image) {
       image.src = window.umrahAssetUrl(row.image_url) || '../assets/kaaba.webp';
-      image.alt = row.image_alt || row.title || 'برنامج العمرة';
+      image.alt = imageAlt;
       shareImageUrl = image.src;
     }
     setMeta('meta[property="og:image"]', shareImageUrl);
-    setMeta('meta[property="og:image:alt"]', row.image_alt || row.title || 'برنامج عمرة');
+    setMeta('meta[property="og:image:alt"]', imageAlt);
     setMeta('meta[name="twitter:image"]', shareImageUrl);
     const message = row.whatsapp_message || `أريد الاستفسار عن ${row.title || 'برنامج العمرة'}`;
     const wa = `https://wa.me/201095403624?text=${encodeURIComponent(message)}`;
@@ -67,7 +69,7 @@
     const note = document.getElementById('program-price-note');
     if (note) {
       const extraNote = row.price_note ? ` ${row.price_note}` : '';
-      note.textContent = `السعر المعروض تجريبي وغير معتمد، ولا يمثل عرضًا تجاريًا.${extraNote}`;
+      note.textContent = `بيانات البرنامج والسعر تجريبية وغير معتمدة، ولا تمثل عرضًا تجاريًا أو سعرًا صالحًا للحجز أو الدفع.${extraNote}`;
     }
     const serviceList = document.getElementById('program-services');
     if (serviceList) {
@@ -92,7 +94,9 @@
       const fragment = document.createDocumentFragment();
       others.forEach((other) => {
         const link = make('a', 'suggestion-card bg-white rounded-2xl p-5 flex items-center justify-between gap-4');
-        link.href = `?id=${encodeURIComponent(other.slug)}`;
+        link.href = ['basic', 'madinah', 'vip'].includes(other.slug)
+          ? `${pathSlug ? '../' : ''}${encodeURIComponent(other.slug)}/`
+          : `?id=${encodeURIComponent(other.slug)}`;
         const copy = make('span');
         copy.append(
           make('span', 'block text-xs text-brandYellow font-extrabold mb-1', other.badge || ''),

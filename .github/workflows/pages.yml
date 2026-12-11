@@ -23,10 +23,19 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Upload site files
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install build dependencies
+        run: npm ci
+      - name: Build and validate the public site
+        run: npm test
+      - name: Upload public site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy to GitHub Pages
         id: deployment

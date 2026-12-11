@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FCFAF6">
+  <title>{{TITLE}} | تفاصيل برنامج العمرة | العهد للسياحة</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="العهد للسياحة">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="العهد للسياحة">
+  <meta property="og:title" content="{{TITLE}} | تفاصيل برنامج العمرة | العهد للسياحة">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{IMAGE_URL}}">
+  <meta property="og:image:alt" content="{{IMAGE_ALT}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}} | تفاصيل برنامج العمرة | العهد للسياحة">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{IMAGE_URL}}">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="ard" href="../../.well-known/ard.json" type="application/json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background:#FCFAF6; color:#111; font-family:'Tajawal',sans-serif; }
+    .detail-card { background:#fff; border:1px solid #e9e5dc; border-radius:18px; box-shadow:0 10px 30px -16px rgba(0,0,0,.14); }
+    .crumb a:hover { color:#c47e08; }
+    .suggestion-card { border:1px solid #e9e5dc; transition:.25s ease; }
+    .suggestion-card:hover { transform:translateY(-4px); border-color:#F5A623; box-shadow:0 12px 24px -16px rgba(0,0,0,.2); }
+    .mobile-menu { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+    .mobile-menu.open { max-height:360px; }
+    html[data-theme="dark"] body { background:#111 !important; color:#f4f0e8 !important; }
+    html[data-theme="dark"] header { background:rgba(17,17,17,.97) !important; border-color:#343434 !important; }
+    html[data-theme="dark"] header nav a, html[data-theme="dark"] .mobile-menu a { color:#d1ccc2 !important; }
+    html[data-theme="dark"] .mobile-menu { background:#111 !important; border-color:#343434 !important; }
+    html[data-theme="dark"] .detail-card, html[data-theme="dark"] .suggestion-card { background:#1b1b1b !important; border-color:#373737 !important; color:#f4f0e8 !important; }
+    html[data-theme="dark"] main .text-gray-700 { color:#d2ccc2 !important; }
+    html[data-theme="dark"] main .text-gray-600 { color:#c4bfb5 !important; }
+    html[data-theme="dark"] main .text-gray-500, html[data-theme="dark"] .crumb { color:#aaa59b !important; }
+    html[data-theme="dark"] main h1, html[data-theme="dark"] main h2, html[data-theme="dark"] .suggestion-card .font-extrabold { color:#f4f0e8 !important; }
+    html[data-theme="dark"] .bg-brandBg { background:#202020 !important; }
+    html[data-theme="dark"] footer { background:#141414 !important; border-top:1px solid #333 !important; }
+    html[data-theme="dark"] footer a { color:#c7c1b7 !important; }
+    html[data-theme="dark"] #theme-toggle, html[data-theme="dark"] #mobile-menu-toggle { background:#202020 !important; color:#f4f0e8 !important; border-color:#414141 !important; }
+    @media(prefers-reduced-motion:reduce){.mobile-menu,.suggestion-card{transition:none!important}}
+  </style>
+  <script type="application/ld+json">{{BREADCRUMB_JSON}}</script>
+  <script>
+    try { if (localStorage.getItem('alahd-theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name="theme-color"]').content = '#111111'; } } catch (error) {}
+  </script>
+</head>
+<body class="antialiased">
+  <header class="sticky top-0 z-40 bg-brandBg/95 backdrop-blur border-b border-gray-200">
+    <div class="container mx-auto px-4 sm:px-5 md:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="../../#home" class="flex items-center gap-3 shrink-0" aria-label="العهد للسياحة - الرئيسية">
+        <img src="../../assets/alahd-logo.webp" data-site-logo data-logo-light="../../assets/alahd-logo.webp" data-logo-dark="../../assets/alahd-logo-dark.webp" alt="شعار العهد للسياحة" class="h-12 sm:h-14 w-24 sm:w-36 object-contain" width="144" height="56">
+      </a>
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-bold text-gray-600" aria-label="القائمة الرئيسية">
+        <a href="../../#home" class="hover:text-brandDark">الرئيسية</a><a href="../../#features" class="hover:text-brandDark">مميزاتنا</a><a href="../../#packages" class="hover:text-brandDark">باقاتنا</a><a href="../../#faq" class="hover:text-brandDark">أسئلة شائعة</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="bg-brandYellow text-brandDark font-extrabold px-3 sm:px-4 py-2.5 rounded-full text-sm hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp ml-1" aria-hidden="true"></i> استفسر</a>
+        <button type="button" id="theme-toggle" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="تفعيل الوضع الداكن" class="w-10 h-10 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center hover:border-brandYellow transition"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="mobile-menu-toggle" class="lg:hidden w-10 h-10 rounded-full border border-gray-300 bg-white text-brandDark flex items-center justify-center" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-menu" class="mobile-menu lg:hidden border-b border-gray-200 bg-brandBg/95" aria-label="القائمة الرئيسية للجوال" aria-hidden="true" inert>
+    <div class="container mx-auto px-5 md:px-8 flex flex-col gap-1 py-3 text-right font-bold text-gray-700">
+      <a href="../../#home" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">الرئيسية</a><a href="../../#features" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">مميزاتنا</a><a href="../../#packages" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">باقاتنا</a><a href="../../#faq" class="rounded-xl px-4 py-3 hover:bg-white hover:text-brandYellow transition">أسئلة شائعة</a>
+    </div>
+  </nav>
+  <main class="container mx-auto px-5 md:px-8 py-8 md:py-12">
+    <nav class="crumb flex flex-wrap items-center gap-2 text-sm text-gray-500 font-bold mb-8" aria-label="مسار التنقل">
+      <a href="../../#home">الرئيسية</a><i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i><a href="../../#packages">برامج العمرة</a><i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i><span id="breadcrumb-title" class="text-brandDark" aria-current="page">{{TITLE}}</span>
+    </nav>
+    <article>
+      <div class="detail-card overflow-hidden grid lg:grid-cols-[1.1fr_.9fr]">
+        <div class="min-h-[260px] lg:min-h-[470px] bg-gray-200"><img id="program-image" src="../../assets/{{IMAGE}}" alt="{{IMAGE_ALT}}" class="w-full h-full object-cover" width="965" height="329" fetchpriority="high"></div>
+        <div class="p-6 md:p-10 flex flex-col justify-center">
+          <span id="program-badge" class="self-start bg-brandYellow text-brandDark px-4 py-1 rounded-full text-sm font-extrabold">{{BADGE}}</span>
+          <div class="flex flex-wrap items-center justify-between gap-4 mt-5"><h1 id="program-title" class="text-3xl md:text-4xl font-extrabold">{{TITLE}}</h1><span class="bg-brandYellow/20 text-brandDark rounded-xl px-4 py-2 font-extrabold"><i class="fa-solid fa-tag text-brandYellow ml-1" aria-hidden="true"></i><span class="text-xs text-red-700 ml-1">تجريبي</span><span id="program-price">{{PRICE}}</span></span></div>
+          <p id="program-duration" class="text-gray-600 font-bold mt-3">رحلة عمرة {{DURATION}}</p><p id="program-route" class="text-sm text-gray-600 mt-3 leading-relaxed">{{ROUTE}}</p><p id="program-summary" class="text-gray-600 leading-8 mt-5">{{SUMMARY}}</p>
+          <a id="program-whatsapp" href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-brandDark text-white rounded-xl px-6 py-4 font-extrabold mt-7 hover:bg-brandYellow hover:text-brandDark transition"><i class="fa-brands fa-whatsapp text-2xl text-brandYellow" aria-hidden="true"></i> استفسر عن هذا البرنامج</a>
+        </div>
+      </div>
+      <section class="mt-8 md:mt-10" aria-labelledby="overview-title"><div class="mb-5"><span class="text-brandYellow font-extrabold text-sm">معلومات البرنامج</span><h2 id="overview-title" class="text-2xl md:text-3xl font-extrabold mt-1">نبذة عن الرحلة وتفاصيلها</h2></div><p id="program-overview" class="detail-card p-6 md:p-8 text-gray-700 leading-8">{{OVERVIEW}}</p></section>
+      <section class="grid md:grid-cols-2 gap-5 mt-6" aria-label="تفاصيل الرحلة والإقامة">
+        <article class="detail-card p-6 md:p-7"><h2 class="font-extrabold text-xl mb-5"><i class="fa-regular fa-calendar text-brandYellow ml-2" aria-hidden="true"></i> مدة الرحلة</h2><p id="program-days" class="font-bold text-gray-700">{{DAYS}}</p></article>
+        <article class="detail-card p-6 md:p-7"><h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-plane text-brandYellow ml-2" aria-hidden="true"></i> شركة ومسار الطيران</h2><p id="program-airline" class="font-bold text-gray-700 leading-7">{{AIRLINE}}</p></article>
+        <article class="detail-card p-6 md:p-7"><h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-hotel text-brandYellow ml-2" aria-hidden="true"></i> فندق مكة المكرمة</h2><p id="program-makkah" class="font-bold text-gray-700 leading-7">{{MAKKAH}}</p></article>
+        <article class="detail-card p-6 md:p-7"><h2 class="font-extrabold text-xl mb-5"><i class="fa-solid fa-mosque text-brandYellow ml-2" aria-hidden="true"></i> فندق المدينة المنورة</h2><p id="program-madinah" class="font-bold text-gray-700 leading-7">{{MADINAH}}</p></article>
+      </section>
+      <section class="detail-card p-6 md:p-8 mt-6" aria-labelledby="services-title"><h2 id="services-title" class="font-extrabold text-xl md:text-2xl mb-5">الخدمات المشمولة في البرنامج</h2><ul id="program-services" class="grid sm:grid-cols-2 gap-3">{{SERVICES}}</ul></section>
+      <aside class="bg-brandDark text-white rounded-3xl p-6 md:p-9 mt-6 flex flex-col md:flex-row items-center justify-between gap-5" aria-label="السعر والاستفسار"><div><p class="text-gray-300 text-sm font-bold">السعر التجريبي للفرد — غير معتمد</p><p id="program-price-large" class="text-brandYellow text-3xl font-extrabold mt-1">{{PRICE}}</p><p id="program-price-note" class="text-gray-300 text-xs mt-2">بيانات البرنامج والسعر تجريبية ولا تمثل عرضًا تجاريًا أو سعرًا صالحًا للحجز أو الدفع. {{PRICE_NOTE}}</p></div><a id="program-cta" href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brandYellow text-brandDark font-extrabold px-7 py-4 hover:bg-yellow-500 transition"><i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i> استفسر عن البرنامج الآن</a></aside>
+      <section class="mt-12" aria-labelledby="suggestions-title"><div class="mb-5"><span class="text-brandYellow font-extrabold text-sm">قد يناسبك أيضاً</span><h2 id="suggestions-title" class="text-2xl md:text-3xl font-extrabold mt-1">برامج عمرة أخرى</h2></div><div id="program-suggestions" class="grid md:grid-cols-2 gap-4">{{OTHER_PROGRAMS}}</div></section>
+    </article>
+  </main>
+  <footer class="bg-brandDark text-gray-300 mt-14 border-t border-gray-800"><div class="container mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-5 text-sm"><span>جميع الحقوق محفوظة © 2026.</span><nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold" aria-label="روابط الموقع"><a href="../../#home" class="hover:text-brandYellow transition">الرئيسية</a><a href="../../#features" class="hover:text-brandYellow transition">مميزاتنا</a><a href="../../#packages" class="hover:text-brandYellow transition">باقاتنا</a><a href="../../contact.html" class="hover:text-brandYellow transition">تواصل معنا</a></nav></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../assets/supabase-client.js"></script>
+  <script>window.ALAHD_GA_MEASUREMENT_ID = "";</script>
+  <script src="../../assets/program-details.js"></script>
+  <script src="../../assets/analytics.js?v=20261206-session-v5"></script>
+  <script>
+    const themeButton=document.getElementById('theme-toggle');
+    function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';themeButton.setAttribute('aria-pressed',String(dark));const label=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';themeButton.setAttribute('aria-label',label);themeButton.title=label;themeButton.innerHTML=`<i class="fa-solid ${dark?'fa-sun':'fa-moon'}" aria-hidden="true"></i>`;document.querySelector('meta[name="theme-color"]').content=dark?'#111111':'#FCFAF6';document.querySelectorAll('[data-site-logo]').forEach(img=>img.src=dark?img.dataset.logoDark:img.dataset.logoLight);try{localStorage.setItem('alahd-theme',dark?'dark':'light')}catch(error){}}
+    setTheme(document.documentElement.dataset.theme==='dark');themeButton.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme!=='dark'));
+    const menu=document.getElementById('mobile-menu'), menuButton=document.getElementById('mobile-menu-toggle');
+    function toggleMenu(){const open=menu.classList.toggle('open');menu.setAttribute('aria-hidden',String(!open));menu.inert=!open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');menuButton.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}" aria-hidden="true"></i>`;}
+    menuButton.addEventListener('click',toggleMenu);menu.addEventListener('click',event=>{if(event.target.closest('a')&&menu.classList.contains('open'))toggleMenu()});
+  </script>
+</body>
+</html>
