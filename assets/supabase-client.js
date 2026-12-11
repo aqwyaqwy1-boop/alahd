@@ -29,7 +29,7 @@
       'assets/about-founders.jpg': 'assets/about-founders.webp',
       'assets/hotel.jpg': 'assets/hotel.webp',
       'assets/kaaba.jpg': 'assets/kaaba.webp',
-      'assets/kaaba-video.mp4': 'assets/kaaba-video-lite.mp4',
+      'assets/kaaba-video.mp4': 'assets/kaaba-video-final.mp4',
       'assets/makkah-landmark.jpg': 'assets/makkah-landmark.webp',
       'assets/medina.jpg': 'assets/medina.webp',
       'assets/pilgrims.jpg': 'assets/pilgrims.webp',

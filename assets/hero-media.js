@@ -88,10 +88,9 @@
       if (error || !Array.isArray(data)) return;
 
       data.forEach((row) => {
-        // The center phone is intentionally video-only. An old/admin image row
-        // must not replace the requested video; the other two slots stay editable.
-        const centerImage = row.slot === 'center' && row.media_type !== 'video';
-        if (centerImage || !Object.hasOwn(fallback, row.slot)) return;
+        // The center phone is locked to the verified local Kaaba video.
+        // Do not let an old database row replace it after the first paint.
+        if (row.slot === 'center' || !Object.hasOwn(fallback, row.slot)) return;
         render(row.slot, row);
       });
     })
