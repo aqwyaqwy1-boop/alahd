@@ -1047,7 +1047,12 @@
         if (!video) return;
         video.muted = true;
         video.defaultMuted = true;
+        video.volume = 0;
+        video.autoplay = true;
+        video.playsInline = true;
         video.setAttribute('muted', '');
+        video.setAttribute('autoplay', '');
+        video.setAttribute('playsinline', '');
         const startVideo = () => {
           // أول إطار في الفيديو الأصلي شبه أبيض؛ ابدأ من أول لقطة ظاهرة حتى لا يبدو الهاتف متوقفًا.
           if (video.readyState >= 1 && video.currentTime < 0.8) video.currentTime = 0.8;
