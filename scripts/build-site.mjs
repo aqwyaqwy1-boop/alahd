@@ -22,6 +22,7 @@ const publicAssetFiles = [
   'alahd-logo.webp',
   'analytics.js',
   'favicon.svg',
+  'favicon-tab.png',
   'hero-media.js',
   'hero-reel.mp4',
   'hero-reel-2.mp4',

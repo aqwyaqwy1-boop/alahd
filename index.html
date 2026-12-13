@@ -94,7 +94,8 @@
       ]
     }
     </script>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon-tab.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/favicon-tab.png">
     <link rel="ard" href=".well-known/ard.json" type="application/json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +111,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/site.css">
     <style>
+
+        /* شاشة تحميل العهد: هادئة، سريعة، وتحافظ على هوية الشعار */
+        .page-loader {
+            position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #2d2a25 0%, #171717 42%, #0d0d0d 100%);
+            opacity: 1; visibility: visible; transition: opacity .65s ease, visibility .65s ease;
+        }
+        .page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+        .loader-logo-shell { position: relative; width: min(72vw, 340px); margin-inline: auto; }
+        .loader-logo { position: relative; z-index: 2; width: 100%; height: auto; filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(245,166,35,.65)); animation: loader-breathe 2.3s ease-in-out infinite; }
+        .loader-glow { position: absolute; inset: 18% 10%; border-radius: 50%; background: #f5a623; opacity: .28; filter: blur(30px); animation: loader-pulse 2.3s ease-in-out infinite; }
+        .loader-title { margin: 1rem 0 .35rem; color: #f5a623; font-size: clamp(1.15rem, 3vw, 1.55rem); font-weight: 800; letter-spacing: .04em; }
+        .loader-subtitle { margin: 0; color: rgba(255,255,255,.72); font-size: .88rem; }
+        .loader-progress { width: 150px; height: 3px; margin: 1.5rem auto 0; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.14); }
+        .loader-progress span { display: block; width: 45%; height: 100%; border-radius: inherit; background: #f5a623; box-shadow: 0 0 12px #f5a623; animation: loader-progress 1.35s ease-in-out infinite; }
+        .loader-orbit { position: absolute; border: 1px solid rgba(245,166,35,.2); border-radius: 50%; pointer-events: none; }
+        .loader-orbit-one { width: 62vw; height: 62vw; max-width: 640px; max-height: 640px; animation: loader-spin 18s linear infinite; }
+        .loader-orbit-two { width: 88vw; height: 88vw; max-width: 920px; max-height: 920px; border-color: rgba(255,255,255,.07); animation: loader-spin 26s linear infinite reverse; }
+        @keyframes loader-breathe { 0%,100% { transform: scale(.97); } 50% { transform: scale(1.03); } }
+        @keyframes loader-pulse { 0%,100% { transform: scale(.85); opacity: .2; } 50% { transform: scale(1.12); opacity: .42; } }
+        @keyframes loader-progress { 0% { transform: translateX(-240%); } 100% { transform: translateX(340%); } }
+        @keyframes loader-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .loader-logo, .loader-glow, .loader-progress span, .loader-orbit { animation: none; } }
+
         body {
             background-color: #FCFAF6;
             font-family: 'Tajawal', sans-serif; /* تم التعديل هنا */
@@ -566,6 +592,21 @@
 
 </head>
 <body class="text-brandDark antialiased">
+    <!-- شاشة تحميل العلامة التجارية -->
+    <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="جاري تحميل العهد للسياحة">
+        <div class="loader-orbit loader-orbit-one" aria-hidden="true"></div>
+        <div class="loader-orbit loader-orbit-two" aria-hidden="true"></div>
+        <div class="loader-content">
+            <div class="loader-logo-shell">
+                <span class="loader-glow" aria-hidden="true"></span>
+                <img src="assets/alahd-logo.webp?v=3" alt="العهد للسياحة" class="loader-logo">
+            </div>
+            <p class="loader-title">العهد للسياحة</p>
+            <p class="loader-subtitle">رحلتك إلى البيت العتيق تبدأ بثقة</p>
+            <div class="loader-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
 
     <!-- زر واتساب عائم -->
     <a href="https://wa.me/201095403624?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20باقات%20العمرة" target="_blank" class="whatsapp-float" rel="noopener noreferrer" aria-label="تواصل مع العهد للسياحة عبر واتساب">
@@ -933,6 +974,19 @@
 
     <!-- تأثيرات AOS اختيارية لسطح المكتب فقط؛ لا تُحمّل على أجهزة اللمس -->
     <script>
+
+        (() => {
+            const loader = document.getElementById('page-loader');
+            if (!loader) return;
+            const hideLoader = () => {
+                loader.classList.add('is-hidden');
+                window.setTimeout(() => loader.remove(), 750);
+            };
+            if (document.readyState === 'complete') hideLoader();
+            else window.addEventListener('load', hideLoader, { once: true });
+            window.setTimeout(hideLoader, 4200);
+        })();
+
         const canUseAOS = window.matchMedia('(min-width: 769px) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (canUseAOS) {
             const aosStyles = document.createElement('link');
