@@ -56,9 +56,9 @@ const storeChecks = [
   ['indexable', /<meta name="robots" content="index,follow">/i],
   ['canonical', /<link rel="canonical" href="https:\/\/aqwyaqwy1\.github\.io\/alahd\/store\/">/i],
   ['Arabic RTL', /<html lang="ar" dir="rtl">/i],
-  ['H1', /<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/i],
+  ['H1', /<h1\b[^>]*>[\s\S]*?<\/h1>/i],
   ['category search', /aria-label="بحث في أقسام المتجر"/],
-  ['original logo', /src="\\.\\.\\/assets\\/alahd-logo\\.webp"/],
+  ['original logo', /src="\.\.\/assets\/alahd-logo\.webp"/],
   ['WhatsApp contact', /https:\/\/wa\.me\/201095403624/],
 ];
 for (const [label, pattern] of storeChecks) {
