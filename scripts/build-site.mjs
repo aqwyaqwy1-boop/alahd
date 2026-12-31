@@ -60,6 +60,7 @@ for (const file of publicAssetFiles) {
   await cp(path.join(root, 'assets', file), path.join(dist, 'assets', file));
 }
 await cp(path.join(root, 'programs/index.html'), path.join(dist, 'programs/index.html'));
+await cp(path.join(root, 'store'), path.join(dist, 'store'), { recursive: true });
 await mkdir(path.join(dist, 'admin'), { recursive: true });
 await cp(path.join(root, 'admin/index.html'), path.join(dist, 'admin/index.html'));
 
