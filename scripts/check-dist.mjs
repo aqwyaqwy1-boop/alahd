@@ -10,6 +10,7 @@ const mustExist = [
   'assets/program-basic.png', 'assets/program-vip.png',
   'assets/admin-analytics.js', 'admin/index.html',
   'programs/basic/index.html', 'programs/madinah/index.html', 'programs/vip/index.html',
+  'store/index.html',
 ];
 for (const file of mustExist) await access(path.join(dist, file));
 
@@ -49,6 +50,20 @@ if (/service_role|SUPABASE_SECRET_KEY|sb_secret_/i.test(adminHtml)) {
 
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 if (/\/admin\//i.test(sitemap)) throw new Error('Admin route must not be listed in sitemap.xml.');
+if (!sitemap.includes('/store/')) throw new Error('Store page is missing from sitemap.xml.');
+const storeHtml = await readFile(path.join(dist, 'store/index.html'), 'utf8');
+const storeChecks = [
+  ['indexable', /<meta name="robots" content="index,follow">/i],
+  ['canonical', /<link rel="canonical" href="https:\/\/aqwyaqwy1\.github\.io\/alahd\/store\/">/i],
+  ['Arabic RTL', /<html lang="ar" dir="rtl">/i],
+  ['H1', /<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/i],
+  ['category search', /aria-label="بحث في أقسام المتجر"/],
+  ['original logo', /src="\\.\\.\\/assets\\/alahd-logo\\.webp"/],
+  ['WhatsApp contact', /https:\/\/wa\.me\/201095403624/],
+];
+for (const [label, pattern] of storeChecks) {
+  if (!pattern.test(storeHtml)) throw new Error(`Store page is missing ${label}.`);
+}
 for (const slug of ['basic', 'madinah', 'vip']) {
   const file = path.join(dist, 'programs', slug, 'index.html');
   const html = await readFile(file, 'utf8');
